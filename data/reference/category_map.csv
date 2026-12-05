@@ -25,8 +25,8 @@ Litter Receptacles,Liner_issue_damaged_missing,Litter Receptacles,True,590,repai
 Litter Receptacles,Door_lock_issue,Litter Receptacles,True,501,repair-type subtype
 Litter Receptacles,Debris_box_maintenance_overflowing,Litter Receptacles,True,104,repair-type subtype
 Litter Receptacles,Sensor_repair,Litter Receptacles,True,50,repair-type subtype
-RPD General,*,Rec and Park,True,15128,new name from Jun 2024
-Rec and Park Requests,*,Rec and Park,True,40539,renamed 'RPD General' in Jun 2024
+RPD General,*,Rec and Park,True,15128,new name from Jun 2024; the park patrol subtype is out (see subtype rows)
+Rec and Park Requests,*,Rec and Park,True,40539,renamed 'RPD General' in Jun 2024; the park patrol subtype is out (see subtype rows)
 Catch Basin Maintenance,*,Sewer,True,2161,merged into 'Sewer' (subtype catch_basin) in Jun 2024
 Sewer,*,Sewer,True,18406,new name from Jun 2024 (was 'Sewer Issues'); now includes catch basins
 Sewer Issues,*,Sewer,True,47683,renamed 'Sewer' in Jun 2024
@@ -164,6 +164,8 @@ Outbound Email,*,Outbound Email,False,3,
 Parking Enforcement,*,Parking Enforcement,False,602068,
 RPP Application Status,*,RPP Application Status,False,120,
 RPP Questions Comments,*,RPP Questions Comments,False,72,
+RPD General,park_patrol,Rec and Park (patrol),False,4330,"park patrol is a dispatch, not a repair (like Noise)"
+Rec and Park Requests,Park - Park_Patrol,Rec and Park (patrol),False,11133,"park patrol is a dispatch, not a repair (like Noise)"
 Records Request,*,Records Request,False,1,
 Residential Building,*,Residential Building,False,6364,new name from Jun 2024
 Residential Building Request,*,Residential Building,False,11712,renamed in Jun 2024

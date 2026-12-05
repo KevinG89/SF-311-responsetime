@@ -19,11 +19,15 @@ CHANNELS = {
     "Integrated Agency": "Integrated Agency",
 }
 
+# from June 2024 most Blocked Street or Sidewalk requests go to this SFMTA queue, which closes
+# them within minutes (median about 36 min) instead of sending a crew, so we leave those rows out
+SFMTA_QUEUE = "Access/Mobility"
+
 # our cleaning rules, in the order we apply them
 RULES = {
     "repeated_id": "The same service_request_id appears again (first copy kept)",
     "test_record": "Test records (source = 'Test')",
-    "out_of_scope_type": "Not one of the in-scope request types (category_map.csv)",
+    "out_of_scope_type": "Not one of the in-scope request types (category_map.csv, SFMTA_QUEUE)",
     "closed_duplicate": "Closure note says: duplicate (status_rules.csv)",
     "closed_transferred": "Closure note says: transferred (status_rules.csv)",
     "closed_administrative": "Closure note says: administrative (status_rules.csv)",
@@ -103,6 +107,11 @@ def clean_year(df, category_map, status_rules, snapshot):
     assert len(df) == n
     df["request_type"] = df["request_type"].fillna(df["type_by_name"])
     assert df["request_type"].notna().all(), "a category is missing from category_map.csv"
+    # Blocked Street or Sidewalk closed by the SFMTA queue: a new type that is not in
+    # category_map.csv, so it is out of scope
+    sfmta_queue = ((df["request_type"] == "Blocked Street or Sidewalk")
+                   & df["agency_responsible"].str.contains(SFMTA_QUEUE, regex=False, na=False))
+    df.loc[sfmta_queue, "request_type"] = "Blocked Street or Sidewalk (SFMTA queue)"
     df["in_scope"] = df["request_type"].isin(in_scope_types)
 
     # 3. label the closure notes with status_rules.csv (the first rule that matches wins)
