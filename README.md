@@ -157,7 +157,7 @@ the 500-resident minimum, chart colors) are in `src/utils/config.py`. Change the
   estimates with a coefficient of variation above 0.30 are marked as unreliable.
 - Problem: in 2022 and 2023 a lot of phone requests have no coordinates, so phone requests are
   under-represented in those years (`logs/cleaning_log_by_channel.csv`).
-- From June 2024 most Blocked Street or Sidewalk requests (60-70% a month) go to an SFMTA queue
+- From June 2024 most Blocked Street or Sidewalk requests (about two thirds) go to an SFMTA queue
   (`MTA - Access/Mobility Services Received`) that closes them within minutes (median about 36 min)
   instead of sending a crew. We leave those rows out (`SFMTA_QUEUE` in `process_data.py`); the other
   Blocked Street or Sidewalk requests take about 3 days, both in 2020–23 and in 2024–25.
