@@ -137,7 +137,9 @@ the 500-resident minimum, chart colors) are in `src/utils/config.py`. Change the
 - In June 2024 the 311 system renamed a lot of categories (for example `Graffiti` became
   `Graffiti Public` and `Graffiti Private`, and abandoned vehicles moved under `Parking Enforcement`).
   `data/reference/category_map.csv` maps the old and new names to one request type and marks the
-  10 types we study.
+  15 types we study. After the midterm we added Sign Repair, Rec and Park, Damaged Property and
+  Blocked Street or Sidewalk, and the repair subtypes of Litter Receptacles (toters left out on the
+  sidewalk, requests to add or remove a can, and transit shelter cans stay out).
 - We removed test records, other request types, requests closed as duplicates, transferred, administrative
   closures or not actionable (the patterns are in `data/reference/status_rules.csv`), impossible dates,
   and requests without coordinates (`(0, 0)` means "no location"). The counts are in `logs/cleaning_log.csv`.
@@ -145,6 +147,8 @@ the 500-resident minimum, chart colors) are in `src/utils/config.py`. Change the
   estimates with a coefficient of variation above 0.30 are marked as unreliable.
 - Problem: in 2022 and 2023 a lot of phone requests have no coordinates, so phone requests are
   under-represented in those years (`logs/cleaning_log_by_channel.csv`).
+- Problem: from 2024 most Blocked Street or Sidewalk requests go to an SFMTA queue that closes them
+  within hours, so the response times of this type before and after 2024 are not comparable.
 
 ## Analysis (midterm)
 

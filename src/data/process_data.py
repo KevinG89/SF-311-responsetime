@@ -62,6 +62,11 @@ def clean_year(df, category_map, status_rules, snapshot):
                                ["service_name", "request_type"]]
     by_name = by_name.rename(columns={"request_type": "type_by_name"})
     in_scope_types = category_map.loc[category_map["in_scope"], "request_type"].unique()
+    # we check in_scope by request_type below, so a type has to be all in or all out
+    # (e.g. only some Litter Receptacles subtypes are in scope, so the rest get their own type)
+    scope_per_type = category_map.groupby("request_type")["in_scope"].nunique()
+    mixed = scope_per_type[scope_per_type > 1].index.tolist()
+    assert len(mixed) == 0, f"request types both in and out of scope in category_map.csv: {mixed}"
 
     # 1. fix the column types
     for col in ["service_name", "service_subtype", "service_details", "source",
@@ -149,6 +154,7 @@ def clean_requests():
     """Clean every year of 311 requests; save the kept and removed rows and the row counts."""
     category_map, status_rules = load_data.load_reference()
     in_scope_types = category_map.loc[category_map["in_scope"], "request_type"].unique()
+    print(len(in_scope_types), "in-scope request types:", ", ".join(sorted(in_scope_types)))
     snapshot = load_data.load_download_time()
 
     clean_parts = []
