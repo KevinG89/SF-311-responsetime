@@ -2,12 +2,31 @@ service_name,service_subtype,request_type,in_scope,n_2020_2025,notes
 Abandoned Vehicle,*,Abandoned Vehicle,True,62042,category retired in Jun 2024; see Parking Enforcement / abandoned_vehicle
 Parking Enforcement,abandoned_vehicle,Abandoned Vehicle,True,32507,abandoned vehicles filed under Parking Enforcement from Jun 2024
 Parking Enforcement,abandoned_vehicle_callback,Abandoned Vehicle,True,452,abandoned vehicles filed under Parking Enforcement from Jun 2024
+Blocked Street and Sidewalk,*,Blocked Street or Sidewalk,True,20832,new name from Jun 2024; from 2024 most are closed by an SFMTA queue within hours
+Blocked Street or SideWalk,*,Blocked Street or Sidewalk,True,14201,renamed in Jun 2024
+Damage Property,*,Damaged Property,True,11421,new name from Jun 2024
+Damaged Property,*,Damaged Property,True,30299,renamed 'Damage Property' in Jun 2024
 Encampment,*,Encampments,True,74770,new name from Jun 2024 (was 'Encampments')
 Encampments,*,Encampments,True,158952,renamed 'Encampment' in Jun 2024
 Graffiti,*,Graffiti,True,337617,split into 'Graffiti Public' and 'Graffiti Private' in Jun 2024
 Graffiti Private,*,Graffiti,True,35497,new name from Jun 2024 (was 'Graffiti')
 Graffiti Public,*,Graffiti,True,121575,new name from Jun 2024 (was 'Graffiti')
 Illegal Postings,*,Illegal Postings,True,72942,
+Litter Receptacle Maintenance,other_including_abandoned_toter,Litter Receptacles,True,3308,repair-type subtype
+Litter Receptacle Maintenance,other_garbage_can_repair,Litter Receptacles,True,2056,repair-type subtype
+Litter Receptacle Maintenance,tipped_over,Litter Receptacles,True,795,repair-type subtype
+Litter Receptacle Maintenance,door_lock_issue,Litter Receptacles,True,734,repair-type subtype
+Litter Receptacle Maintenance,liner_issue_damaged_missing,Litter Receptacles,True,542,repair-type subtype
+Litter Receptacle Maintenance,debris_box_maintenance_overflowing,Litter Receptacles,True,219,repair-type subtype
+Litter Receptacles,Other_garbage_can_repair,Litter Receptacles,True,4539,repair-type subtype
+Litter Receptacles,Other_including_abandoned_toter,Litter Receptacles,True,3102,repair-type subtype
+Litter Receptacles,Tipped_over,Litter Receptacles,True,2614,repair-type subtype
+Litter Receptacles,Liner_issue_damaged_missing,Litter Receptacles,True,590,repair-type subtype
+Litter Receptacles,Door_lock_issue,Litter Receptacles,True,501,repair-type subtype
+Litter Receptacles,Debris_box_maintenance_overflowing,Litter Receptacles,True,104,repair-type subtype
+Litter Receptacles,Sensor_repair,Litter Receptacles,True,50,repair-type subtype
+RPD General,*,Rec and Park,True,15128,new name from Jun 2024; the park patrol subtype is out (see subtype rows)
+Rec and Park Requests,*,Rec and Park,True,40539,renamed 'RPD General' in Jun 2024; the park patrol subtype is out (see subtype rows)
 Catch Basin Maintenance,*,Sewer,True,2161,merged into 'Sewer' (subtype catch_basin) in Jun 2024
 Sewer,*,Sewer,True,18406,new name from Jun 2024 (was 'Sewer Issues'); now includes catch basins
 Sewer Issues,*,Sewer,True,47683,renamed 'Sewer' in Jun 2024
@@ -31,6 +50,9 @@ Street Defect,sidewalk_defect,Sidewalk and Curb,True,5096,typed by defect subtyp
 Street Defect,curb_or_curb_ramp_defect,Sidewalk and Curb,True,1401,typed by defect subtype
 Street Defect,missing_side_sewer_vent_cover,Sidewalk and Curb,True,834,typed by defect subtype
 Street Defect,damaged_side_sewer_vent_cover,Sidewalk and Curb,True,158,typed by defect subtype
+MTA Parking Traffic Signs High Priority,*,Sign Repair,True,5817,new name from Jun 2024 (was 'Sign Repair')
+MTA Parking Traffic Signs Normal Priority,*,Sign Repair,True,11256,new name from Jun 2024 (was 'Sign Repair')
+Sign Repair,*,Sign Repair,True,45024,replaced by 'MTA Parking Traffic Signs ...' in Jun 2024
 Sidewalk and Curb,pavement_defect,Street Defects,True,4100,typed by defect subtype
 Sidewalk and Curb,manhole_cover_off,Street Defects,True,352,typed by defect subtype
 Sidewalk and Curb,utility_excavation,Street Defects,True,220,typed by defect subtype
@@ -56,85 +78,81 @@ Tree Maintenance,*,Tree Maintenance,True,80947,
 Aggressive/Threatening,*,Aggressive/Threatening,False,1,
 Autonomous Vehicle Complaints,*,Autonomous Vehicle Complaints,False,438,
 Behavioral Third Party,*,Behavioral Third Party,False,1,
-Blocked Street and Sidewalk,*,Blocked Street or Sidewalk,False,20832,new name from Jun 2024
-Blocked Street or SideWalk,*,Blocked Street or Sidewalk,False,14201,renamed in Jun 2024
 Child Request,*,Child Request,False,8738,
 Citations Payment Status,*,Citations Payment Status,False,119,
 Citations Protest Status,*,Citations Protest Status,False,108,
 Citations Questions Comments,*,Citations Questions Comments,False,252,
 DPW Volunteer Programs,*,DPW Volunteer Programs,False,515,
-Damage Property,*,Damaged Property,False,11421,new name from Jun 2024
-Damaged Property,*,Damaged Property,False,30299,renamed 'Damage Property' in Jun 2024
 Escalation Callback,*,Escalation Callback,False,3,
 Followup,*,Followup,False,2,
-General Request,*,General Request,False,62711,"information / general requests, no field visit"
-General Request -,*,General Request,False,101,"information / general requests, no field visit"
-General Request - 311CUSTOMERSERVICECENTER,*,General Request,False,3362,"information / general requests, no field visit"
-General Request - ADULT PROBATION,*,General Request,False,3,"information / general requests, no field visit"
-General Request - AGING ADULT SERVICES,*,General Request,False,40,"information / general requests, no field visit"
-General Request - AIRPORT SFO,*,General Request,False,19,"information / general requests, no field visit"
-General Request - ANIMAL CARE CONTROL,*,General Request,False,2869,"information / general requests, no field visit"
-General Request - ART COMMISSION,*,General Request,False,86,"information / general requests, no field visit"
-General Request - ASSESSOR RECORDER,*,General Request,False,75,"information / general requests, no field visit"
-General Request - BOARD OF APPEALS,*,General Request,False,4,"information / general requests, no field visit"
-General Request - BOARD OF SUPERVISORS,*,General Request,False,493,"information / general requests, no field visit"
-General Request - BUILDING INSPECTION,*,General Request,False,7468,"information / general requests, no field visit"
-General Request - CENTRAL SHOPS,*,General Request,False,45,"information / general requests, no field visit"
-General Request - CHILDREN YOUTH FAMILIES,*,General Request,False,27,"information / general requests, no field visit"
-General Request - CHILDSUPPORTSERVICES,*,General Request,False,14,"information / general requests, no field visit"
-General Request - CITY ATTORNEY,*,General Request,False,104,"information / general requests, no field visit"
-General Request - CITY HALL,*,General Request,False,158,"information / general requests, no field visit"
-General Request - CITYADMINISTRATOR GSA,*,General Request,False,112,"information / general requests, no field visit"
-General Request - CONTRACT ADMINISTRATION,*,General Request,False,24,"information / general requests, no field visit"
-General Request - CONTROLLER,*,General Request,False,99,"information / general requests, no field visit"
-General Request - COUNTY CLERK,*,General Request,False,361,"information / general requests, no field visit"
-General Request - DISTRICT ATTORNEY,*,General Request,False,178,"information / general requests, no field visit"
-General Request - DPH,*,General Request,False,14702,"information / general requests, no field visit"
-General Request - DTIS,*,General Request,False,240,"information / general requests, no field visit"
-General Request - ECONOMICS AND WORKFORCE DEVELOPMENT,*,General Request,False,145,"information / general requests, no field visit"
-General Request - ELECTIONS,*,General Request,False,93,"information / general requests, no field visit"
-General Request - ENTERTAINMENT COMMISSION,*,General Request,False,146,"information / general requests, no field visit"
-General Request - ENVIRONMENT,*,General Request,False,60,"information / general requests, no field visit"
-General Request - ETHICS COMMISSION,*,General Request,False,20,"information / general requests, no field visit"
-General Request - FILM COMMISSION,*,General Request,False,16,"information / general requests, no field visit"
-General Request - FIRE DEPARTMENT,*,General Request,False,490,"information / general requests, no field visit"
-General Request - HSH,*,General Request,False,1406,"information / general requests, no field visit"
-General Request - HUMAN RESOURCES,*,General Request,False,102,"information / general requests, no field visit"
-General Request - HUMAN RIGHTS COMMISSION,*,General Request,False,68,"information / general requests, no field visit"
-General Request - HUMAN SERVICES AGENCY,*,General Request,False,328,"information / general requests, no field visit"
-General Request - JUVENILE PROBATION,*,General Request,False,3,"information / general requests, no field visit"
-General Request - LABOR STANDARDS ENFORCEMENT,*,General Request,False,97,"information / general requests, no field visit"
-General Request - LANGUAGE SERVICES,*,General Request,False,15,"information / general requests, no field visit"
-General Request - LIBRARY PUBLIC,*,General Request,False,52,"information / general requests, no field visit"
-General Request - MEDICAL EXAMINER,*,General Request,False,26,"information / general requests, no field visit"
-General Request - MOCD,*,General Request,False,163,"information / general requests, no field visit"
-General Request - MOCJ,*,General Request,False,1,"information / general requests, no field visit"
-General Request - MOD,*,General Request,False,499,"information / general requests, no field visit"
-General Request - MOH,*,General Request,False,205,"information / general requests, no field visit"
-General Request - MONS,*,General Request,False,935,"information / general requests, no field visit"
-General Request - MTA,*,General Request,False,54573,"information / general requests, no field visit"
-General Request - OCC,*,General Request,False,155,"information / general requests, no field visit"
-General Request - PLANNING,*,General Request,False,1652,"information / general requests, no field visit"
-General Request - PORT AUTHORITY,*,General Request,False,307,"information / general requests, no field visit"
-General Request - PUBLIC DEFENDER,*,General Request,False,7,"information / general requests, no field visit"
-General Request - PUBLIC WORKS,*,General Request,False,105723,"information / general requests, no field visit"
-General Request - PUC,*,General Request,False,7469,"information / general requests, no field visit"
-General Request - REAL ESTATE DEPARTMENT,*,General Request,False,31,"information / general requests, no field visit"
-General Request - RENT BOARD,*,General Request,False,5119,"information / general requests, no field visit"
-General Request - RISK MANAGEMENT,*,General Request,False,1,"information / general requests, no field visit"
-General Request - RPD,*,General Request,False,690,"information / general requests, no field visit"
-General Request - SFPD,*,General Request,False,2035,"information / general requests, no field visit"
-General Request - SHERIFF,*,General Request,False,37,"information / general requests, no field visit"
-General Request - SHORT TERM RENTALS,*,General Request,False,128,"information / general requests, no field visit"
-General Request - SMALL BUSINESS,*,General Request,False,110,"information / general requests, no field visit"
-General Request - STATUS OF WOMEN,*,General Request,False,8,"information / general requests, no field visit"
-General Request - TIDA,*,General Request,False,19,"information / general requests, no field visit"
-General Request - TT COLLECTOR,*,General Request,False,28,"information / general requests, no field visit"
-General Request - WAR MEMORIAL,*,General Request,False,2,"information / general requests, no field visit"
+General Request,*,General Request,False,62711,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request -,*,General Request,False,101,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - 311CUSTOMERSERVICECENTER,*,General Request,False,3362,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ADULT PROBATION,*,General Request,False,3,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - AGING ADULT SERVICES,*,General Request,False,40,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - AIRPORT SFO,*,General Request,False,19,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ANIMAL CARE CONTROL,*,General Request,False,2869,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ART COMMISSION,*,General Request,False,86,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ASSESSOR RECORDER,*,General Request,False,75,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - BOARD OF APPEALS,*,General Request,False,4,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - BOARD OF SUPERVISORS,*,General Request,False,493,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - BUILDING INSPECTION,*,General Request,False,7468,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CENTRAL SHOPS,*,General Request,False,45,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CHILDREN YOUTH FAMILIES,*,General Request,False,27,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CHILDSUPPORTSERVICES,*,General Request,False,14,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CITY ATTORNEY,*,General Request,False,104,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CITY HALL,*,General Request,False,158,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CITYADMINISTRATOR GSA,*,General Request,False,112,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CONTRACT ADMINISTRATION,*,General Request,False,24,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - CONTROLLER,*,General Request,False,99,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - COUNTY CLERK,*,General Request,False,361,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - DISTRICT ATTORNEY,*,General Request,False,178,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - DPH,*,General Request,False,14702,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - DTIS,*,General Request,False,240,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ECONOMICS AND WORKFORCE DEVELOPMENT,*,General Request,False,145,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ELECTIONS,*,General Request,False,93,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ENTERTAINMENT COMMISSION,*,General Request,False,146,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ENVIRONMENT,*,General Request,False,60,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - ETHICS COMMISSION,*,General Request,False,20,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - FILM COMMISSION,*,General Request,False,16,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - FIRE DEPARTMENT,*,General Request,False,490,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - HSH,*,General Request,False,1406,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - HUMAN RESOURCES,*,General Request,False,102,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - HUMAN RIGHTS COMMISSION,*,General Request,False,68,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - HUMAN SERVICES AGENCY,*,General Request,False,328,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - JUVENILE PROBATION,*,General Request,False,3,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - LABOR STANDARDS ENFORCEMENT,*,General Request,False,97,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - LANGUAGE SERVICES,*,General Request,False,15,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - LIBRARY PUBLIC,*,General Request,False,52,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - MEDICAL EXAMINER,*,General Request,False,26,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - MOCD,*,General Request,False,163,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - MOCJ,*,General Request,False,1,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - MOD,*,General Request,False,499,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - MOH,*,General Request,False,205,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - MONS,*,General Request,False,935,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - MTA,*,General Request,False,54573,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - OCC,*,General Request,False,155,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - PLANNING,*,General Request,False,1652,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - PORT AUTHORITY,*,General Request,False,307,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - PUBLIC DEFENDER,*,General Request,False,7,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - PUBLIC WORKS,*,General Request,False,105723,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - PUC,*,General Request,False,7469,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - REAL ESTATE DEPARTMENT,*,General Request,False,31,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - RENT BOARD,*,General Request,False,5119,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - RISK MANAGEMENT,*,General Request,False,1,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - RPD,*,General Request,False,690,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - SFPD,*,General Request,False,2035,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - SHERIFF,*,General Request,False,37,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - SHORT TERM RENTALS,*,General Request,False,128,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - SMALL BUSINESS,*,General Request,False,110,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - STATUS OF WOMEN,*,General Request,False,8,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - TIDA,*,General Request,False,19,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - TT COLLECTOR,*,General Request,False,28,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
+General Request - WAR MEMORIAL,*,General Request,False,2,"catch-all for requests that fit no other category (a mix, so not one comparable type)"
 Homeless Concerns,*,Homeless Concerns,False,365,
 Information Provided,*,Information Provided,False,81,
-Litter Receptacle Maintenance,*,Litter Receptacles,False,15040,new name from Jun 2024
-Litter Receptacles,*,Litter Receptacles,False,38960,renamed 'Litter Receptacle Maintenance' in Jun 2024
+Litter Receptacle Maintenance,*,Litter Receptacles (other),False,15040,"new name from Jun 2024; toters left out, add/remove a can and transit shelter cans are not repairs (see subtype rows)"
+Litter Receptacles,*,Litter Receptacles (other),False,38960,"renamed 'Litter Receptacle Maintenance' in Jun 2024; toters left out, add/remove a can and transit shelter cans are not repairs (see subtype rows)"
 MUNI Feedback,*,Muni Feedback,False,4015,used until Mar 2020
 Muni Employee Feedback,*,Muni Feedback,False,31919,
 Muni Service Feedback,*,Muni Feedback,False,32534,
@@ -146,8 +164,8 @@ Outbound Email,*,Outbound Email,False,3,
 Parking Enforcement,*,Parking Enforcement,False,602068,
 RPP Application Status,*,RPP Application Status,False,120,
 RPP Questions Comments,*,RPP Questions Comments,False,72,
-RPD General,*,Rec and Park,False,15128,new name from Jun 2024
-Rec and Park Requests,*,Rec and Park,False,40539,renamed 'RPD General' in Jun 2024
+RPD General,park_patrol,Rec and Park (patrol),False,4330,"park patrol is a dispatch, not a repair (like Noise)"
+Rec and Park Requests,Park - Park_Patrol,Rec and Park (patrol),False,11133,"park patrol is a dispatch, not a repair (like Noise)"
 Records Request,*,Records Request,False,1,
 Residential Building,*,Residential Building,False,6364,new name from Jun 2024
 Residential Building Request,*,Residential Building,False,11712,renamed in Jun 2024
@@ -155,9 +173,6 @@ SFHA Requests,*,SFHA Requests,False,3752,
 Service Request Copy,*,Service Request Copy,False,3,
 Shared Spaces Request,*,Shared Spaces Request,False,4192,
 Shared Spaces Violation,*,Shared Spaces Violation,False,6368,
-MTA Parking Traffic Signs High Priority,*,Sign Repair,False,5817,new name from Jun 2024 (was 'Sign Repair')
-MTA Parking Traffic Signs Normal Priority,*,Sign Repair,False,11256,new name from Jun 2024 (was 'Sign Repair')
-Sign Repair,*,Sign Repair,False,45024,replaced by 'MTA Parking Traffic Signs ...' in Jun 2024
 TTX General,*,TTX General,False,1,
 Taxi Complaint,*,Taxi Complaint,False,86,
 Taxi Compliment,*,Taxi Compliment,False,2,

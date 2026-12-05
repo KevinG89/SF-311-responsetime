@@ -134,17 +134,33 @@ the 500-resident minimum, chart colors) are in `src/utils/config.py`. Change the
 
 ## Data cleaning
 
+- Which requests we study: a resident reports a physical problem at a place in public space, a city
+  crew has to go there to fix, clean or remove it, and the case closes when that work is done. We leave
+  out dispatch-type requests (Noise, park patrol, and Parking Enforcement other than abandoned vehicles),
+  private-property and indoor requests, information, feedback and permit requests, and types that do not
+  cover all six years.
 - In June 2024 the 311 system renamed a lot of categories (for example `Graffiti` became
   `Graffiti Public` and `Graffiti Private`, and abandoned vehicles moved under `Parking Enforcement`).
   `data/reference/category_map.csv` maps the old and new names to one request type and marks the
-  10 types we study.
+  15 types we study. After the midterm we added Sign Repair, Damaged Property, Rec and Park (not the
+  park patrol subtype, which is a dispatch like Noise), Blocked Street or Sidewalk (not the SFMTA
+  queue, see below), and the repair subtypes of Litter Receptacles (toters left out on the sidewalk,
+  requests to add or remove a can, and transit shelter cans stay out).
 - We removed test records, other request types, requests closed as duplicates, transferred, administrative
   closures or not actionable (the patterns are in `data/reference/status_rules.csv`), impossible dates,
   and requests without coordinates (`(0, 0)` means "no location"). The counts are in `logs/cleaning_log.csv`.
+- A closure note like "area was cleaned around the encampment; referred to the police dept" is not a
+  transfer (the `unless` column in `status_rules.csv`): the crew cleaned first, so the time to close is
+  a service time (median about 19 hours). This keeps about 9,700 more requests, almost all of them
+  Encampments or Street and Sidewalk Cleaning.
 - ACS: codes like `-666666666` became missing values, `250001` is the top code ("250,000+"), and income
   estimates with a coefficient of variation above 0.30 are marked as unreliable.
 - Problem: in 2022 and 2023 a lot of phone requests have no coordinates, so phone requests are
   under-represented in those years (`logs/cleaning_log_by_channel.csv`).
+- From June 2024 most Blocked Street or Sidewalk requests (about two thirds) go to an SFMTA queue
+  (`MTA - Access/Mobility Services Received`) that closes them within minutes (median about 36 min)
+  instead of sending a crew. We leave those rows out (`SFMTA_QUEUE` in `process_data.py`); the other
+  Blocked Street or Sidewalk requests take about 3 days, both in 2020–23 and in 2024–25.
 
 ## Analysis (midterm)
 

@@ -1,7 +1,7 @@
 reason,pattern,unless,example,why
 duplicate,duplicat,not a duplicat,case is a duplicate - this issue has already been reported through an earlier request.,"Closed because another request covers the same problem; the time to close is not a service time"
-transferred,\btransferr?ed\b|\btransfer\b,,transferred - your request falls under the responsibility of the united states postal service (usps),"Handed to another agency or queue; the work (if any) happens outside this case"
-transferred,\breferred to\b,,case transferred - area was cleaned around the encampment; referred to the police dept,"Same as above"
+transferred,\btransferr?ed\b|\btransfer\b,area was cleaned,transferred - your request falls under the responsibility of the united states postal service (usps),"Handed to another agency or queue; the work (if any) happens outside this case. Not if the area was cleaned first: then the crew did the work and only referred the rest to the police"
+transferred,\breferred to\b,area was cleaned,referred to sfpd,"Same as above"
 administrative,administrativ,,administrative closure - closed for administrative purposes.,"Closed for administrative reasons, not because the problem was handled"
 administrative,per process,,case resolved - per process - cases are closed 10 days after assignment.,"Closed automatically after a fixed number of days"
 administrative,closed: no response|^no response,,case resolved - closed: no response from dpw bses in 1 month,"Closed automatically when the assigned team did not respond"
