@@ -1,0 +1,57 @@
+request_type,keep,default_closure_kind,reason
+Abandoned Vehicle,True,enforcement_visit,An officer checks and marks the vehicle; often gone on arrival
+Blocked Street or Sidewalk,True,work_done,Removal of objects blocking a street or sidewalk; the SFMTA Access/Mobility queue is an officer visit (enforcement_visit)
+Damaged Property,True,work_done,"Repairs of damaged City property, including bus shelters (Clear Channel)"
+Encampments,True,work_done,Encampment cleanup by Public Works or HSOC; the HSOC Individual queue is an outreach visit (enforcement_visit)
+Graffiti,True,work_done,Graffiti on public property is cleaned by the City; on private property the owner is told to clean it (owner_notice)
+Illegal Postings,True,work_done,Posters and signs on public poles and walls are removed by Public Works
+Litter Receptacles,True,work_done,Repairs of public litter cans only (other subtypes are removed)
+Parking Enforcement,True,enforcement_visit,A parking officer goes to the place
+Rec and Park,True,work_done,Park maintenance; park patrol subtypes are officer visits (enforcement_visit)
+Sewer,True,work_done,Sewer and drain problems fixed by PUC (Water and Hydrant queues are removed)
+Sidewalk and Curb,True,owner_notice,The City inspects and tells the property owner to repair; closing is not proof of a repair
+Sign Repair,True,work_done,Street sign repairs by the SFMTA sign shop
+Street Defects,True,work_done,Potholes and pavement repairs by Public Works
+Street and Sidewalk Cleaning,True,work_done,"Litter, dumping and bulky items on public streets; Public Works or Recology does the work"
+Streetlights,True,work_done,Streetlight repairs by PUC
+Tree Maintenance,True,scheduled,Inspected and scheduled; many are still open
+311 Complaints,False,,"Question, feedback or permit status, not a problem at a place"
+311 External Request,False,,Sent to an outside agency at intake
+Aggressive/Threatening,False,,Internal or system record (very few)
+Autonomous Vehicle Complaints,False,,Recorded only; regulated by the state
+Behavioral Third Party,False,,Internal or system record (very few)
+Child Request,False,,System sub-record of another request; not in every year
+Citations Payment Status,False,,"Question, feedback or permit status, not a problem at a place"
+Citations Protest Status,False,,"Question, feedback or permit status, not a problem at a place"
+Citations Questions Comments,False,,"Question, feedback or permit status, not a problem at a place"
+DPW Volunteer Programs,False,,Volunteer sign-up
+Escalation Callback,False,,Internal or system record (very few)
+Followup,False,,Internal or system record (very few)
+General Request,False,,Mixed requests of every kind; cannot compare like with like
+Homeless Concerns,False,,"About a person, not a place; very few"
+Information Provided,False,,"Question, feedback or permit status, not a problem at a place"
+Muni Feedback,False,,"Feedback about Muni service, not a problem at a place"
+Noise,False,,Mostly recorded only or sent to other agencies; not a City repair
+OOC Feedback,False,,"Question, feedback or permit status, not a problem at a place"
+Outbound Call,False,,Internal or system record (very few)
+Outbound Email,False,,Internal or system record (very few)
+RPP Application Status,False,,"Question, feedback or permit status, not a problem at a place"
+RPP Questions Comments,False,,"Question, feedback or permit status, not a problem at a place"
+Records Request,False,,Internal or system record (very few)
+Residential Building,False,,Inside private buildings (housing inspection)
+SFHA Requests,False,,Housing Authority units (indoor)
+Service Request Copy,False,,Internal or system record (very few)
+Shared Spaces Request,False,,Permit request for a temporary program
+Shared Spaces Violation,False,,Temporary program; not in every year
+TTX General,False,,Internal or system record (very few)
+Taxi Complaint,False,,"Question, feedback or permit status, not a problem at a place"
+Taxi Compliment,False,,"Question, feedback or permit status, not a problem at a place"
+Temporary Sign Applications,False,,Permit request
+Temporary Sign Request,False,,Permit request
+Tent Count,False,,Internal or system record (very few)
+Volunteer Programs,False,,Volunteer sign-up
+Waitlist Request,False,,Internal or system record (very few)
+Waste of Water,False,,Private water use
+Water Quality,False,,Indoor water service
+Well-Being Check,False,,Internal or system record (very few)
+v15,False,,Internal or system record (very few)

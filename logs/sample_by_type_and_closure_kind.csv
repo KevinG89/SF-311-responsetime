@@ -1,0 +1,21 @@
+request_type,closure_kind,requests,still_open,closed_in_later_year,median_days_to_close,pct_still_open
+Street and Sidewalk Cleaning,work_done,1147283,9046,4787,0.514,0.79
+Parking Enforcement,enforcement_visit,386456,408,1768,0.052,0.11
+Graffiti,work_done,147869,10511,9644,4.753,7.11
+Abandoned Vehicle,enforcement_visit,59646,126,772,3.794,0.21
+Encampments,work_done,55484,3152,1079,0.856,5.68
+Graffiti,owner_notice,41522,5578,5007,10.064,13.43
+Tree Maintenance,scheduled,31916,13052,3233,16.074,40.89
+Encampments,enforcement_visit,31489,72,78,0.953,0.23
+Sign Repair,work_done,31374,1017,4935,16.801,3.24
+Sidewalk and Curb,owner_notice,28625,7582,4365,13.624,26.49
+Sewer,work_done,25384,800,1102,0.235,3.15
+Illegal Postings,work_done,22784,1141,741,3.744,5.01
+Rec and Park,work_done,20745,1012,1139,7.047,4.88
+Street Defects,work_done,18597,4583,1201,5.041,24.64
+Damaged Property,work_done,13968,1147,652,2.162,8.21
+Blocked Street or Sidewalk,enforcement_visit,13423,60,0,0.026,0.45
+Litter Receptacles,work_done,10883,2444,189,1.062,22.46
+Blocked Street or Sidewalk,work_done,10503,741,495,3.334,7.06
+Rec and Park,enforcement_visit,6990,200,249,1.816,2.86
+Streetlights,work_done,5265,216,351,3.853,4.1

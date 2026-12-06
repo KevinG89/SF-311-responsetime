@@ -1,12 +1,16 @@
-rule,description,removed,remaining,pct_of_raw_removed
-raw_rows,Requests in the raw download,0,4374679,0.0
-repeated_id,The same service_request_id appears again (first copy kept),0,4374679,0.0
-test_record,Test records (source = 'Test'),546,4374133,0.01
-out_of_scope_type,Not one of the in-scope request types (category_map.csv),1269348,3104785,29.02
-closed_duplicate,Closure note says: duplicate (status_rules.csv),280297,2824488,6.41
-closed_transferred,Closure note says: transferred (status_rules.csv),85131,2739357,1.95
-closed_administrative,Closure note says: administrative (status_rules.csv),118334,2621023,2.7
-closed_not_actionable,Closure note says: not actionable (status_rules.csv),58777,2562246,1.34
-bad_dates,"Closed before it was opened, after the download, or 'Closed' with no date",1682,2560564,0.04
-missing_location,"No coordinates, or the (0, 0) placeholder",125627,2434937,2.87
-outside_san_francisco,Coordinates outside the San Francisco bounding box,9,2434928,0.0
+step,rule,description,fields,removed,remaining,pct_of_raw_removed
+0,raw_rows,Requests in the raw download (opened 2020-2025),,0,4374680,0.0
+1,outside_study_period,Opened before 2022 (the raw download starts in 2020),requested_datetime,1260888,3113792,28.82
+2,repeated_id,The same service_request_id appears again in 2022-2025 (first copy kept),service_request_id,0,3113792,0.0
+3,test_record,Test records (source = 'Test'),source,546,3113246,0.01
+4,type_out_of_scope,Request type we do not study (request_type_scope.csv),"service_name, service_subtype -> request_type",300264,2812982,6.86
+5,subtype_out_of_scope,Litter Receptacles that are not repairs; Sewer cases in Water or Hydrant queues,"service_subtype, agency_responsible",32354,2780628,0.74
+6,non_city_handler,"Handled by a non-City organization (AT&T, PG&E, CBD, USPS)","agency_responsible, service_subtype",87805,2692823,2.01
+7,duplicate_or_routing_queue,"Duplicate Case Hold, 311 Supervisor, AI Routing or Hold queue",agency_responsible,87487,2605336,2.0
+8,closed_duplicate,Closure note says: duplicate (status_rules.csv),status_notes,212826,2392510,4.86
+9,closed_transferred,"Closure note says: transferred, unless the area was cleaned first (status_rules.csv)",status_notes,25723,2366787,0.59
+10,closed_administrative,Closure note says: administrative or closed automatically (status_rules.csv),status_notes,74975,2291812,1.71
+11,closed_not_actionable,"Closure note says: invalid, not enough information or cancelled (status_rules.csv)",status_notes,45879,2245933,1.05
+12,bad_dates,"Closed before it was opened, after the download, or 'Closed' with no date","requested_datetime, closed_date, status_description",5008,2240925,0.11
+13,missing_location,"No coordinates, or the (0, 0) placeholder","lat, long",130697,2110228,2.99
+14,outside_san_francisco,Coordinates outside the San Francisco bounding box,"lat, long",22,2110206,0.0

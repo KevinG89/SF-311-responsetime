@@ -1,4 +1,9 @@
-# Functions for the analysis: income quartiles, 311 requests per resident and response time.
+# Functions for the analysis: income quartiles and time to close by income group.
+#
+# Time to close = days from Opened (requested_datetime) to Closed (closed_date). Requests still
+# open at the download have no closing time, so medians use closed requests and every table also
+# shows the share still open. The main comparison is always inside one request type and one
+# closure kind; the all-requests table is only background.
 
 import pandas as pd
 
@@ -6,7 +11,7 @@ from src.utils import config
 
 
 def income_quartiles(acs, tract_ids):
-    """Split tracts into four equal groups by median household income.
+    """Split tracts into four equal groups by median household income (Q1 lowest, Q4 highest).
 
     Uses only tracts that are in the boundary file, have at least MIN_POP residents and a
     reliable income estimate. Quartiles are ranks, so the 250,001 top code just lands in Q4.
@@ -18,47 +23,50 @@ def income_quartiles(acs, tract_ids):
     return groups
 
 
-def rate_by_tract(requests, tracts):
-    """Requests per resident per year for each tract in `tracts` (needs GEOID and pop columns).
-
-    Tracts with no requests get 0.
-    """
-    counts = requests["GEOID"].value_counts()
-    tracts = tracts.copy()
-    tracts["requests"] = tracts["GEOID"].map(counts).fillna(0)
-    tracts["rate"] = tracts["requests"] / config.N_YEARS / tracts["pop"]
-    return tracts
+def time_summary(rows):
+    """Requests, closed requests, median days to close and share still open, for one group."""
+    return pd.Series({
+        "requests": len(rows),
+        "closed": int((~rows["is_open"]).sum()),
+        "median_days": rows["days_to_close"].median(),
+        "pct_still_open": 100 * rows["is_open"].mean(),
+    })
 
 
-def requests_by_type(requests):
-    """Number of cleaned requests of each type, 2020-2025 (largest first)."""
-    counts = requests["request_type"].value_counts().rename("requests").to_frame()
+def requests_by_type_and_kind(requests):
+    """Number of cleaned requests of each request type and closure kind (largest first)."""
+    counts = requests.groupby(["request_type", "closure_kind"]).size().rename("requests")
+    counts = counts.sort_values(ascending=False).to_frame()
     counts["pct"] = 100 * counts["requests"] / counts["requests"].sum()
     return counts
 
 
-def response_time_by_income(requests, groups):
-    """Median and mean days from request to closed, for the requests in each income quartile.
+def time_to_close_within_groups(requests):
+    """Main table: median days to close by income group inside each request type x closure kind.
 
-    Each request gets the income group of its tract (merge on GEOID). Requests still open at the
-    download have no closing time, so the medians use closed requests; the share still open is shown too.
+    One row per request type, closure kind and income group. `enough` is False when fewer than
+    MIN_CLOSED requests closed, so the median is not shown in the chart.
     """
-    merged = requests.merge(groups[["GEOID", "income_group"]], on="GEOID", how="inner")
-    by_group = merged.groupby("income_group", observed=True)
-    table = pd.DataFrame({
-        "requests": by_group.size(),
-        "median_days": by_group["days_to_close"].median(),
-        "mean_days": by_group["days_to_close"].mean(),
-        "pct_still_open": 100 * by_group["is_open"].mean(),
-    })
+    table = (requests.groupby(["request_type", "closure_kind", "income_group"], observed=False)
+             .apply(time_summary, include_groups=False))
+    table["requests"] = table["requests"].astype(int)
+    table["closed"] = table["closed"].astype(int)
+    table["enough"] = table["closed"] >= config.MIN_CLOSED
+    return table
+
+
+def time_to_close_all_requests(requests):
+    """Background only: median days to close by income group, all request types together."""
+    table = requests.groupby("income_group", observed=False).apply(time_summary, include_groups=False)
+    table["requests"] = table["requests"].astype(int)
+    table["closed"] = table["closed"].astype(int)
     return table.reindex(config.QUARTILES)
 
 
-def requests_by_year(requests, groups):
+def requests_by_year(requests):
     """Total number of requests in each income quartile, for every year (not per resident).
 
     Rows: years. Columns: the four income quartiles.
     """
-    merged = requests.merge(groups[["GEOID", "income_group"]], on="GEOID", how="inner")
-    table = pd.crosstab(merged["year"], merged["income_group"])
+    table = pd.crosstab(requests["year"], requests["income_group"])
     return table[config.QUARTILES]

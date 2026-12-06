@@ -1,0 +1,245 @@
+GEOID,NAME,pop,pop_moe,income,income_moe,income_cv,income_topcoded,income_reliable,in_boundary_file,income_group,requests_2022_2025
+06075010101,"Census Tract 101.01, San Francisco County, California",1911,285,89022.0,40627.0,0.27742877533295107,False,True,True,Q1 (lowest),8165
+06075010102,"Census Tract 101.02, San Francisco County, California",1917,339,102826.0,55857.0,0.33022409799373653,False,False,True,,3679
+06075010201,"Census Tract 102.01, San Francisco County, California",2650,532,156017.0,4484.0,0.017471402900077544,False,True,True,Q2,4654
+06075010202,"Census Tract 102.02, San Francisco County, California",1839,311,176958.0,57906.0,0.19892412779004692,False,True,True,Q3,8007
+06075010300,"Census Tract 103, San Francisco County, California",3824,551,158144.0,24737.0,0.09508858995349088,False,True,True,Q3,8368
+06075010401,"Census Tract 104.01, San Francisco County, California",2427,739,181705.0,83334.0,0.27879786778211685,False,True,True,Q3,4676
+06075010402,"Census Tract 104.02, San Francisco County, California",1924,254,203354.0,81890.0,0.24480047117439327,False,True,True,Q4 (highest),4679
+06075010500,"Census Tract 105, San Francisco County, California",3473,506,179896.0,35332.0,0.11939353544763384,False,True,True,Q3,11698
+06075010600,"Census Tract 106, San Francisco County, California",2957,407,75938.0,46221.0,0.37001069741664955,False,False,True,,12782
+06075010701,"Census Tract 107.01, San Francisco County, California",3021,616,24854.0,9420.0,0.2304033060673115,False,True,True,Q1 (lowest),8564
+06075010702,"Census Tract 107.02, San Francisco County, California",1398,257,84904.0,27839.0,0.19932399245405577,False,True,True,Q1 (lowest),4444
+06075010800,"Census Tract 108, San Francisco County, California",4047,537,123750.0,67359.0,0.3308906696140739,False,False,True,,8533
+06075010901,"Census Tract 109.01, San Francisco County, California",2067,334,183468.0,32728.0,0.10844093100422571,False,True,True,Q3,4797
+06075010902,"Census Tract 109.02, San Francisco County, California",2589,528,155234.0,49366.0,0.19331928858219846,False,True,True,Q2,6609
+06075011001,"Census Tract 110.01, San Francisco County, California",2402,421,129423.0,30678.0,0.14409525448784644,False,True,True,Q2,5212
+06075011002,"Census Tract 110.02, San Francisco County, California",1992,449,157980.0,27194.0,0.10464177105254753,False,True,True,Q3,6817
+06075011101,"Census Tract 111.01, San Francisco County, California",2477,413,93056.0,36150.0,0.23615547509647425,False,True,True,Q1 (lowest),8960
+06075011102,"Census Tract 111.02, San Francisco County, California",2207,436,104966.0,27466.0,0.15906728402486908,False,True,True,Q1 (lowest),13772
+06075011200,"Census Tract 112, San Francisco County, California",2676,392,121855.0,57811.0,0.2884039641015363,False,True,True,Q2,7332
+06075011300,"Census Tract 113, San Francisco County, California",2589,473,32623.0,8966.0,0.1670740252904905,False,True,True,Q1 (lowest),5287
+06075011700,"Census Tract 117, San Francisco County, California",1914,315,51464.0,19138.0,0.22606176265334,False,True,True,Q1 (lowest),18892
+06075011800,"Census Tract 118, San Francisco County, California",1376,260,43487.0,21722.0,0.30365082028846546,False,False,True,,4724
+06075011901,"Census Tract 119.01, San Francisco County, California",2022,300,96518.0,15049.0,0.09478364934496367,False,True,True,Q1 (lowest),5621
+06075011902,"Census Tract 119.02, San Francisco County, California",3032,641,75625.0,7652.0,0.06150970885980557,False,True,True,Q1 (lowest),6523
+06075012001,"Census Tract 120.01, San Francisco County, California",1746,488,80300.0,15539.0,0.11763637120675885,False,True,True,Q1 (lowest),17734
+06075012002,"Census Tract 120.02, San Francisco County, California",2126,377,72549.0,22476.0,0.18833094714604584,False,True,True,Q1 (lowest),10150
+06075012100,"Census Tract 121, San Francisco County, California",3203,399,108000.0,36079.0,0.20307891478104242,False,True,True,Q1 (lowest),16925
+06075012202,"Census Tract 122.02, San Francisco County, California",2915,377,57897.0,20106.0,0.21110752545409617,False,True,True,Q1 (lowest),11663
+06075012203,"Census Tract 122.03, San Francisco County, California",1524,386,23440.0,4741.0,0.12295507121590922,False,True,True,Q1 (lowest),8016
+06075012204,"Census Tract 122.04, San Francisco County, California",2571,554,64707.0,22981.0,0.21589955902695918,False,True,True,Q1 (lowest),6897
+06075012301,"Census Tract 123.01, San Francisco County, California",1924,382,23385.0,5835.0,0.15168323549309726,False,True,True,Q1 (lowest),4753
+06075012302,"Census Tract 123.02, San Francisco County, California",2700,266,44954.0,13482.0,0.18231402502226862,False,True,True,Q1 (lowest),11517
+06075012403,"Census Tract 124.03, San Francisco County, California",2481,648,,,,False,False,True,,2446
+06075012404,"Census Tract 124.04, San Francisco County, California",2714,453,,,,False,False,True,,2957
+06075012405,"Census Tract 124.05, San Francisco County, California",3764,491,113665.0,36690.0,0.1962253232550139,False,True,True,Q1 (lowest),17184
+06075012406,"Census Tract 124.06, San Francisco County, California",1529,254,,,,False,False,True,,5060
+06075012502,"Census Tract 125.02, San Francisco County, California",4517,696,18217.0,5598.0,0.18680570421462434,False,True,True,Q1 (lowest),3954
+06075012503,"Census Tract 125.03, San Francisco County, California",4772,558,50696.0,9034.0,0.10832794131824816,False,True,True,Q1 (lowest),5911
+06075012504,"Census Tract 125.04, San Francisco County, California",693,220,19333.0,10499.0,0.33012832052287244,False,False,True,,1455
+06075012601,"Census Tract 126.01, San Francisco County, California",2105,347,171058.0,36071.0,0.12818844821328487,False,True,True,Q3,4649
+06075012602,"Census Tract 126.02, San Francisco County, California",3071,477,244000.0,66328.0,0.16524988788679057,False,True,True,Q4 (highest),6145
+06075012700,"Census Tract 127, San Francisco County, California",4027,674,234886.0,58903.0,0.15244541961984429,False,True,True,Q4 (highest),7008
+06075012801,"Census Tract 128.01, San Francisco County, California",2568,578,215568.0,79524.0,0.22425803988930243,False,True,True,Q4 (highest),3725
+06075012802,"Census Tract 128.02, San Francisco County, California",1855,334,250001.0,,,True,True,True,Q4 (highest),4981
+06075012901,"Census Tract 129.01, San Francisco County, California",2830,579,219125.0,48806.0,0.13539897735016132,False,True,True,Q4 (highest),6152
+06075012902,"Census Tract 129.02, San Francisco County, California",2589,366,189444.0,37214.0,0.11941519605379851,False,True,True,Q3,9712
+06075013001,"Census Tract 130.01, San Francisco County, California",1427,250,154659.0,63146.0,0.24820169624669516,False,True,True,Q2,6630
+06075013002,"Census Tract 130.02, San Francisco County, California",2843,650,244215.0,45743.0,0.11386399210870236,False,True,True,Q4 (highest),8209
+06075013101,"Census Tract 131.01, San Francisco County, California",3768,544,197014.0,64815.0,0.19999195897485014,False,True,True,Q4 (highest),4096
+06075013102,"Census Tract 131.02, San Francisco County, California",2550,456,250001.0,,,True,True,True,Q4 (highest),4943
+06075013200,"Census Tract 132, San Francisco County, California",3481,557,164375.0,81673.0,0.3020486091046725,False,False,True,,5580
+06075013300,"Census Tract 133, San Francisco County, California",3952,451,176250.0,42327.0,0.14598978206040225,False,True,True,Q3,5626
+06075013401,"Census Tract 134.01, San Francisco County, California",1390,295,212593.0,45707.0,0.13069767270957416,False,True,True,Q4 (highest),2828
+06075013402,"Census Tract 134.02, San Francisco County, California",2420,400,175201.0,27785.0,0.09640685559784924,False,True,True,Q3,3133
+06075013500,"Census Tract 135, San Francisco County, California",2807,331,179194.0,27912.0,0.09468944917249013,False,True,True,Q3,7765
+06075015100,"Census Tract 151, San Francisco County, California",2641,423,159921.0,23662.0,0.08994562645853503,False,True,True,Q3,8197
+06075015201,"Census Tract 152.01, San Francisco County, California",1615,203,91420.0,13308.0,0.08849233870994555,False,True,True,Q1 (lowest),3038
+06075015202,"Census Tract 152.02, San Francisco County, California",2413,631,156713.0,66133.0,0.25653539662275787,False,True,True,Q3,7156
+06075015300,"Census Tract 153, San Francisco County, California",2377,414,214688.0,25891.0,0.07331201430188818,False,True,True,Q4 (highest),6501
+06075015401,"Census Tract 154.01, San Francisco County, California",3205,380,165833.0,47823.0,0.1753072821621532,False,True,True,Q3,8099
+06075015402,"Census Tract 154.02, San Francisco County, California",2688,575,171960.0,95083.0,0.33613175043888766,False,False,True,,6737
+06075015500,"Census Tract 155, San Francisco County, California",4011,517,95841.0,26722.0,0.16949298212347583,False,True,True,Q1 (lowest),11753
+06075015600,"Census Tract 156, San Francisco County, California",2964,501,92963.0,23516.0,0.15377559598424406,False,True,True,Q1 (lowest),6703
+06075015701,"Census Tract 157.01, San Francisco County, California",4777,488,182353.0,66495.0,0.22167166101580893,False,True,True,Q3,8226
+06075015702,"Census Tract 157.02, San Francisco County, California",3080,676,216071.0,60134.0,0.16918338462960764,False,True,True,Q4 (highest),10533
+06075015801,"Census Tract 158.01, San Francisco County, California",3384,483,121563.0,32559.0,0.1628184987798364,False,True,True,Q2,8808
+06075015802,"Census Tract 158.02, San Francisco County, California",3095,519,152917.0,36946.0,0.14687428126424862,False,True,True,Q2,9499
+06075015900,"Census Tract 159, San Francisco County, California",4861,853,83866.0,11631.0,0.08430730829329201,False,True,True,Q1 (lowest),13077
+06075016000,"Census Tract 160, San Francisco County, California",2892,538,131771.0,49682.0,0.22919932085365283,False,True,True,Q2,9795
+06075016101,"Census Tract 161.01, San Francisco County, California",2426,506,31690.0,22394.0,0.42957948438568544,False,False,True,,6141
+06075016102,"Census Tract 161.02, San Francisco County, California",2989,494,34575.0,22167.0,0.38974345449630443,False,False,True,,10551
+06075016200,"Census Tract 162, San Francisco County, California",3209,583,102035.0,45255.0,0.2696196236376963,False,True,True,Q1 (lowest),27941
+06075016300,"Census Tract 163, San Francisco County, California",3925,583,135658.0,40135.0,0.17985062651515807,False,True,True,Q2,15304
+06075016400,"Census Tract 164, San Francisco County, California",3571,656,161612.0,59713.0,0.22461015301235193,False,True,True,Q3,19280
+06075016500,"Census Tract 165, San Francisco County, California",5206,674,153096.0,34731.0,0.13790739084505532,False,True,True,Q2,17296
+06075016601,"Census Tract 166.01, San Francisco County, California",2836,484,134211.0,30604.0,0.1386194523485328,False,True,True,Q2,21956
+06075016602,"Census Tract 166.02, San Francisco County, California",1912,422,223877.0,11098.0,0.030134871198338894,False,True,True,Q4 (highest),17655
+06075016700,"Census Tract 167, San Francisco County, California",4852,761,239839.0,36267.0,0.09192336738661476,False,True,True,Q4 (highest),23500
+06075016801,"Census Tract 168.01, San Francisco County, California",4223,472,123147.0,43294.0,0.21371646108662531,False,True,True,Q2,16673
+06075016802,"Census Tract 168.02, San Francisco County, California",3943,677,135588.0,66373.0,0.2975803778171904,False,True,True,Q2,18169
+06075016900,"Census Tract 169, San Francisco County, California",2889,469,201827.0,75601.0,0.22771014141441037,False,True,True,Q4 (highest),15352
+06075017000,"Census Tract 170, San Francisco County, California",4061,536,229013.0,36415.0,0.0966616659993167,False,True,True,Q4 (highest),8325
+06075017101,"Census Tract 171.01, San Francisco County, California",4003,561,201944.0,30165.0,0.09080431217682665,False,True,True,Q4 (highest),9579
+06075017102,"Census Tract 171.02, San Francisco County, California",3165,368,173594.0,22006.0,0.07706203900356115,False,True,True,Q3,14976
+06075017602,"Census Tract 176.02, San Francisco County, California",3560,850,,,,False,False,True,,22846
+06075017603,"Census Tract 176.03, San Francisco County, California",4964,607,124291.0,34349.0,0.16799970282506205,False,True,True,Q2,20982
+06075017604,"Census Tract 176.04, San Francisco County, California",3965,401,101761.0,18881.0,0.11279185100531613,False,True,True,Q1 (lowest),9352
+06075017700,"Census Tract 177, San Francisco County, California",2946,349,124679.0,74100.0,0.3612925408863335,False,False,True,,35975
+06075017801,"Census Tract 178.01, San Francisco County, California",3019,383,28408.0,7277.0,0.15572050854290798,False,True,True,Q1 (lowest),3207
+06075017803,"Census Tract 178.03, San Francisco County, California",2415,484,85909.0,68359.0,0.48371675959799265,False,False,True,,6353
+06075017804,"Census Tract 178.04, San Francisco County, California",4380,596,134264.0,15623.0,0.07073574776328703,False,True,True,Q2,18405
+06075017903,"Census Tract 179.03, San Francisco County, California",2429,417,93269.0,26466.0,0.17249840568025923,False,True,True,Q1 (lowest),661
+06075018000,"Census Tract 180, San Francisco County, California",3492,639,212439.0,55153.0,0.15782252587551288,False,True,True,Q4 (highest),14854
+06075020101,"Census Tract 201.01, San Francisco County, California",3943,655,135759.0,34324.0,0.15369628161256882,False,True,True,Q2,23504
+06075020102,"Census Tract 201.02, San Francisco County, California",3463,874,100761.0,64064.0,0.386505501643134,False,False,True,,23679
+06075020201,"Census Tract 202.01, San Francisco County, California",1905,369,94265.0,66756.0,0.43050076926958647,False,False,True,,10188
+06075020202,"Census Tract 202.02, San Francisco County, California",3979,529,166985.0,40083.0,0.14592068359160446,False,True,True,Q3,10669
+06075020300,"Census Tract 203, San Francisco County, California",3419,507,182547.0,44542.0,0.14833003909906167,False,True,True,Q3,17322
+06075020401,"Census Tract 204.01, San Francisco County, California",3400,358,196667.0,43939.0,0.13581657470685138,False,True,True,Q4 (highest),5165
+06075020402,"Census Tract 204.02, San Francisco County, California",4061,481,152097.0,30439.0,0.12165888457879613,False,True,True,Q2,5837
+06075020500,"Census Tract 205, San Francisco County, California",2789,453,250001.0,,,True,True,True,Q4 (highest),12933
+06075020601,"Census Tract 206.01, San Francisco County, California",3007,504,235568.0,36024.0,0.09296291578608579,False,True,True,Q4 (highest),13946
+06075020602,"Census Tract 206.02, San Francisco County, California",2379,445,207958.0,88319.0,0.25817406256132325,False,True,True,Q4 (highest),3860
+06075020701,"Census Tract 207.01, San Francisco County, California",3357,591,223707.0,44389.0,0.12062293325141986,False,True,True,Q4 (highest),9502
+06075020702,"Census Tract 207.02, San Francisco County, California",1995,243,160179.0,19527.0,0.07410782135813826,False,True,True,Q3,8731
+06075020801,"Census Tract 208.01, San Francisco County, California",3767,762,133953.0,38034.0,0.1726051125721477,False,True,True,Q2,30788
+06075020802,"Census Tract 208.02, San Francisco County, California",2188,450,119667.0,77494.0,0.39366587772456607,False,False,True,,23273
+06075020900,"Census Tract 209, San Francisco County, California",3746,727,96250.0,12171.0,0.07687048513796234,False,True,True,Q1 (lowest),27006
+06075021000,"Census Tract 210, San Francisco County, California",3609,647,178558.0,73379.0,0.24981963750056982,False,True,True,Q3,10091
+06075021100,"Census Tract 211, San Francisco County, California",4086,405,250001.0,,,True,True,True,Q4 (highest),7277
+06075021200,"Census Tract 212, San Francisco County, California",2917,364,201786.0,26857.0,0.08090969526625712,False,True,True,Q4 (highest),3933
+06075021300,"Census Tract 213, San Francisco County, California",2427,448,208641.0,47805.0,0.1392860956070774,False,True,True,Q4 (highest),3442
+06075021400,"Census Tract 214, San Francisco County, California",3460,382,213462.0,43123.0,0.1228068211937183,False,True,True,Q4 (highest),7625
+06075021500,"Census Tract 215, San Francisco County, California",5181,685,178488.0,29760.0,0.10135799275208611,False,True,True,Q3,8061
+06075021600,"Census Tract 216, San Francisco County, California",4531,572,237083.0,35980.0,0.09225604714607084,False,True,True,Q4 (highest),3334
+06075021700,"Census Tract 217, San Francisco County, California",4432,643,133300.0,40064.0,0.18270829105452654,False,True,True,Q2,5592
+06075021800,"Census Tract 218, San Francisco County, California",4208,502,250001.0,,,True,True,True,Q4 (highest),7022
+06075022600,"Census Tract 226, San Francisco County, California",4452,435,232036.0,39380.0,0.10317023964576087,False,True,True,Q4 (highest),8504
+06075022702,"Census Tract 227.02, San Francisco County, California",1960,374,250001.0,,,True,True,True,Q4 (highest),3248
+06075022704,"Census Tract 227.04, San Francisco County, California",4026,527,250001.0,,,True,True,True,Q4 (highest),5343
+06075022801,"Census Tract 228.01, San Francisco County, California",4765,944,160417.0,46492.0,0.17618216262467767,False,True,True,Q3,29262
+06075022802,"Census Tract 228.02, San Francisco County, California",2103,255,107083.0,42545.0,0.24152500289026715,False,True,True,Q1 (lowest),6687
+06075022803,"Census Tract 228.03, San Francisco County, California",4117,627,164665.0,41143.0,0.15188985060116067,False,True,True,Q3,11055
+06075022901,"Census Tract 229.01, San Francisco County, California",4542,646,101617.0,22137.0,0.13243003490698266,False,True,True,Q1 (lowest),14389
+06075022902,"Census Tract 229.02, San Francisco County, California",1891,255,205583.0,89893.0,0.2658108919896233,False,True,True,Q4 (highest),7412
+06075022903,"Census Tract 229.03, San Francisco County, California",2798,543,189875.0,70187.0,0.22471030573225464,False,True,True,Q3,25759
+06075023001,"Census Tract 230.01, San Francisco County, California",5108,785,129866.0,71725.0,0.33574471923526317,False,False,True,,10047
+06075023003,"Census Tract 230.03, San Francisco County, California",3812,447,102137.0,50792.0,0.30230568495922977,False,False,True,,5945
+06075023102,"Census Tract 231.02, San Francisco County, California",3231,709,43882.0,18747.0,0.2597044934958896,False,True,True,Q1 (lowest),5368
+06075023103,"Census Tract 231.03, San Francisco County, California",4545,645,30486.0,9786.0,0.19513665847316033,False,True,True,Q1 (lowest),3490
+06075023200,"Census Tract 232, San Francisco County, California",3570,739,82019.0,40519.0,0.30031591390103807,False,False,True,,22965
+06075023300,"Census Tract 233, San Francisco County, California",3818,517,89531.0,32995.0,0.22403134958705273,False,True,True,Q1 (lowest),5719
+06075023400,"Census Tract 234, San Francisco County, California",3536,794,62647.0,19009.0,0.18445612878994927,False,True,True,Q1 (lowest),10742
+06075025100,"Census Tract 251, San Francisco County, California",3504,580,165759.0,42807.0,0.15698992151989216,False,True,True,Q3,7262
+06075025200,"Census Tract 252, San Francisco County, California",5415,686,197853.0,96390.0,0.29615797931217147,False,True,True,Q4 (highest),12022
+06075025300,"Census Tract 253, San Francisco County, California",4302,931,181578.0,25731.0,0.08614449596731873,False,True,True,Q3,14596
+06075025401,"Census Tract 254.01, San Francisco County, California",3567,674,204844.0,55345.0,0.16424389730573533,False,True,True,Q4 (highest),9313
+06075025402,"Census Tract 254.02, San Francisco County, California",2901,712,190625.0,32681.0,0.1042196422342917,False,True,True,Q4 (highest),4913
+06075025403,"Census Tract 254.03, San Francisco County, California",4410,649,147083.0,76803.0,0.31743134012354995,False,False,True,,6637
+06075025501,"Census Tract 255.01, San Francisco County, California",4235,1414,113920.0,34237.0,0.18269633038489122,False,True,True,Q1 (lowest),4691
+06075025502,"Census Tract 255.02, San Francisco County, California",3739,624,180341.0,29112.0,0.09813222970755385,False,True,True,Q3,9986
+06075025600,"Census Tract 256, San Francisco County, California",5419,673,144100.0,28691.0,0.12103634549630976,False,True,True,Q2,7130
+06075025701,"Census Tract 257.01, San Francisco County, California",4604,929,130538.0,5638.0,0.026255616166176162,False,True,True,Q2,10364
+06075025702,"Census Tract 257.02, San Francisco County, California",4545,570,125473.0,23576.0,0.1142230989425376,False,True,True,Q2,15669
+06075025800,"Census Tract 258, San Francisco County, California",1603,374,82188.0,46842.0,0.34646639338114715,False,False,True,,5882
+06075025900,"Census Tract 259, San Francisco County, California",4034,566,175524.0,39071.0,0.13531692407394438,False,True,True,Q3,7796
+06075026001,"Census Tract 260.01, San Francisco County, California",5625,945,120650.0,28736.0,0.14478817247508116,False,True,True,Q2,15028
+06075026002,"Census Tract 260.02, San Francisco County, California",3641,389,127768.0,45460.0,0.21629248605803186,False,True,True,Q2,4359
+06075026003,"Census Tract 260.03, San Francisco County, California",4639,639,105250.0,38558.0,0.2227032178414399,False,True,True,Q1 (lowest),6294
+06075026004,"Census Tract 260.04, San Francisco County, California",3840,421,146136.0,31459.0,0.13086448348151522,False,True,True,Q2,5512
+06075026100,"Census Tract 261, San Francisco County, California",6811,906,122222.0,32592.0,0.16210474347864384,False,True,True,Q2,15566
+06075026201,"Census Tract 262.01, San Francisco County, California",3856,496,160417.0,16077.0,0.060924043459454166,False,True,True,Q3,4477
+06075026202,"Census Tract 262.02, San Francisco County, California",3706,635,148429.0,15408.0,0.06310468540207151,False,True,True,Q2,4433
+06075026301,"Census Tract 263.01, San Francisco County, California",5019,755,115125.0,28621.0,0.1511295044041596,False,True,True,Q2,6972
+06075026302,"Census Tract 263.02, San Francisco County, California",4302,572,92031.0,24740.0,0.1634179100282682,False,True,True,Q1 (lowest),3084
+06075026303,"Census Tract 263.03, San Francisco County, California",4600,636,96146.0,29914.0,0.18913737889887192,False,True,True,Q1 (lowest),4171
+06075026401,"Census Tract 264.01, San Francisco County, California",3194,498,82045.0,39073.0,0.2895067778246833,False,True,True,Q1 (lowest),4048
+06075026402,"Census Tract 264.02, San Francisco County, California",4660,1346,151250.0,58644.0,0.23570147454093296,False,True,True,Q2,4531
+06075026403,"Census Tract 264.03, San Francisco County, California",3685,594,75156.0,54991.0,0.44479721288130014,False,False,True,,7174
+06075026404,"Census Tract 264.04, San Francisco County, California",2422,294,84415.0,15218.0,0.10959028407021541,False,True,True,Q1 (lowest),2277
+06075030101,"Census Tract 301.01, San Francisco County, California",4389,666,156156.0,14224.0,0.05537288679678205,False,True,True,Q2,10884
+06075030102,"Census Tract 301.02, San Francisco County, California",5120,413,208712.0,56453.0,0.1644272161193371,False,True,True,Q4 (highest),4509
+06075030201,"Census Tract 302.01, San Francisco County, California",3841,649,109659.0,29006.0,0.16079689535487618,False,True,True,Q1 (lowest),8569
+06075030202,"Census Tract 302.02, San Francisco County, California",4082,614,122697.0,72861.0,0.36099009116608777,False,False,True,,13743
+06075030301,"Census Tract 303.01, San Francisco County, California",6160,745,199167.0,16153.0,0.049302609807538374,False,True,True,Q4 (highest),5983
+06075030302,"Census Tract 303.02, San Francisco County, California",3552,398,216188.0,48434.0,0.13619239316809872,False,True,True,Q4 (highest),3093
+06075030400,"Census Tract 304, San Francisco County, California",5116,523,137448.0,38371.0,0.16970662262282024,False,True,True,Q2,5270
+06075030500,"Census Tract 305, San Francisco County, California",3641,393,177361.0,43593.0,0.1494144933292425,False,True,True,Q3,2483
+06075030600,"Census Tract 306, San Francisco County, California",2258,318,247500.0,26925.0,0.06613244911117251,False,True,True,Q4 (highest),3171
+06075030700,"Census Tract 307, San Francisco County, California",6624,586,185104.0,66184.0,0.21735583591092536,False,True,True,Q3,4375
+06075030800,"Census Tract 308, San Francisco County, California",5694,1153,186667.0,60647.0,0.1975039894767014,False,True,True,Q3,12094
+06075030900,"Census Tract 309, San Francisco County, California",6548,904,235109.0,52661.0,0.13616138028508823,False,True,True,Q4 (highest),7158
+06075031000,"Census Tract 310, San Francisco County, California",4374,555,206130.0,15349.0,0.04526608978870566,False,True,True,Q4 (highest),3873
+06075031100,"Census Tract 311, San Francisco County, California",6073,901,200545.0,34054.0,0.10322630709735424,False,True,True,Q4 (highest),8526
+06075031201,"Census Tract 312.01, San Francisco County, California",6176,1173,120962.0,35994.0,0.18089028838668167,False,True,True,Q2,11943
+06075031202,"Census Tract 312.02, San Francisco County, California",2869,408,181875.0,48462.0,0.16198038416946073,False,True,True,Q3,3222
+06075031301,"Census Tract 313.01, San Francisco County, California",3697,590,147938.0,88492.0,0.3636288774715079,False,False,True,,2354
+06075031302,"Census Tract 313.02, San Francisco County, California",4890,533,138000.0,17326.0,0.07632262895907668,False,True,True,Q2,10015
+06075031401,"Census Tract 314.01, San Francisco County, California",2533,396,99500.0,25344.0,0.15484107467428326,False,True,True,Q1 (lowest),4424
+06075031402,"Census Tract 314.02, San Francisco County, California",4199,697,155568.0,34103.0,0.13326202683637675,False,True,True,Q2,6690
+06075032601,"Census Tract 326.01, San Francisco County, California",4338,597,154444.0,28629.0,0.11268581114457908,False,True,True,Q2,16675
+06075032602,"Census Tract 326.02, San Francisco County, California",4118,522,163796.0,48087.0,0.1784672326856871,False,True,True,Q3,4595
+06075032700,"Census Tract 327, San Francisco County, California",6573,909,128244.0,44507.0,0.2109722642125303,False,True,True,Q2,8440
+06075032801,"Census Tract 328.01, San Francisco County, California",4021,778,154257.0,11807.0,0.046529542249519926,False,True,True,Q2,5955
+06075032802,"Census Tract 328.02, San Francisco County, California",4268,750,105195.0,27318.0,0.1578657439050448,False,True,True,Q1 (lowest),5283
+06075032901,"Census Tract 329.01, San Francisco County, California",6013,770,176000.0,24116.0,0.08329649074329926,False,True,True,Q3,4894
+06075032902,"Census Tract 329.02, San Francisco County, California",3720,784,126471.0,37072.0,0.17819239361407718,False,True,True,Q2,7907
+06075033001,"Census Tract 330.01, San Francisco County, California",3911,589,183021.0,56589.0,0.18795989478112107,False,True,True,Q3,4168
+06075033002,"Census Tract 330.02, San Francisco County, California",4015,542,181000.0,42152.0,0.1415708072343784,False,True,True,Q3,5797
+06075033100,"Census Tract 331, San Francisco County, California",3755,489,176806.0,43927.0,0.15103188503244003,False,True,True,Q3,2795
+06075033201,"Census Tract 332.01, San Francisco County, California",3316,429,,,,False,False,True,,1361
+06075033203,"Census Tract 332.03, San Francisco County, California",2895,490,76923.0,18006.0,0.14229679883175325,False,True,True,Q1 (lowest),1400
+06075033204,"Census Tract 332.04, San Francisco County, California",3816,702,58114.0,18457.0,0.19306984186725326,False,True,True,Q1 (lowest),963
+06075035101,"Census Tract 351.01, San Francisco County, California",3748,941,136176.0,55148.0,0.24618596566788767,False,True,True,Q2,4372
+06075035102,"Census Tract 351.02, San Francisco County, California",3755,479,167279.0,39558.0,0.1437563376955497,False,True,True,Q3,3595
+06075035201,"Census Tract 352.01, San Francisco County, California",5020,792,136295.0,36072.0,0.16088827526471,False,True,True,Q2,7000
+06075035202,"Census Tract 352.02, San Francisco County, California",4188,677,104877.0,24980.0,0.1447925697183034,False,True,True,Q1 (lowest),9473
+06075035300,"Census Tract 353, San Francisco County, California",6525,739,161074.0,32675.0,0.12331736893911173,False,True,True,Q3,8206
+06075035400,"Census Tract 354, San Francisco County, California",7140,1424,149794.0,22586.0,0.09165982072319542,False,True,True,Q2,7527
+06075040100,"Census Tract 401, San Francisco County, California",4315,813,175144.0,42110.0,0.1461584992607733,False,True,True,Q3,10067
+06075040200,"Census Tract 402, San Francisco County, California",4719,690,187679.0,66618.0,0.21577941292147748,False,True,True,Q3,14286
+06075042601,"Census Tract 426.01, San Francisco County, California",4342,786,138646.0,23006.0,0.10087135823858247,False,True,True,Q2,10911
+06075042602,"Census Tract 426.02, San Francisco County, California",3202,389,156726.0,29255.0,0.1134731603491149,False,True,True,Q3,7900
+06075042700,"Census Tract 427, San Francisco County, California",5134,509,102584.0,21100.0,0.12503653318611813,False,True,True,Q1 (lowest),8965
+06075042800,"Census Tract 428, San Francisco County, California",2471,235,250001.0,,,True,True,True,Q4 (highest),2405
+06075045100,"Census Tract 451, San Francisco County, California",4713,876,211111.0,46333.0,0.1334177633889684,False,True,True,Q4 (highest),10011
+06075045201,"Census Tract 452.01, San Francisco County, California",3045,309,166944.0,34456.0,0.12546660351096747,False,True,True,Q3,6208
+06075045202,"Census Tract 452.02, San Francisco County, California",3332,829,133977.0,53496.0,0.24273095189205116,False,True,True,Q2,8709
+06075047600,"Census Tract 476, San Francisco County, California",5098,782,180000.0,30694.0,0.10366092536305302,False,True,True,Q3,11298
+06075047701,"Census Tract 477.01, San Francisco County, California",4724,628,121923.0,27872.0,0.13896857070112043,False,True,True,Q2,8727
+06075047702,"Census Tract 477.02, San Francisco County, California",3135,497,112500.0,27837.0,0.150419452887538,False,True,True,Q1 (lowest),7076
+06075047801,"Census Tract 478.01, San Francisco County, California",4132,426,172375.0,36523.0,0.12880308403737345,False,True,True,Q3,9709
+06075047802,"Census Tract 478.02, San Francisco County, California",3581,650,129415.0,20211.0,0.094937388930571,False,True,True,Q2,6567
+06075047902,"Census Tract 479.02, San Francisco County, California",3236,492,125750.0,32942.0,0.15924876274269278,False,True,True,Q2,4284
+06075047903,"Census Tract 479.03, San Francisco County, California",3348,596,144766.0,33490.0,0.14063151992858658,False,True,True,Q2,4618
+06075047904,"Census Tract 479.04, San Francisco County, California",3077,635,105577.0,47058.0,0.2709556715012852,False,True,True,Q1 (lowest),6862
+06075060100,"Census Tract 601, San Francisco County, California",3901,645,219750.0,58390.0,0.16152646520811506,False,True,True,Q4 (highest),1108
+06075060400,"Census Tract 604, San Francisco County, California",1935,413,77045.0,40475.0,0.3193570409745538,False,False,True,,2661
+06075060502,"Census Tract 605.02, San Francisco County, California",2595,526,39559.0,32503.0,0.49947325801920583,False,False,True,,1301
+06075060701,"Census Tract 607.01, San Francisco County, California",8602,801,231225.0,62213.0,0.16356126235285107,False,True,True,Q4 (highest),10195
+06075060702,"Census Tract 607.02, San Francisco County, California",2608,315,147903.0,14826.0,0.06093700572298607,False,True,True,Q2,5604
+06075060703,"Census Tract 607.03, San Francisco County, California",6388,1465,179727.0,55757.0,0.18859065597682997,False,True,True,Q3,4641
+06075061000,"Census Tract 610, San Francisco County, California",4295,578,155968.0,40444.0,0.15763501639491476,False,True,True,Q2,6875
+06075061101,"Census Tract 611.01, San Francisco County, California",1723,504,24167.0,7607.0,0.19134837213648745,False,True,True,Q1 (lowest),8550
+06075061102,"Census Tract 611.02, San Francisco County, California",1982,349,28958.0,25902.0,0.5437494528812402,False,False,True,,5007
+06075061200,"Census Tract 612, San Francisco County, California",4086,803,128380.0,40345.0,0.19104093991479512,False,True,True,Q2,19295
+06075061401,"Census Tract 614.01, San Francisco County, California",2815,506,148598.0,85610.0,0.35022377953599215,False,False,True,,4358
+06075061402,"Census Tract 614.02, San Francisco County, California",2760,441,226290.0,67216.0,0.18056825433539367,False,True,True,Q4 (highest),2378
+06075061501,"Census Tract 615.01, San Francisco County, California",1862,483,229363.0,120085.0,0.3182727815733139,False,False,True,,9160
+06075061502,"Census Tract 615.02, San Francisco County, California",2500,587,122422.0,67094.0,0.33316418731778297,False,False,True,,5780
+06075061503,"Census Tract 615.03, San Francisco County, California",3552,631,188441.0,27520.0,0.08877836183566619,False,True,True,Q3,16627
+06075061504,"Census Tract 615.04, San Francisco County, California",2133,528,231414.0,68901.0,0.1809964236518911,False,True,True,Q4 (highest),1485
+06075061505,"Census Tract 615.05, San Francisco County, California",925,128,250001.0,,,True,True,True,Q4 (highest),287
+06075061506,"Census Tract 615.06, San Francisco County, California",4429,993,250001.0,,,True,True,True,Q4 (highest),3385
+06075061507,"Census Tract 615.07, San Francisco County, California",1387,223,118661.0,98610.0,0.5051810515148144,False,False,True,,7363
+06075061508,"Census Tract 615.08, San Francisco County, California",2307,337,157314.0,58971.0,0.22787947810649392,False,True,True,Q3,2609
+06075980200,"Census Tract 9802, San Francisco County, California",160,12,,,,False,False,True,,588
+06075980300,"Census Tract 9803, San Francisco County, California",58,29,107188.0,43473.0,0.24655143880938446,False,True,True,,23174
+06075980401,"Census Tract 9804.01, San Francisco County, California",0,14,,,,False,False,True,,0
+06075980501,"Census Tract 9805.01, San Francisco County, California",146,52,12908.0,1255.0,0.05910427123727139,False,True,True,,2437
+06075980600,"Census Tract 9806, San Francisco County, California",1295,182,154375.0,47835.0,0.18836616910525086,False,True,True,Q2,2101
+06075980900,"Census Tract 9809, San Francisco County, California",439,157,,,,False,False,True,,24330
+06075990100,"Census Tract 9901, San Francisco County, California",0,14,,,,False,False,False,,0
+06075990200,"Census Tract 9902, San Francisco County, California",0,14,,,,False,False,False,,0

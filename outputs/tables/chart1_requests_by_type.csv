@@ -1,11 +1,21 @@
-request_type,requests,pct
-Street and Sidewalk Cleaning,1693861,69.56513703895968
-Graffiti,281327,11.553811858091903
-Encampments,166371,6.8326866338552925
-Abandoned Vehicle,73406,3.0147092645039195
-Tree Maintenance,48628,1.997102173041667
-Illegal Postings,47568,1.953569058304804
-Sewer,45529,1.8698294159005933
-Sidewalk and Curb,39192,1.6095753139312539
-Street Defects,26623,1.093379352490094
-Streetlights,12423,0.5101998909207993
+request_type,closure_kind,requests,pct
+Street and Sidewalk Cleaning,work_done,1147283,54.36829390116415
+Parking Enforcement,enforcement_visit,386456,18.313662268043974
+Graffiti,work_done,147869,7.007325351174246
+Abandoned Vehicle,enforcement_visit,59646,2.826548687663669
+Encampments,work_done,55484,2.629316758648208
+Graffiti,owner_notice,41522,1.9676751937962456
+Tree Maintenance,scheduled,31916,1.5124589731997728
+Encampments,enforcement_visit,31489,1.4922239819240397
+Sign Repair,work_done,31374,1.4867742770137133
+Sidewalk and Curb,owner_notice,28625,1.3565026352877396
+Sewer,work_done,25384,1.2029157342932397
+Illegal Postings,work_done,22784,1.0797050145815148
+Rec and Park,work_done,20745,0.9830793770845121
+Street Defects,work_done,18597,0.8812883671072872
+Damaged Property,work_done,13968,0.6619258972820663
+Blocked Street or Sidewalk,enforcement_visit,13423,0.6360990348809548
+Litter Receptacles,work_done,10883,0.5157316394702697
+Blocked Street or Sidewalk,work_done,10503,0.4977239188970176
+Rec and Park,enforcement_visit,6990,0.33124728107113716
+Streetlights,work_done,5265,0.24950170741624278
