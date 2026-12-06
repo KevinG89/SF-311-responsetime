@@ -22,42 +22,62 @@ STEPS = ["download", "clean", "join", "charts"]
 
 
 def make_charts():
-    """The map, chart tables, charts and captions (from requests_with_tracts / sf_tracts)."""
+    """The four charts, their tables and captions (visualizations/ and outputs/tables/).
+
+    Fig 1: tract income and requests per 150 m square (.png + .html). Fig 2: median time to close by
+    year and income group (.png + .html). Fig 3: requests by request type and closure kind (.png).
+    Fig 4: one bubble per tract, sized by the median time to close (.png + .html).
+    """
+    import geopandas as gpd
+
+    from src.visualization import interactive
+
     requests = load_data.load_requests_with_tracts()  # requests in a tract with an income group
     all_clean = load_data.load_requests_with_tracts(in_income_group=False)
-    print(f"{len(all_clean):,} cleaned requests, {len(requests):,} in a tract with an income group")
+    quartiles = pd.read_csv(config.LOGS / "income_quartiles.csv", index_col=0)
+    tracts = gpd.read_parquet(config.SF_TRACTS)
+    default = ("Street and Sidewalk Cleaning", "work_done")  # group shown in the .png files
     captions = {}
 
-    # map: cleaned requests per tract (a check of the spatial join)
-    captions["requests_by_tract.png"] = plot_results.plot_request_map(load_data.load_sf_tracts())
+    # fig 1: map. Requests counted in 150 m squares (CP101 Lab 11 grid), except the groups in HIDE_POINTS
+    # (a small square can point to where one person stays)
+    points = pd.read_parquet(config.REQUESTS_WITH_TRACTS, columns=["request_type", "closure_kind", "GEOID", "lat", "lon"])
+    points = points.loc[points["GEOID"].notna()]
+    for request_type, kind in config.HIDE_POINTS:
+        points = points.loc[~((points["request_type"] == request_type) & (points["closure_kind"] == kind))]
+    points = gpd.GeoDataFrame(geometry=gpd.points_from_xy(points["lon"], points["lat"]), crs=4326)
+    grid = compute_metrics.request_grid(points, tracts)
+    grid.drop(columns="geometry").to_csv(config.TABLES / "fig1_requests_per_square.csv")
+    captions["fig1_requests_income_map"] = plot_results.plot_request_map(tracts, grid, quartiles)
+    interactive.make_request_map(tracts, grid)
 
-    # chart 1: number of requests of each request type and closure kind (all cleaned requests)
+    # fig 2: median time to close by year and income group
+    by_year = compute_metrics.trends_by_year(requests, quartiles["residents"])
+    by_year.to_csv(config.TABLES / "fig2_median_time_by_year.csv", index=False)
+    captions["fig2_median_time_by_year"] = plot_results.plot_median_time_by_year(by_year, *default)
+    interactive.make_median_time_chart(by_year, default)
+
+    # fig 3: the sample by request type and closure kind (all cleaned requests)
     by_type = compute_metrics.requests_by_type_and_kind(all_clean)
-    by_type.to_csv(config.TABLES / "chart1_requests_by_type.csv")
-    captions["chart1_requests_by_type.png"] = plot_results.plot_requests_by_type(by_type)
+    by_type.to_csv(config.TABLES / "fig3_requests_by_type.csv")
+    captions["fig3_requests_by_type"] = plot_results.plot_requests_by_type(by_type)
 
-    # chart 2 (main): time to close by income quartile, inside each request type x closure kind
-    within = compute_metrics.time_to_close_within_groups(requests)
-    within.to_csv(config.TABLES / "chart2_time_to_close_within_groups.csv")
-    captions["chart2_time_to_close_within_groups.png"] = (
-        plot_results.plot_time_to_close_within_groups(within))
-
-    # chart 3: total requests per year in each income quartile (counts, not per resident)
-    by_year = compute_metrics.requests_by_year(requests)
-    by_year.to_csv(config.TABLES / "chart3_requests_by_year.csv")
-    captions["chart3_requests_by_year.png"] = plot_results.plot_requests_by_year(by_year)
-
-    # chart 4 (background): time to close by income quartile, all types together
-    pooled = compute_metrics.time_to_close_all_requests(requests)
-    pooled.to_csv(config.TABLES / "chart4_time_to_close_all_requests.csv")
-    captions["chart4_time_to_close_all_requests.png"] = (
-        plot_results.plot_time_to_close_all_requests(pooled))
+    # fig 4: one bubble per tract (median time to close), plus the Q1-Q4 medians of each group
+    in_tract = all_clean.loc[all_clean["GEOID"].notna()]
+    by_tract = compute_metrics.tract_medians(in_tract)
+    by_income = compute_metrics.time_to_close_within_groups(requests)
+    by_tract.to_csv(config.TABLES / "fig4_tract_median_time.csv", index=False)
+    by_income.to_csv(config.TABLES / "fig4_median_time_by_income_group.csv")
+    captions["fig4_median_time_bubble_map"] = plot_results.plot_bubble_map(
+        tracts, by_tract, by_income, quartiles, *default)
+    interactive.make_bubble_map(tracts, by_tract, by_income, default)
 
     text = "\n\n".join(f"**{name}**: {caption}" for name, caption in captions.items())
     (config.VISUALIZATIONS / "chart_captions.md").write_text(
-        "# Chart captions\n\nTime to close = days from Opened to Closed; medians use closed "
-        "requests. Income quartiles are tract groups (Q1 lowest). Requests opened 2022-2025.\n\n"
-        + text + "\n", encoding="utf-8")
+        "# Chart captions\n\nTime to close = days from Opened to Closed; medians use closed requests. "
+        "Income groups are quartiles of census tracts by median household income (Q1 lowest). "
+        "Requests opened 2022-2025. Fig 1, 2 and 4 have a .png (slides, report) and an interactive .html; "
+        "Fig 3 is a .png.\n\n" + text + "\n", encoding="utf-8")
     print(text)
 
 
