@@ -1,43 +1,71 @@
 # Functions that clean and prepare the data.
-#   clean_requests()  clean the 311 requests, write the row counts to logs/
+#   clean_requests()  clean the 311 requests opened 2022-2025, write the row counts to logs/
 #   clean_acs()       clean the ACS income and population table
-#   spatial_join()    put every cleaned request in its census tract (gpd.sjoin)
+#   spatial_join()    put every cleaned request in its census tract (gpd.sjoin) and add tract income
+#
+# The rules are written once, here and in data/reference/. The notebooks call these functions.
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 
+from src.analysis import compute_metrics
 from src.data import load_data
 from src.utils import config
 
-# "Mobile/Open311" was renamed "Mobile" in June 2024; small channels become "Other"
-CHANNELS = {
-    "Phone": "Phone",
-    "Web": "Web",
-    "Mobile/Open311": "Mobile",
-    "Mobile": "Mobile",
-    "Integrated Agency": "Integrated Agency",
-}
+# subtypes and queues used by the rules (regular expressions)
+LITTER_REPAIR = r"garbage_can_repair|abandoned_toter|tipped_over|door_lock|liner_issue|debris_box|sensor_repair"
+NON_CITY_SUBTYPES = r"Mail_box|ATT_Property"
+PRIVATE_GRAFFITI = r"Building_commercial|Building_residential|Building_other|Sidewalk_in_front_of_property"
 
-# our cleaning rules, in the order we apply them
+# our cleaning rules, in the order we apply them; a removed request counts under the first rule it breaks
 RULES = {
-    "repeated_id": "The same service_request_id appears again (first copy kept)",
+    "outside_study_period": "Opened before 2022 (the raw download starts in 2020)",
+    "repeated_id": "The same service_request_id appears again in 2022-2025 (first copy kept)",
     "test_record": "Test records (source = 'Test')",
-    "out_of_scope_type": "Not one of the in-scope request types (category_map.csv)",
+    "type_out_of_scope": "Request type we do not study (request_type_scope.csv)",
+    "subtype_out_of_scope": "Litter Receptacles that are not repairs; Sewer cases in Water or Hydrant queues",
+    "non_city_handler": "Handled by a non-City organization (AT&T, PG&E, CBD, USPS)",
+    "duplicate_or_routing_queue": "Duplicate Case Hold, 311 Supervisor, AI Routing or Hold queue",
     "closed_duplicate": "Closure note says: duplicate (status_rules.csv)",
-    "closed_transferred": "Closure note says: transferred (status_rules.csv)",
-    "closed_administrative": "Closure note says: administrative (status_rules.csv)",
-    "closed_not_actionable": "Closure note says: not actionable (status_rules.csv)",
+    "closed_transferred": "Closure note says: transferred, unless the area was cleaned first (status_rules.csv)",
+    "closed_administrative": "Closure note says: administrative or closed automatically (status_rules.csv)",
+    "closed_not_actionable": "Closure note says: invalid, not enough information or cancelled (status_rules.csv)",
     "bad_dates": "Closed before it was opened, after the download, or 'Closed' with no date",
     "missing_location": "No coordinates, or the (0, 0) placeholder",
     "outside_san_francisco": "Coordinates outside the San Francisco bounding box",
 }
 
+# the fields each rule looks at (for the log)
+RULE_FIELDS = {
+    "outside_study_period": "requested_datetime",
+    "repeated_id": "service_request_id",
+    "test_record": "source",
+    "type_out_of_scope": "service_name, service_subtype -> request_type",
+    "subtype_out_of_scope": "service_subtype, agency_responsible",
+    "non_city_handler": "agency_responsible, service_subtype",
+    "duplicate_or_routing_queue": "agency_responsible",
+    "closed_duplicate": "status_notes",
+    "closed_transferred": "status_notes",
+    "closed_administrative": "status_notes",
+    "closed_not_actionable": "status_notes",
+    "bad_dates": "requested_datetime, closed_date, status_description",
+    "missing_location": "lat, long",
+    "outside_san_francisco": "lat, long",
+}
+
+# columns saved for kept requests (the raw fields are kept as they are, e.g. source)
 OUTPUT_COLUMNS = [
-    "service_request_id", "request_type", "opened", "closed", "year", "is_open",
-    "days_to_close", "days_open_at_snapshot", "closed_date_only", "channel", "lat", "lon",
-    "closure_note_category", "service_name", "service_subtype", "service_details", "source",
-    "agency_responsible", "status_notes", "supervisor_district", "analysis_neighborhood",
+    "service_request_id", "request_type", "closure_kind", "handler_group", "opened", "closed",
+    "year", "is_open", "days_to_close", "days_open_at_snapshot", "closed_in_later_year",
+    "closed_date_only", "closed_under_1min", "closed_over_365d", "lat", "lon",
+    "service_name", "service_subtype", "service_details", "source", "agency_responsible",
+    "status_description", "status_notes", "supervisor_district", "analysis_neighborhood",
+]
+# columns saved for removed requests
+REMOVED_COLUMNS = [
+    "service_request_id", "year", "opened", "request_type", "service_name", "service_subtype",
+    "agency_responsible", "handler_group", "status_notes", "closure_note_category", "removed_reason",
 ]
 
 # codes the Census writes instead of a number when there is no estimate
@@ -53,15 +81,14 @@ ANNOTATION_CODES = {
 
 # ---------- 311 requests ----------
 
-def clean_year(df, category_map, status_rules, snapshot):
-    """Clean one year of raw 311 requests and label the rule each removed request breaks."""
+def prepare_year(df, category_map, status_rules, snapshot):
+    """Fix the column types and add our columns to one year of raw requests. Removes no rows."""
     # rows with a subtype match on name + subtype, rows with "*" match any subtype of that name
     by_subtype = category_map.loc[category_map["service_subtype"] != "*",
                                   ["service_name", "service_subtype", "request_type"]]
     by_name = category_map.loc[category_map["service_subtype"] == "*",
                                ["service_name", "request_type"]]
     by_name = by_name.rename(columns={"request_type": "type_by_name"})
-    in_scope_types = category_map.loc[category_map["in_scope"], "request_type"].unique()
 
     # 1. fix the column types
     for col in ["service_name", "service_subtype", "service_details", "source",
@@ -82,15 +109,19 @@ def clean_year(df, category_map, status_rules, snapshot):
     df.loc[no_location, "lat"] = np.nan
     df.loc[no_location, "lon"] = np.nan
 
+    # 2. time to close = days from Opened (requested_datetime) to Closed (closed_date)
     df["year"] = df["opened"].dt.year
     df["is_open"] = df["closed"].isna()
     df["days_to_close"] = (df["closed"] - df["opened"]).dt.total_seconds() / 86400
     df["days_open_at_snapshot"] = (snapshot - df["opened"]).dt.total_seconds() / 86400
     df.loc[~df["is_open"], "days_open_at_snapshot"] = np.nan
+    df["closed_in_later_year"] = df["closed"].dt.year > df["year"]
+    # flags (kept, not removed): the closing time may be less exact
     df["closed_date_only"] = df["closed"] == df["closed"].dt.normalize()
-    df["channel"] = df["source"].map(CHANNELS).fillna("Other")
+    df["closed_under_1min"] = df["days_to_close"] < 1 / (24 * 60)
+    df["closed_over_365d"] = df["days_to_close"] > 365
 
-    # 2. request type from category_map.csv
+    # 3. request type from category_map.csv (joins the old and new names of the June 2024 rename)
     n = len(df)
     df = df.merge(by_subtype, on=["service_name", "service_subtype"], how="left",
                   validate="many_to_one")
@@ -98,9 +129,8 @@ def clean_year(df, category_map, status_rules, snapshot):
     assert len(df) == n
     df["request_type"] = df["request_type"].fillna(df["type_by_name"])
     assert df["request_type"].notna().all(), "a category is missing from category_map.csv"
-    df["in_scope"] = df["request_type"].isin(in_scope_types)
 
-    # 3. label the closure notes with status_rules.csv (the first rule that matches wins)
+    # 4. label the closure notes with status_rules.csv (the first rule that matches wins)
     notes = df["status_notes"].fillna("").str.lower().str.replace("_", " ", regex=False)
     notes = notes.str.split().str.join(" ")  # split and rejoin, so repeated spaces become one
     df["closure_note_category"] = None
@@ -111,16 +141,71 @@ def clean_year(df, category_map, status_rules, snapshot):
             match = match & ~notes.str.contains(unless)
         df.loc[match, "closure_note_category"] = reason
 
-    # 4. which rules does each request break?
+    # 5. who handled it, and what a closed case means
+    df["handler_group"] = handler_group(df)
+    df["closure_kind"] = closure_kind(df)
+    return df
+
+
+def handler_group(df):
+    """Who handled the request, from the queue in agency_responsible.
+
+    city_department, city_contractor (Recology, Clear Channel), non_city, or routing (a queue
+    that only holds or passes on the case). agency_responsible is the queue that had the case
+    last; 311 itself is where every request comes in, so it is not a handler here.
+    """
+    agency = df["agency_responsible"].fillna("")
+    group = pd.Series("city_department", index=df.index)
+    group[agency.str.contains(config.CONTRACTOR_QUEUES, case=False)] = "city_contractor"
+    group[agency.str.contains(config.ROUTING_QUEUES, case=False)] = "routing"
+    # a non-City queue counts as non-City even if it is also a Hold queue
+    non_city = (agency.str.contains(config.NON_CITY_QUEUES, case=False)
+                | ((df["request_type"] == "Graffiti")
+                   & df["service_subtype"].fillna("").str.contains(NON_CITY_SUBTYPES)))
+    group[non_city] = "non_city"
+    return group
+
+
+def closure_kind(df):
+    """What a closed case means: work_done, enforcement_visit, owner_notice or scheduled."""
+    t = df["request_type"]
+    sub = df["service_subtype"].fillna("")
+    agency = df["agency_responsible"].fillna("")
+    kind = pd.Series("work_done", index=df.index)
+    enforcement = (t.isin(["Parking Enforcement", "Abandoned Vehicle"])
+                   | ((t == "Encampments") & agency.str.contains("Individual", case=False))
+                   | ((t == "Rec and Park") & sub.str.contains("patrol", case=False))
+                   | ((t == "Blocked Street or Sidewalk")
+                      & agency.str.contains("Access/Mobility", regex=False)))
+    notice = ((t == "Sidewalk and Curb")
+              | ((t == "Graffiti") & ((df["service_name"] == "Graffiti Private")
+                                      | sub.str.contains(PRIVATE_GRAFFITI))))
+    kind[enforcement] = "enforcement_visit"
+    kind[notice] = "owner_notice"
+    kind[t == "Tree Maintenance"] = "scheduled"
+    return kind
+
+
+def find_removed_reason(df, keep_types, repeated, snapshot):
+    """Label each request with the first rule it breaks (kept requests stay empty)."""
+    t = df["request_type"]
+    sub = df["service_subtype"].fillna("")
+    agency = df["agency_responsible"].fillna("")
     note = df["closure_note_category"]
     bad_dates = ((df["closed"] < df["opened"]) | (df["closed"] > snapshot)
                  | ((df["status_description"] == "Closed") & df["closed"].isna()))
     inside_sf = (df["lat"].between(config.MIN_LAT, config.MAX_LAT)
                  & df["lon"].between(config.MIN_LON, config.MAX_LON))
     breaks = {
-        "repeated_id": df["service_request_id"].duplicated(),
+        "outside_study_period": ~df["year"].isin(config.YEARS),
+        "repeated_id": repeated,
         "test_record": df["source"] == "Test",
-        "out_of_scope_type": ~df["in_scope"],
+        "type_out_of_scope": ~t.isin(keep_types),
+        "subtype_out_of_scope": (((t == "Litter Receptacles")
+                                  & ~sub.str.contains(LITTER_REPAIR, case=False))
+                                 | ((t == "Sewer") & agency.str.contains("Water|Hydrant", case=False))),
+        "non_city_handler": df["handler_group"] == "non_city",
+        "duplicate_or_routing_queue": df["handler_group"] == "routing",
         "closed_duplicate": note == "duplicate",
         "closed_transferred": note == "transferred",
         "closed_administrative": note == "administrative",
@@ -129,7 +214,6 @@ def clean_year(df, category_map, status_rules, snapshot):
         "missing_location": df["lat"].isna() | df["lon"].isna(),
         "outside_san_francisco": ~inside_sf,
     }
-    # a removed request gets the first rule it breaks; kept requests stay empty
     df["removed_reason"] = None
     for rule in RULES:
         df.loc[df["removed_reason"].isna() & breaks[rule], "removed_reason"] = rule
@@ -137,8 +221,8 @@ def clean_year(df, category_map, status_rules, snapshot):
 
 
 def removal_table(rows, column):
-    """How many rows each rule removed, for every value of column (year, type or channel)."""
-    table = pd.crosstab(rows[column], rows["removed_reason"])
+    """How many rows each rule removed, for every value of column (year or request type)."""
+    table = pd.crosstab(rows[column], rows["removed_reason"].fillna("kept"))
     table = table.reindex(columns=list(RULES) + ["kept"], fill_value=0)
     table["raw"] = table.sum(axis=1)
     table["pct_kept"] = (100 * table["kept"] / table["raw"]).round(1)
@@ -146,28 +230,53 @@ def removal_table(rows, column):
 
 
 def clean_requests():
-    """Clean every year of 311 requests; save the kept and removed rows and the row counts."""
+    """Clean the requests opened 2022-2025; save the kept and removed rows and the row counts.
+
+    The raw files of 2020-2021 stay in data/raw/; their rows are only counted (outside_study_period).
+    """
     category_map, status_rules = load_data.load_reference()
-    in_scope_types = category_map.loc[category_map["in_scope"], "request_type"].unique()
+    type_scope = load_data.load_type_scope()
+    keep_types = type_scope.loc[type_scope["keep"], "request_type"].tolist()
     snapshot = load_data.load_download_time()
 
-    clean_parts = []
-    removed_parts = []
-    n_raw = 0
-    for year in config.YEARS:
+    # rows opened before the study period: count them, no need to clean them
+    n_before = sum(len(pd.read_parquet(config.SF311_RAW / str(year), columns=["service_request_id"]))
+                   for year in config.DOWNLOAD_YEARS if year < config.YEARS[0])
+
+    # repeated ids over the four study years: read only the id column of each year
+    ids = [pd.read_parquet(config.SF311_RAW / str(year), columns=["service_request_id"])
+           for year in config.YEARS]
+    sizes = [len(part) for part in ids]
+    repeated_all = pd.concat(ids, ignore_index=True)["service_request_id"].duplicated()
+
+    # one year at a time, to save memory
+    clean_parts, removed_parts, count_parts = [], [], []
+    start = 0
+    for year, size in zip(config.YEARS, sizes):
         df = load_data.load_raw_311(year)
-        n_raw += len(df)
-        df = clean_year(df, category_map, status_rules, snapshot)
+        assert len(df) == size
+        repeated = repeated_all.iloc[start:start + size].to_numpy()
+        start += size
+        df = prepare_year(df, category_map, status_rules, snapshot)
+        df = find_removed_reason(df, keep_types, repeated, snapshot)
         kept = df["removed_reason"].isna()
         clean_parts.append(df.loc[kept, OUTPUT_COLUMNS])
-        removed_parts.append(df.loc[~kept, OUTPUT_COLUMNS + ["removed_reason"]])
-        print(year, ":", len(df), "raw ->", kept.sum(), "clean")
+        removed_parts.append(df.loc[~kept, REMOVED_COLUMNS])
+        count_parts.append(df[["year", "request_type", "removed_reason"]])
+        print(year, ":", f"{len(df):,}", "raw ->", f"{kept.sum():,}", "clean")
 
     clean = pd.concat(clean_parts, ignore_index=True)
     removed = pd.concat(removed_parts, ignore_index=True)
+    counts = pd.concat(count_parts, ignore_index=True)
+    n_study = len(counts)
+    n_raw = n_before + n_study
 
-    assert len(clean) + len(removed) == n_raw
+    assert len(clean) + len(removed) == n_study
     assert clean["service_request_id"].is_unique
+    assert clean["year"].isin(config.YEARS).all()
+    assert set(clean["request_type"]) <= set(keep_types)
+    assert set(clean["handler_group"]) <= {"city_department", "city_contractor"}
+    assert set(clean["closure_kind"]) <= set(config.CLOSURE_KINDS)
     assert (clean["days_to_close"].dropna() >= 0).all()
     assert (clean["is_open"] == clean["closed"].isna()).all()
     assert clean["lat"].between(config.MIN_LAT, config.MAX_LAT).all()
@@ -176,36 +285,56 @@ def clean_requests():
     clean.to_parquet(config.REQUESTS_CLEAN, index=False)
     removed.to_parquet(config.REQUESTS_REMOVED, index=False)
 
-    # how many rows each rule removed
-    counts = removed["removed_reason"].value_counts()
+    # how many rows each rule removed, and how many are left after it
+    removed_by_rule = counts["removed_reason"].value_counts()
+    removed_by_rule["outside_study_period"] = n_before
     log = pd.DataFrame({
-        "rule": ["raw_rows"] + list(RULES.keys()),
-        "description": ["Requests in the raw download"] + list(RULES.values()),
+        "step": range(len(RULES) + 1),
+        "rule": ["raw_rows"] + list(RULES),
+        "description": ["Requests in the raw download (opened 2020-2025)"] + list(RULES.values()),
+        "fields": [""] + [RULE_FIELDS[r] for r in RULES],
     })
-    log["removed"] = log["rule"].map(counts).fillna(0).astype(int)
-    # rows left after each rule
-    remaining = []
-    left = n_raw
-    for n in log["removed"]:
-        left = left - n
-        remaining.append(left)
-    log["remaining"] = remaining
+    log["removed"] = log["rule"].map(removed_by_rule).fillna(0).astype(int)
+    log["remaining"] = n_raw - log["removed"].cumsum()
     log["pct_of_raw_removed"] = (100 * log["removed"] / n_raw).round(2)
+    assert log["remaining"].iloc[-1] == len(clean)
     log.to_csv(config.LOGS / "cleaning_log.csv", index=False)
-    print(log)
+    print(log[["rule", "removed", "remaining"]].to_string(index=False))
 
-    # the same counts by year, request type and channel ("kept" = passed every rule)
-    kept_rows = clean[["year", "request_type", "channel"]].copy()
-    kept_rows["removed_reason"] = "kept"
-    everything = pd.concat(
-        [kept_rows, removed[["year", "request_type", "channel", "removed_reason"]]],
-        ignore_index=True)
-    out_of_scope = ~everything["request_type"].isin(in_scope_types)
-    everything.loc[out_of_scope, "request_type"] = "(out-of-scope types)"
-    removal_table(everything, "year").to_csv(config.LOGS / "cleaning_log_by_year.csv")
-    removal_table(everything, "request_type").to_csv(config.LOGS / "cleaning_log_by_type.csv")
-    removal_table(everything, "channel").to_csv(config.LOGS / "cleaning_log_by_channel.csv")
+    # the same counts by year and request type (study years only)
+    counts.loc[~counts["request_type"].isin(keep_types), "request_type"] = "(types we do not study)"
+    removal_table(counts, "year").to_csv(config.LOGS / "cleaning_log_by_year.csv")
+    removal_table(counts, "request_type").sort_values("raw", ascending=False).to_csv(
+        config.LOGS / "cleaning_log_by_type.csv")
+
+    # the kept requests by request type x closure kind
+    sample_table(clean).to_csv(config.LOGS / "sample_by_type_and_closure_kind.csv")
+
+    # open requests, requests closed in a later year, and less exact closing times
+    time_log = pd.DataFrame({
+        "check": ["analysis_cutoff_download_time", "kept_requests", "still_open_at_cutoff",
+                  "closed_in_a_later_year", "closed_at_exact_midnight", "closed_in_under_1_minute",
+                  "closed_after_more_than_365_days"],
+        "value": [str(snapshot), len(clean), int(clean["is_open"].sum()),
+                  int(clean["closed_in_later_year"].sum()), int(clean["closed_date_only"].sum()),
+                  int(clean["closed_under_1min"].sum()), int(clean["closed_over_365d"].sum())],
+    })
+    time_log.to_csv(config.LOGS / "time_to_close_log.csv", index=False)
+    print(time_log.to_string(index=False))
     return clean
+
+
+def sample_table(clean):
+    """Kept requests by request type and closure kind: counts, still open, median days to close."""
+    by = clean.groupby(["request_type", "closure_kind"])
+    table = pd.DataFrame({
+        "requests": by.size(),
+        "still_open": by["is_open"].sum(),
+        "closed_in_later_year": by["closed_in_later_year"].sum(),
+        "median_days_to_close": by["days_to_close"].median().round(3),
+    })
+    table["pct_still_open"] = (100 * table["still_open"] / table["requests"]).round(2)
+    return table.sort_values("requests", ascending=False)
 
 
 # ---------- ACS tracts ----------
@@ -301,20 +430,67 @@ def assign_tracts(requests, tracts):
 
 
 def spatial_join():
-    """Join the cleaned requests to the tract polygons; save the results and a log."""
+    """Put the cleaned requests in their census tracts and add the tract income group.
+
+    Saves requests_with_tracts.parquet (every cleaned request, with GEOID, income and
+    income_group; missing when there is no tract or no usable income), the tract table with
+    population and income, and logs of the matches.
+    """
     tracts = load_data.load_tracts(load_data.find_tract_shapefile())
-    joined = assign_tracts(pd.read_parquet(config.REQUESTS_CLEAN), tracts)
+    acs = load_data.load_acs()
+    requests = pd.read_parquet(config.REQUESTS_CLEAN)
+    n = len(requests)
+
+    # 1. point in polygon (EPSG:2227)
+    joined = assign_tracts(requests, tracts)
+    assert len(joined) == n and joined["service_request_id"].is_unique
+
+    # 2. tract income group: Q1-Q4 among tracts with a reliable income and >= MIN_POP residents
+    groups = compute_metrics.income_quartiles(acs, set(tracts["GEOID"]))
+    joined = joined.merge(groups[["GEOID", "income", "income_group"]], on="GEOID", how="left",
+                          validate="many_to_one")
+    assert len(joined) == n and joined["service_request_id"].is_unique  # the merge added no rows
+
+    joined["income_status"] = "in_income_group"
+    joined.loc[joined["income_group"].isna(), "income_status"] = "tract_without_income_group"
+    joined.loc[joined["GEOID"].isna(), "income_status"] = "no_tract"
+
+    # 3. tract table: boundaries + ACS population and income + request counts
     counts = joined["GEOID"].value_counts()
+    tracts = tracts.merge(acs, on="GEOID", how="left", validate="one_to_one")
+    tracts = tracts.merge(groups[["GEOID", "income_group"]], on="GEOID", how="left",
+                          validate="one_to_one")
     tracts["request_count"] = tracts["GEOID"].map(counts).fillna(0).astype(int)
     assert tracts["request_count"].sum() == joined["GEOID"].notna().sum()
 
     joined.to_parquet(config.REQUESTS_WITH_TRACTS, index=False)
     tracts.to_parquet(config.SF_TRACTS, index=False)
     joined.loc[joined["GEOID"].isna()].to_parquet(config.REQUESTS_UNASSIGNED, index=False)
+
+    # tract table without the polygons: population, income, income group, requests
+    table = acs.merge(groups[["GEOID", "income_group"]], on="GEOID", how="left")
+    table["in_boundary_file"] = table["GEOID"].isin(tracts["GEOID"])
+    table["requests_2022_2025"] = table["GEOID"].map(counts).fillna(0).astype(int)
+    table = table[["GEOID", "NAME", "pop", "pop_moe", "income", "income_moe", "income_cv",
+                   "income_topcoded", "income_reliable", "in_boundary_file", "income_group",
+                   "requests_2022_2025"]]
+    table.to_csv(config.TABLES / "tract_income_population.csv", index=False)
+
+    # logs: how each request matched, and the income groups
     summary = (joined["spatial_join_status"].value_counts()
                .rename_axis("status").reset_index(name="requests"))
     summary.to_csv(config.LOGS / "spatial_join_log.csv", index=False)
-    tracts[["GEOID", "request_count"]].to_csv(config.TABLES / "requests_by_tract.csv", index=False)
+    income_log = (joined["income_status"].value_counts()
+                  .rename_axis("income_status").reset_index(name="requests"))
+    income_log.to_csv(config.LOGS / "income_join_log.csv", index=False)
+    quartiles = groups.groupby("income_group", observed=True).agg(
+        tracts=("GEOID", "size"), min_income=("income", "min"), max_income=("income", "max"),
+        residents=("pop", "sum"))
+    quartiles["requests"] = joined.groupby("income_group", observed=True).size()
+    quartiles.to_csv(config.LOGS / "income_quartiles.csv")
+
     print(summary.to_string(index=False))
+    print(income_log.to_string(index=False))
+    print(quartiles)
     print(f"Saved {len(joined):,} requests and {len(tracts)} tracts.")
     return tracts

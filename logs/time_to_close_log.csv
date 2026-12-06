@@ -1,0 +1,8 @@
+check,value
+analysis_cutoff_download_time,2026-12-05 18:53:53
+kept_requests,2110206
+still_open_at_cutoff,62888
+closed_in_a_later_year,41787
+closed_at_exact_midnight,24180
+closed_in_under_1_minute,12449
+closed_after_more_than_365_days,4622

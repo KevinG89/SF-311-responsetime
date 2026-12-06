@@ -14,13 +14,16 @@ LOGS = ROOT / "logs"                        # row counts for each cleaning step
 VISUALIZATIONS = ROOT / "visualizations"    # charts and maps (.png)
 TABLES = ROOT / "outputs/tables"            # tables behind the charts
 
-# processed files
+# processed files (all made by `python -m src.main`)
 REQUESTS_CLEAN = PROCESSED / "requests_clean.parquet"
 REQUESTS_REMOVED = PROCESSED / "requests_removed.parquet"
 ACS_TRACTS = PROCESSED / "acs_tracts_sf.parquet"
 REQUESTS_WITH_TRACTS = PROCESSED / "requests_with_tracts.parquet"
 REQUESTS_UNASSIGNED = PROCESSED / "requests_unassigned.parquet"
 SF_TRACTS = PROCESSED / "sf_tracts.parquet"
+
+# our rules (data/reference/)
+TYPE_SCOPE = REFERENCE / "request_type_scope.csv"  # which request types we keep, and why
 
 # ---------- 311 download (DataSF, no API key needed) ----------
 SF311_URL = "https://data.sf.gov/resource/vw6y-z8j6.json"
@@ -29,7 +32,8 @@ SF311_FIELDS = ["service_request_id", "requested_datetime", "closed_date", "upda
                 "status_description", "status_notes", "agency_responsible", "service_name",
                 "service_subtype", "service_details", "source", "supervisor_district",
                 "analysis_neighborhood", "lat", "long"]
-YEARS = range(2020, 2026)  # requests opened 2020-2025
+DOWNLOAD_YEARS = range(2020, 2026)  # raw files we download and keep (requests opened 2020-2025)
+YEARS = range(2022, 2026)           # study period: requests opened Jan 1, 2022 - Dec 31, 2025
 N_YEARS = len(YEARS)
 
 # ---------- ACS download (IPUMS NHGIS, needs an API key) ----------
@@ -42,6 +46,13 @@ NHGIS_COLUMNS = {"pop": "AUO6E001", "pop_moe": "AUO6M001",
                  "income": "AURUE001", "income_moe": "AURUM001"}
 
 # ---------- cleaning ----------
+# queues (agency_responsible) of City contractors that close their cases in 311
+CONTRACTOR_QUEUES = r"Recology|Clear Channel"
+# queues of organizations that are not the City or a City contractor
+NON_CITY_QUEUES = r"US Postal|AT and T|ATT - |ATT$|PG and E|PGE|CBD"
+# queues that only hold or route a case: nobody does the work there
+ROUTING_QUEUES = r"Duplicate Case Hold|Supervisor|AI Routing|Hold$|- Hold|Hold Queue"
+
 MIN_LAT, MAX_LAT = 37.70, 37.84      # San Francisco bounding box
 MIN_LON, MAX_LON = -122.52, -122.35
 MAX_CV = 0.30                        # income estimates less precise than this are unreliable
@@ -50,9 +61,17 @@ TOP_CODE = 250001                    # ACS writes "250,000+" as 250001
 # ---------- spatial ----------
 CRS = "EPSG:2227"  # NAD83 / California zone 3, in feet
 
-# ---------- charts ----------
+# ---------- analysis and charts ----------
+# what a closed case means; we compare income groups only within one request type and one kind
+CLOSURE_KINDS = {
+    "work_done": "Work done",
+    "enforcement_visit": "Officer visit",
+    "owner_notice": "Owner notified",
+    "scheduled": "Inspected and scheduled",
+}
+MIN_CLOSED = 30  # fewest closed requests needed to show a median in a chart
 MIN_POP = 500  # per-resident rates jump around in tracts with very few residents
 QUARTILES = ["Q1 (lowest)", "Q2", "Q3", "Q4 (highest)"]
 QUARTILE_COLORS = dict(zip(QUARTILES, ["#e08a3c", "#d9c2a7", "#8fb0d6", "#1f4e79"]))
-SOURCE = ("Source: DataSF 311 Cases (opened 2020-2025, cleaned); "
+SOURCE = ("Source: DataSF 311 Cases (opened 2022-2025, cleaned); "
           "ACS 2020-2024 5-year estimates (IPUMS NHGIS).")

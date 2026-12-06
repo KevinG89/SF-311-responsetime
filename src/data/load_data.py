@@ -1,5 +1,5 @@
 # Functions that download the raw data and read data files.
-#   download_311()    311 requests opened 2020-2025 from DataSF (no key needed)
+#   download_311()    311 requests opened 2020-2025 from DataSF (no key needed; we study 2022-2025)
 #   download_nhgis()  ACS income/population + tract boundaries from IPUMS NHGIS (needs a key)
 #   load_...()        read the raw and processed files
 
@@ -54,7 +54,7 @@ def download_311():
     Months that are already saved are skipped, so if it stops you can just run it again.
     """
     manifest_path = config.SF311_RAW / "_manifest.csv"
-    for year in config.YEARS:
+    for year in config.DOWNLOAD_YEARS:
         (config.SF311_RAW / str(year)).mkdir(parents=True, exist_ok=True)
         for month in range(1, 13):
             label = f"{year}-{month:02d}"
@@ -179,6 +179,14 @@ def load_reference():
     return category_map, status_rules
 
 
+def load_type_scope():
+    """Which request types we keep and why (request_type_scope.csv); keep is True or False."""
+    scope = pd.read_csv(config.TYPE_SCOPE)
+    assert scope["request_type"].is_unique
+    assert scope["keep"].dtype == bool
+    return scope
+
+
 def load_raw_acs():
     """The NHGIS tract table (if there are several, use the last one)."""
     csv_path = sorted(config.NHGIS_RAW.glob("**/*_tract.csv"))[-1]
@@ -216,19 +224,20 @@ def load_tracts(path):
     return tracts.to_crs(config.CRS).reset_index(drop=True)
 
 
-def load_requests_with_tracts():
-    """Cleaned requests that the spatial join put in a tract (only the columns the charts use)."""
+def load_requests_with_tracts(in_income_group=True):
+    """Cleaned requests with their tract and income group (only the columns the charts use).
+
+    in_income_group=True keeps only requests in a tract with an income group (Q1-Q4).
+    """
     requests_df = pd.read_parquet(config.REQUESTS_WITH_TRACTS,
-                                  columns=["service_request_id", "request_type", "year", "GEOID",
+                                  columns=["service_request_id", "request_type", "closure_kind",
+                                           "year", "GEOID", "income_group", "income_status",
                                            "is_open", "days_to_close"])
-    requests_df = requests_df.loc[requests_df["GEOID"].notna()].copy()
-    requests_df["GEOID"] = requests_df["GEOID"].astype(str)
+    if in_income_group:
+        requests_df = requests_df.loc[requests_df["income_status"] == "in_income_group"].copy()
+        requests_df["income_group"] = pd.Categorical(requests_df["income_group"],
+                                                     categories=config.QUARTILES, ordered=True)
     return requests_df
-
-
-def load_clean_requests(columns):
-    """Some columns of all cleaned requests (data/processed/requests_clean.parquet)."""
-    return pd.read_parquet(config.REQUESTS_CLEAN, columns=columns)
 
 
 def load_acs():
