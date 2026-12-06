@@ -60,6 +60,12 @@ TOP_CODE = 250001                    # ACS writes "250,000+" as 250001
 
 # ---------- spatial ----------
 CRS = "EPSG:2227"  # NAD83 / California zone 3, in feet
+CRS_M = 26910       # UTM zone 10N, in meters (for the Fig 1 grid, as in CP101 Lab 11)
+GRID_CELL = 150     # Fig 1 grid: square cells of 150 m
+GRID_MIN = 300                 # Fig 1: squares with this many requests or fewer are not drawn
+GRID_BINS = [1000, 3000]       # Fig 1 classes of requests per square
+GRID_LABELS = ["301–1,000", "1,001–3,000", "More than 3,000"]
+GRID_COLORS = ["#b0b0b0", "#606060", "#141414"]  # one series, light to dark gray
 
 # ---------- analysis and charts ----------
 # what a closed case means; we compare income groups only within one request type and one kind
@@ -69,9 +75,16 @@ CLOSURE_KINDS = {
     "owner_notice": "Owner notified",
     "scheduled": "Inspected and scheduled",
 }
-MIN_CLOSED = 30  # fewest closed requests needed to show a median in a chart
+MIN_CLOSED = 30  # fewest closed requests needed to show a median for an income group
+MIN_CLOSED_TRACT = 10  # fewest closed requests needed to show a tract's median (Fig 4 bubbles)
 MIN_POP = 500  # per-resident rates jump around in tracts with very few residents
 QUARTILES = ["Q1 (lowest)", "Q2", "Q3", "Q4 (highest)"]
+# one color per income group, used in every chart and map: orange (lowest) to dark blue (highest);
+# blue/orange stays readable for the common kinds of color blindness (CP101 W9 S2)
 QUARTILE_COLORS = dict(zip(QUARTILES, ["#e08a3c", "#d9c2a7", "#8fb0d6", "#1f4e79"]))
+NO_GROUP_COLOR = "#d9d9d9"   # tracts without an income group
+BAR_COLOR = "#555555"        # one series = one color (CP101 W9 S1)
+# Encampments in the HSOC Individual queue are about a person, so the map shows no single points for them
+HIDE_POINTS = [("Encampments", "enforcement_visit")]
 SOURCE = ("Source: DataSF 311 Cases (opened 2022-2025, cleaned); "
           "ACS 2020-2024 5-year estimates (IPUMS NHGIS).")

@@ -1,11 +1,14 @@
-# Functions for the analysis: income quartiles and time to close by income group.
+# Functions for the analysis: income quartiles and the tables behind the charts.
 #
 # Time to close = days from Opened (requested_datetime) to Closed (closed_date). Requests still
 # open at the download have no closing time, so medians use closed requests and every table also
-# shows the share still open. The main comparison is always inside one request type and one
-# closure kind; the all-requests table is only background.
+# shows the share still open. Time comparisons are always inside one request type and one
+# closure kind.
 
+import geopandas as gpd
+import numpy as np
 import pandas as pd
+from shapely.geometry import box
 
 from src.utils import config
 
@@ -24,11 +27,12 @@ def income_quartiles(acs, tract_ids):
 
 
 def time_summary(rows):
-    """Requests, closed requests, median days to close and share still open, for one group."""
+    """Requests, closed requests, median and mean days to close and share still open, for one group."""
     return pd.Series({
         "requests": len(rows),
         "closed": int((~rows["is_open"]).sum()),
         "median_days": rows["days_to_close"].median(),
+        "mean_days": rows["days_to_close"].mean(),
         "pct_still_open": 100 * rows["is_open"].mean(),
     })
 
@@ -55,18 +59,62 @@ def time_to_close_within_groups(requests):
     return table
 
 
-def time_to_close_all_requests(requests):
-    """Background only: median days to close by income group, all request types together."""
-    table = requests.groupby("income_group", observed=False).apply(time_summary, include_groups=False)
+def tract_medians(requests):
+    """Fig 4 table: median days to close in each tract, inside each request type x closure kind.
+
+    One row per request type, closure kind and tract. Only tracts with at least MIN_CLOSED_TRACT
+    closed requests of that group are kept (a median of a few requests is not reliable).
+    """
+    table = (requests.groupby(["request_type", "closure_kind", "GEOID"], observed=True)
+             .apply(time_summary, include_groups=False).reset_index())
     table["requests"] = table["requests"].astype(int)
     table["closed"] = table["closed"].astype(int)
-    return table.reindex(config.QUARTILES)
+    return table.loc[table["closed"] >= config.MIN_CLOSED_TRACT]
 
 
-def requests_by_year(requests):
-    """Total number of requests in each income quartile, for every year (not per resident).
+def trends_by_year(requests, residents):
+    """Fig 2 table: median days to close (and requests per 1,000 residents), by year and income group.
 
-    Rows: years. Columns: the four income quartiles.
+    One block of rows per request type x closure kind, plus "All types combined" (background).
+    residents: residents of the tracts in each income group (Series indexed by income group).
+    Requests are counted in the year they were opened; medians use closed requests.
     """
-    table = pd.crosstab(requests["year"], requests["income_group"])
-    return table[config.QUARTILES]
+    all_types = requests.assign(request_type="All types combined", closure_kind="all")
+    rows = pd.concat([requests, all_types], ignore_index=True)
+    table = (rows.groupby(["request_type", "closure_kind", "year", "income_group"], observed=True)
+             .apply(time_summary, include_groups=False).reset_index())
+    table["requests"] = table["requests"].astype(int)
+    table["closed"] = table["closed"].astype(int)
+    table["residents"] = table["income_group"].map(residents).astype(int)
+    table["requests_per_1000"] = 1000 * table["requests"] / table["residents"]
+    return table
+
+
+def request_grid(points, tracts):
+    """Fig 1 table: number of requests in square cells of GRID_CELL meters (the CP101 Lab 11 grid).
+
+    points: GeoDataFrame of request points; tracts: sf_tracts. Each cell also gets the tract and income
+    group at its center, for the map tooltip. Only cells with at least one request are kept.
+    """
+    # a grid of squares covering the city, in a CRS in meters
+    tracts_m = tracts.to_crs(config.CRS_M)
+    cell = config.GRID_CELL
+    minx, miny, maxx, maxy = tracts_m.total_bounds
+    grid = gpd.GeoDataFrame(
+        geometry=[box(x, y, x + cell, y + cell)
+                  for x in np.arange(minx, maxx, cell) for y in np.arange(miny, maxy, cell)],
+        crs=config.CRS_M)
+
+    # count the requests in each square with a spatial join
+    hits = gpd.sjoin(points.to_crs(config.CRS_M), grid, predicate="within")
+    grid["requests"] = hits.groupby("index_right").size()
+    grid = grid[grid["requests"] > 0].copy()
+    grid["requests"] = grid["requests"].astype(int)
+
+    # the tract at the center of each square
+    centers = gpd.GeoDataFrame(geometry=grid.centroid, crs=config.CRS_M)
+    names = gpd.sjoin(centers, tracts_m[["NAME", "income_group", "geometry"]], predicate="within", how="left")
+    names = names[~names.index.duplicated()]  # a center on a tract edge can match two tracts
+    grid["tract"] = names["NAME"].str.split(",").str[0]
+    grid["income_group"] = names["income_group"].astype(object).fillna("No income group")
+    return grid.to_crs(tracts.crs)
