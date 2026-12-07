@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF 311 Charts Review</title>
+<style>
+/* VOICE: a course research brief, calm and factual
+   IDEA: a printed figure plate from a planning report
+   PICTURE: the four figures themselves
+   COLOUR and TYPE: white page, dark ink, the charts' own orange-to-blue income scale; Arial like the charts
+   LAYOUT: one column up to 1100px, each figure in its own band with a one-line note */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1d1f;--muted:#5a5a5f;--line:#e4e4e8;--q1:#e08a3c;--q4:#1f4e79}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2{line-height:1.12;text-wrap:balance;margin:0}
+p{max-width:70ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);padding:clamp(28px,4vw,52px) 0 26px}
+.kicker{font-size:14px;color:var(--muted);margin:0 0 10px}
+header h1{font-size:clamp(28px,4.2vw,42px)}
+.lede{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:24px}
+.fact{border-top:3px solid var(--ink);padding-top:10px}
+.fact b{display:block;font-size:30px;line-height:1.1}
+.fact span{font-size:14px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px}
+nav a{color:var(--q4)}
+</style>
+<header>
+  <div class="wrap">
+    <p class="kicker">CYPLAN 101 Final Project · Group 5 · UC Berkeley, Fall 2026 · Review copy for the team</p>
+    <h1>Do 311 requests take longer to close in San Francisco's lower-income tracts?</h1>
+    <p class="lede">Requests opened 2022–2025 and handled by City departments and City contractors. Census tracts are split into four income groups (Q1 lowest, Q4 highest), and time to close is compared inside the same request type and the same kind of closure.</p>
+    <div class="facts">
+      <div class="fact"><b>2,110,206</b><span>cleaned 311 requests, 2022–2025</span></div>
+      <div class="fact"><b>73%</b><span>of them are Street and Sidewalk Cleaning or Parking Enforcement</span></div>
+      <div class="fact"><b>203</b><span>tracts in the four income groups (about 50 each)</span></div>
+    </div>
+    <nav><a href="#map">Fig 1. Requests and income</a><a href="#year">Fig 2. Median time by year</a><a href="#types">Fig 3. Request types</a><a href="#bubbles">Fig 4. Median time by tract</a><a href="#gap">Fig 5. Q1 vs Q4 difference</a><a href="#notes">Notes</a></nav>
+  </div>
+</header>
+
+<style>
+section{padding:clamp(28px,4vw,48px) 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(22px,2.8vw,28px)}
+.sub{color:var(--muted);margin:8px 0 16px}
+.fig{position:relative;width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+iframe.fig{display:block;border:1px solid var(--line)}
+.fig .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.scrollx{overflow-x:auto}
+.scrollx>.fig{min-width:880px}
+.phone{display:none;font-size:14px;color:var(--muted);margin:0 0 8px}
+@media(max-width:900px){.phone{display:block}}
+.howto{font-size:14px;color:var(--muted);margin:10px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:0 0 10px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#fig5{min-width:820px}
+img.plate{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+</style>
+<main class="wrap">
+  <section id="map">
+    <h2>Fig 1. Where the requests were filed, by tract income</h2>
+    <p class="sub">Census tracts colored by median household income group (ACS 2020–2024); gray tracts have no income group. The gray squares show where the 2,078,162 requests were filed: each square is 150 m across, and a darker square has more requests. For all requests, squares with 300 or fewer are not drawn. For one request type, every square with a request is drawn, split into three equal groups of squares (fewest, middle and most requests of that type), because the types differ a lot in size.</p>
+    <iframe class="fig" src="fig1_requests_income_map.html" title="Fig 1 interactive map" style="height:700px" loading="lazy"></iframe>
+    <p class="howto">Pick all requests or one of the 16 request types in the list at the top right; the key at the bottom left changes with it. Scroll to zoom in, drag to move. Hover over a square for its number of requests. Basemap tiles © Esri.</p>
+  </section>
+
+  <section id="year">
+    <h2>Fig 2. Median time to close by year</h2>
+    <p class="sub">Median time to close of closed requests in Q1–Q4 tracts, by the year the request was opened. Pick a request type and closure kind in the menu.</p>
+    <p class="phone">On a small screen, swipe the chart sideways. It reads best on a laptop.</p>
+    <div class="scrollx"><div class="fig" id="fig2" style="height:560px"><div class="wait">Loading the chart…</div></div></div>
+  </section>
+
+  <section id="types">
+    <h2>Fig 3. Share of requests by request type</h2>
+    <p class="sub">Count and percent of the 2,110,206 cleaned requests, by request type and closure kind. Street and Sidewalk Cleaning and Parking Enforcement make up 73% of all requests.</p>
+    <img class="plate" src="fig3_requests_by_type.png" alt="Horizontal bar chart in dark blue, titled Request types by share of all requests: two types make up 73%. Street and Sidewalk Cleaning (work done) has 1,147,283 requests, 54.4%; Parking Enforcement (officer visit) 386,456, 18.3%; Graffiti (work done) 147,869, 7.0%; the other 17 groups are each under 3%." loading="lazy">
+  </section>
+
+  <section id="bubbles">
+    <h2>Fig 4. Median time to close in each tract</h2>
+    <p class="sub">Tracts in the income colors; one bubble per tract (at least 10 closed requests of that group), and a bigger bubble means a slower tract.</p>
+    <iframe class="fig" src="fig4_median_time_bubble_map.html" title="Fig 4 interactive map" style="height:760px" loading="lazy"></iframe>
+    <p class="howto">Pick a request type in the list at the top right of the map (its name gives the Q1 and Q4 medians). Hover over a bubble for the tract's median, requests and share still open. Basemap tiles © Esri.</p>
+  </section>
+  <section id="gap">
+    <h2>Fig 5. Q1 vs Q4: difference in median time to close, by request type</h2>
+    <p class="sub">Lowest-income (Q1) vs highest-income (Q4) tracts, inside each request type and closure kind. The bar shows how much longer the slower group waits; the label gives the Q1 and Q4 medians. Most gaps are under 10% and go both ways; the one large gap is tree maintenance.</p>
+    <div class="key"><span><i style="background:#e08a3c"></i>Q1 waits 10% or more longer</span><span><i style="background:#a7a7ad"></i>under 10% apart (gray band)</span><span><i style="background:#1f4e79"></i>Q4 waits 10% or more longer</span><span>* lighter bar: 20% or more still open, so the median is less certain</span></div>
+    <p class="phone">On a small screen, swipe the chart sideways. It reads best on a laptop.</p>
+    <div class="scrollx"><div class="fig" id="fig5" style="height:720px"><div class="wait">Loading the chart…</div></div></div>
+    <p class="howto">Hover over a bar for both medians, the number of closed requests and the share still open.</p>
+  </section>
+</main>
+
+<style>
+#notes{padding-bottom:56px}
+#notes ul{padding-left:20px;max-width:75ch}
+#notes li{margin:6px 0}
+</style>
+<section id="notes" class="wrap" style="border:0">
+  <h2>Notes</h2>
+  <ul>
+    <li>These are descriptive differences between tracts, not causes, and they describe tracts, not individual residents.</li>
+    <li>Medians use closed requests only; hover shows the share still open. An income-group median needs at least 30 closed requests, a tract median at least 10.</li>
+    <li>Fig 5 has no confidence intervals yet, so gaps under about 10% are treated as no difference.</li>
+    <li>"Closed" means different things: work done, an officer visit, the owner notified, or inspected and scheduled. That is why times are compared only inside one request type and closure kind.</li>
+    <li>Encampments outreach visits (HSOC Individual queue) are left out of the Fig 1 grid, because a small square can point to where one person stays. Fig 4 shows them only as tract medians.</li>
+    <li>Sources: DataSF 311 Cases (vw6y-z8j6), downloaded Dec 5, 2026, and cleaned; ACS 2020–2024 5-year estimates and 2024 tract boundaries from IPUMS NHGIS.</li>
+  </ul>
+</section>
+
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+<script>
+{
+  const config = {responsive: true, displaylogo: false, modeBarButtonsToRemove: ["select2d", "lasso2d"]};
+  const draw = (id, file, extra, zoom) => fetch(file)
+    .then(r => r.json())
+    .then(fig => {
+      const el = document.getElementById(id);
+      el.innerHTML = "";
+      return Plotly.newPlot(el, fig.data, Object.assign(fig.layout, extra || {}), Object.assign({}, config, zoom ? {scrollZoom: true} : {}));
+    })
+    .catch(() => {
+      const w = document.querySelector("#" + id + " .wait");
+      if (w) w.textContent = "This chart could not load. Please refresh the page.";
+    });
+
+  const GAP = [{"type": "Graffiti", "kind": "owner notified", "q1": 7.1162, "q4": 14.0506, "n1": 7011, "n4": 6551, "o1": 15.7, "o4": 12.3, "ratio": 0.506}, {"type": "Abandoned Vehicle", "kind": "officer visit", "q1": 3.1206, "q4": 4.0015, "n1": 7961, "n4": 15596, "o1": 0.2, "o4": 0.2, "ratio": 0.78}, {"type": "Sidewalk and Curb", "kind": "owner notified", "q1": 11.8438, "q4": 15.1337, "n1": 3962, "n4": 4783, "o1": 23.1, "o4": 30.9, "ratio": 0.783}, {"type": "Graffiti", "kind": "work done", "q1": 4.1, "q4": 4.9752, "n1": 20458, "n4": 29375, "o1": 7.8, "o4": 7.2, "ratio": 0.824}, {"type": "Rec and Park", "kind": "work done", "q1": 5.7674, "q4": 6.722, "n1": 1667, "n4": 3989, "o1": 5.7, "o4": 6.8, "ratio": 0.858}, {"type": "Damaged Property", "kind": "work done", "q1": 2.2105, "q4": 2.5611, "n1": 2954, "n4": 2325, "o1": 9.0, "o4": 8.0, "ratio": 0.863}, {"type": "Encampments", "kind": "officer visit", "q1": 0.8689, "q4": 0.9678, "n1": 8374, "n4": 5322, "o1": 0.2, "o4": 0.3, "ratio": 0.898}, {"type": "Encampments", "kind": "work done", "q1": 0.7642, "q4": 0.7987, "n1": 13151, "n4": 7201, "o1": 4.4, "o4": 7.0, "ratio": 0.957}, {"type": "Blocked Street or Sidewalk", "kind": "work done", "q1": 3.3602, "q4": 3.3689, "n1": 2123, "n4": 1863, "o1": 4.3, "o4": 10.9, "ratio": 0.997}, {"type": "Litter Receptacles", "kind": "work done", "q1": 1.0566, "q4": 1.058, "n1": 2364, "n4": 1234, "o1": 23.9, "o4": 24.3, "ratio": 0.999}, {"type": "Sewer", "kind": "work done", "q1": 0.2434, "q4": 0.2362, "n1": 3917, "n4": 5543, "o1": 3.1, "o4": 3.1, "ratio": 1.03}, {"type": "Illegal Postings", "kind": "work done", "q1": 3.9564, "q4": 3.8071, "n1": 2669, "n4": 5655, "o1": 4.8, "o4": 4.7, "ratio": 1.039}, {"type": "Sign Repair", "kind": "work done", "q1": 16.4798, "q4": 15.6145, "n1": 4483, "n4": 7504, "o1": 2.9, "o4": 2.9, "ratio": 1.055}, {"type": "Streetlights", "kind": "work done", "q1": 4.1332, "q4": 3.8726, "n1": 1301, "n4": 875, "o1": 3.4, "o4": 5.1, "ratio": 1.067}, {"type": "Blocked Street or Sidewalk", "kind": "officer visit", "q1": 0.0275, "q4": 0.0257, "n1": 2913, "n4": 2218, "o1": 0.4, "o4": 0.3, "ratio": 1.07}, {"type": "Parking Enforcement", "kind": "officer visit", "q1": 0.0534, "q4": 0.0495, "n1": 64139, "n4": 80433, "o1": 0.1, "o4": 0.1, "ratio": 1.079}, {"type": "Street and Sidewalk Cleaning", "kind": "work done", "q1": 0.5431, "q4": 0.4922, "n1": 263115, "n4": 152338, "o1": 0.7, "o4": 0.9, "ratio": 1.103}, {"type": "Street Defects", "kind": "work done", "q1": 5.6365, "q4": 4.7939, "n1": 2354, "n4": 2859, "o1": 22.1, "o4": 25.7, "ratio": 1.176}, {"type": "Rec and Park", "kind": "officer visit", "q1": 1.9612, "q4": 1.5169, "n1": 775, "n4": 1563, "o1": 3.1, "o4": 3.2, "ratio": 1.293}, {"type": "Tree Maintenance", "kind": "inspected and scheduled", "q1": 25.1223, "q4": 12.0178, "n1": 3113, "n4": 4575, "o1": 40.5, "o4": 42.4, "ratio": 2.09}];
+  function drawFig5(){
+    const fmtH = d => d < 1 ? (d*24).toFixed(1) + " h" : d.toFixed(1) + " d";
+    const g = GAP.map(r => Object.assign({}, r, {
+      gap: r.q1 >= r.q4 ? (r.q1 / r.q4 - 1) * 100 : -(r.q4 / r.q1 - 1) * 100,
+      open: Math.max(r.o1, r.o4) >= 20})).sort((x, y) => x.gap - y.gap);
+    const pair = r => { const m = Math.max(r.q1, r.q4);
+      const [a, b, u, d] = m < 2/24 ? [r.q1*1440, r.q4*1440, "min", 0] : m < 2 ? [r.q1*24, r.q4*24, "h", 1] : [r.q1, r.q4, "days", 1];
+      return a.toFixed(d) + " vs " + b.toFixed(d) + " " + u; };
+    const cap = k => k.charAt(0).toUpperCase() + k.slice(1);
+    const lab = g.map(r => r.type + " — " + cap(r.kind) + (r.open ? " *" : ""));
+    const col = r => Math.abs(r.gap) < 10 ? "#a7a7ad" : r.gap > 0 ? "#e08a3c" : "#1f4e79";
+    const bars = {type:"bar", orientation:"h", x:g.map(r => r.gap), y:lab,
+      marker:{color:g.map(col), opacity:g.map(r => r.open ? 0.45 : 1)},
+      text:g.map(pair), textposition:"outside", cliponaxis:false, textfont:{size:12, color:"#3a3a3f"},
+      hovertemplate:g.map(r => "<b>" + r.type + "</b> (" + r.kind + ")<br>" +
+        (Math.abs(r.gap) < 10 ? "About the same: " + Math.abs(r.gap).toFixed(0) + "% apart"
+          : (r.gap > 0 ? "Q1 (low income)" : "Q4 (high income)") + " waits " + Math.abs(r.gap).toFixed(0) + "% longer") +
+        "<br>Q1 median " + fmtH(r.q1) + " (" + r.n1.toLocaleString() + " closed, " + r.o1 + "% still open)" +
+        "<br>Q4 median " + fmtH(r.q4) + " (" + r.n4.toLocaleString() + " closed, " + r.o4 + "% still open)<extra></extra>"),
+      showlegend:false};
+    const ticks = [-150,-100,-50,0,50,100,150];
+    const layout = {margin:{l:330, r:40, t:26, b:86}, bargap:0.32,
+      font:{family:"Arial, Helvetica, sans-serif", size:13, color:"#1d1d1f"},
+      paper_bgcolor:"#fff", plot_bgcolor:"#fff", hoverlabel:{bgcolor:"#fff", font:{size:13}},
+      xaxis:{range:[-165, 165], tickvals:ticks, ticktext:ticks.map(t => Math.abs(t) + "%"), gridcolor:"#eeeef1", zeroline:false, fixedrange:true,
+        title:{text:"How much longer the slower group waits (%)", font:{size:13}, standoff:6}},
+      yaxis:{automargin:false, tickfont:{size:13}, fixedrange:true},
+      shapes:[{type:"rect", xref:"x", yref:"paper", x0:-10, x1:10, y0:0, y1:1, fillcolor:"#f0f0f2", line:{width:0}, layer:"below"},
+              {type:"line", xref:"x", yref:"paper", x0:0, x1:0, y0:0, y1:1, line:{color:"#1d1d1f", width:1}}],
+      annotations:[
+        {xref:"x", yref:"paper", x:-8, y:-0.11, xanchor:"right", showarrow:false, text:"<b>◀ Q4 (high income) waits longer</b>", font:{size:14, color:"#1f4e79"}},
+        {xref:"x", yref:"paper", x:8, y:-0.11, xanchor:"left", showarrow:false, text:"<b>Q1 (low income) waits longer ▶</b>", font:{size:14, color:"#b4621f"}},
+        {xref:"x", yref:"paper", x:0, y:1.0, yanchor:"bottom", showarrow:false, text:"under 10%", font:{size:11, color:"#7a7a80"}}]};
+    const el = document.getElementById("fig5"); el.innerHTML = "";
+    return Plotly.newPlot(el, [bars], layout, config);
+  }
+  if (window.Plotly) {
+    draw("fig2", "fig2.json", {height: 560});
+    try { drawFig5(); } catch (e) { const w = document.querySelector("#fig5 .wait"); if (w) w.textContent = "This chart could not load. Please refresh the page."; }
+  } else {
+    document.querySelectorAll(".fig .wait").forEach(w => w.textContent = "The chart library could not load. Please check the internet connection and refresh.");
+  }
+}
+</script>
+</body>
+</html>
