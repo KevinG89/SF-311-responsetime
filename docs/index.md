@@ -88,6 +88,47 @@ The 311 dataset was downloaded month by month through the DataSF API. We verifie
 
 The original dataset contained 4,374,680 requests opened between 2020 and 2025. We selected those from 2022 to 2025, so a total of 3,113,792 requests.
 
+### 2.2 Cleaning 311 Dataset
+
+The following cleaning rules were applied sequentially. Each removed observation was counted under the first rule it violated to avoid double-counting.
+
+| Cleaning Rule | Records Removed | Justification |
+|---|---:|---|
+| Test records | 546 | Artificial records used for testing |
+| Request types outside scope | 300,264 | Permit applications, general inquiries, payment status requests, and internal records do not represent comparable location-based services|
+| Request subtypes outside scope | 32,354 | Non-repair litter receptacle requests and sewer cases assigned to Water or Hydrant queues involve different service procedures|
+| Non-City handlers | 87,805 | External providers such as AT&T, PG&E, and USPS operate outside the City's direct responsibility|
+| Duplicate or routing queues | 87,487 | Cases held or redirected |
+| Closed as duplicate | 212,826 | Another request covers the same issue |
+| Transferred | 25,723 | Responsibility transferred elsewhere |
+| Administrative closure | 74,975 | Closed through administrative procedures |
+| Not actionable | 45,879 | Invalid, cancelled or incomplete requests |
+| Impossible dates | 5,008 | Invalid opening or closing timestamps |
+| Missing coordinates | 130,697 | Cannot be mapped to a tract |
+| Outside San Francisco | 22 | Outside the geographic study area |
+
+After cleaning, **2,110,206 service requests remained in our dataset.**
+
+
+### 2.3 Service Request Types
+
+After applying the cleaning and exclusion criteria described in Section 2.2, we retained 16 service request types. These categories involve identifiable geographic locations, services handled by City departments or City contractors, and identifiable service-related actions such as cleaning, repairs, inspections, or enforcement visits.
+
+![16 Service Request Categories](charts/service_categories.png)
+
+### 2.4 Cleaning Census Data
+
+The ACS 2020–2024 5-year estimates contained 244 San Francisco census tracts. We applied the following cleaning criteria to ensure the reliability of our income classification.
+
+- **Missing income estimates:** 10 tracts were excluded because their median household income was unavailable.
+- **Unreliable income estimates:** 29 tracts with a coefficient of variation (CV) above 0.30 were excluded to reduce the risk of incorrectly classifying census tracts into income groups.
+- **Minimum population:** 2 additional tracts with fewer than 500 residents were excluded to reduce the influence of sparsely populated areas.
+
+The coefficient of variation measures the uncertainty of an estimate relative to its value. We excluded unreliable income estimates because they could result in incorrectly classifying census tracts into income groups.
+
+We also required a minimum population of 500 residents to reduce the influence of sparsely populated tracts.
+
+After matching eligible tracts to the geographic boundary dataset, **203** census tracts were included in our income classification.
 <br>
 
 ---
