@@ -295,7 +295,9 @@ Census tract colors indicate income quartiles, while bubble sizes represent each
   title="Figure 4 — Median closure time by census tract">
 </iframe>
 
-*Figure 4. Larger bubbles represent longer median closure times. Only tracts with at least 10 closed requests in the selected group are displayed. Sources include DataSF, ACS 2020–2024 and Esri.*
+<p style="font-size: 0.85em; color: #777; font-style: italic; line-height: 1.5;">
+Note: Closure times are displayed in hours for durations below 48 hours and in days for durations of 48 hours or more. All median closure times were calculated in days before conversion for display.
+</p>
 
 [Open interactive map in a separate page](charts/fig4_median_time_bubble_map.html)
 
