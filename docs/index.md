@@ -191,6 +191,143 @@ Separating the 16 request types by closure kind produced 20 distinct comparison 
 
 We used the pandas `groupby()` function to aggregate requests by service type, closure kind, and income quartile. For each group, we calculated the median closure time, number of closed requests, and percentage of requests still open.
 
+## 4. Results and Analysis
+
+To keep the visualizations consistent, we assigned color to each income quartiles. Specifically: 
+![Income Quartile Color Legend](charts/income_legend.png)
+
+### 4.1 Geographic Distribution of 311 Service Requests
+
+Figure 1 examined where service requests were concentrated across San Francisco. Plotting more than two million individual requests would create substantial overplotting. We therefore aggregated requests into 150-meter grid cells using EPSG:26910 (UTM Zone 10N), which allows distances to be measured in meters.
+
+**Figure 1. Where the requests were filed, by request type and tract income**
+
+<iframe
+  src="charts/fig1_requests_income_map.html"
+  height="750"
+  loading="lazy"
+  title="Figure 1 — Geographic distribution of 311 requests">
+</iframe>
+
+[Open interactive map in a separate page](charts/fig1_requests_income_map.html)
+
+The map includes 2,078,162 requests. Individual encampment outreach visits were excluded from the grid to protect privacy. Darker grid cells represent higher concentrations of service requests.
+
+The map shows a concentration of service requests in the northeastern and eastern portions of San Francisco, particularly around Downtown area, the Tenderloin, South of Market, and the Mission District. Higher concentrations of requests may reflect population density, commercial activity, pedestrian traffic, or differences in reporting behavior.
+
+We set the default to show all request concentrations. In the top right of the map, you may navigate around different service types to see their independent concentrations.
+
+
+### 4.2 Distribution of Service Request Types
+
+We examined the composition of service requests to determine whether certain categories disproportionately influenced our overall results.
+
+A ranked horizontal bar chart was selected because it allows direct comparisons between service frequencies while accommodating long category names.
+
+**Figure 2. Share of requests by request type**
+
+![Figure 2 — Distribution of 311 service requests](charts/fig3_requests_by_type.png)
+
+Street and Sidewalk Cleaning accounted for 1,147,283 requests (54.4%), followed by Parking Enforcement with 386,456 requests (18.3%). Together, these two categories represented approximately 73% of all cleaned requests.
+
+The composition of requests also differed between income groups. Street and Sidewalk Cleaning represented approximately 61.6% of requests in Q1 compared with 43.2% in Q4.
+
+Combining all service categories could therefore make lower-income tracts appear to experience shorter closure times simply because they contain a larger proportion of faster services.
+
+This finding supports our decision to compare requests within the same service type and closure kind.
+
+### 4.3 Changes in Median Closure Time Over Time
+
+We used an interactive line chart to study whether differences in closure times between income groups remained consistent throughout the study period.
+
+In the top right, there is a dropdown menu that allows users to compare each service category separately.
+
+**Figure 3. Median time to close by year and request type**
+
+<div class="chart-scroll">
+  <div id="fig2" style="min-width:900px;height:580px;">
+    Loading interactive chart...
+  </div>
+</div>
+
+
+### 4.4 Spatial Variation in Median Closure Times
+
+We used a proportional symbol map to examine whether differences in closure times followed a consistent geographic pattern across census tracts.
+
+Census tract colors indicate income quartiles, while bubble sizes represent each tract's median closure time.
+
+**Figure 4. Median time to close in each tract**
+
+<iframe
+  src="charts/fig4_median_time_bubble_map.html"
+  height="800"
+  loading="lazy"
+  title="Figure 4 — Median closure time by census tract">
+</iframe>
+
+*Figure 4. Larger bubbles represent longer median closure times. Only tracts with at least 10 closed requests in the selected group are displayed. Sources include DataSF, ACS 2020–2024 and Esri.*
+
+[Open interactive map in a separate page](charts/fig4_median_time_bubble_map.html)
+
+For Street and Sidewalk Cleaning, the median closure times across the four income groups were as follows.
+
+| Income Group | Median Closure Time |
+|---|---:|
+| Q1 — Lowest | 13.0 hours |
+| Q2 | 11.8 hours |
+| Q3 | 10.7 hours |
+| Q4 — Highest | 11.8 hours |
+
+Although Q1 experienced the longest median closure time, closure times did not consistently decrease as income increased. Q3 recorded the shortest median closure time.
+
+We also observed considerable variation within individual income groups. For street cleaning, tract-level median closure times ranged from approximately 3.6 to 23.1 hours in Q1 and 4.5 to 21.3 hours in Q4.
+
+The considerable overlap between these ranges suggests that census tract income alone cannot explain geographic differences in closure times. Other factors, such as service demand, accessibility, staffing, and the location of maintenance facilities, may contribute to these differences.
+
+### 4.5 Comparing the Lowest- and Highest-Income Census Tracts
+
+To directly address our research question, we compared median closure times between Q1 and Q4 across all 20 service and closure groups.
+
+We used a diverging horizontal bar chart to display both the direction and magnitude of closure time differences.
+
+**Figure 5. Q1 vs. Q4 differences in median time to close**
+
+<div class="chart-scroll">
+  <div id="fig5" style="min-width:950px;height:760px;">
+    Loading interactive chart...
+  </div>
+</div>
+
+*Figure 5. Orange bars indicate longer closure times in Q1, while blue bars indicate longer closure times in Q4. Gray bars indicate differences below 10%. The percentage difference is calculated relative to the shorter median. Sources include DataSF and ACS 2020–2024.*
+
+Across the 20 comparison groups, we observed the following results.
+
+<div class="stats">
+  <div class="stat" style="border-top-color:#e08a3c;">
+    <strong style="color:#b4621f;">4</strong>
+    Groups where Q1 waits at least 10% longer
+  </div>
+  <div class="stat" style="border-top-color:#1f4e79;">
+    <strong>7</strong>
+    Groups where Q4 waits at least 10% longer
+  </div>
+  <div class="stat" style="border-top-color:#888888;">
+    <strong style="color:#666666;">9</strong>
+    Groups within 10% of each other
+  </div>
+</div>
+
+We used 10% as a descriptive threshold to distinguish smaller differences from larger ones. This threshold does not establish statistical significance.
+
+Tree Maintenance showed the largest relative difference, with a median closure time of 25.1 days in Q1 compared with 12.0 days in Q4.
+
+However, approximately 40.5% of tree maintenance requests in Q1 and 42.4% in Q4 remained open at the time of download. Consequently, these medians may underestimate the eventual time required to close requests.
+
+The opposite pattern appeared in graffiti cases involving owner notification. These requests recorded a median closure time of 7.1 days in Q1 compared with 14.1 days in Q4.
+
+Our initial hypothesis was supported for some service categories but was inconsistent across the full range of municipal services.
+
 <br>
 
 ---
