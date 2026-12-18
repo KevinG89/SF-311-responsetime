@@ -194,7 +194,7 @@ We used the pandas `groupby()` function to aggregate requests by service type, c
 ## 4. Results and Analysis
 
 To keep the visualizations consistent, we assigned color to each income quartiles. Specifically: 
-![Income Quartile Color Legend](charts/income_legend.png)
+<img src="charts/income_legend.png" alt="Income Quartiles" style="width:280px; max-width:100%; height:auto; display:block; margin:16px 0 24px; border-radius:8px;">
 
 ### 4.1 Geographic Distribution of 311 Service Requests
 
