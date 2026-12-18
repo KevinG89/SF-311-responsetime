@@ -194,7 +194,36 @@ We used the pandas `groupby()` function to aggregate requests by service type, c
 ## 4. Results and Analysis
 
 To keep the visualizations consistent, we assigned color to each income quartiles. Specifically: 
-<img src="charts/income_legend.png" alt="Income Quartiles" style="width:280px; max-width:100%; height:auto; display:block; margin:16px 0 24px; border-radius:8px;">
+<div style="background:#f7f9fc; border:1px solid #e2e8f0; border-radius:10px; padding:18px 24px; margin:20px 0 30px;">
+
+  <div style="font-size:16px; font-weight:600; color:#19365c; margin-bottom:14px;">
+    Tract Median Household Income
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:14px 32px; align-items:center; font-size:15px; color:#444;">
+
+    <span style="display:flex; align-items:center; gap:8px;">
+      <span style="background:#e08a3c; width:18px; height:18px; border-radius:4px;"></span>
+      Q1 (Lowest)
+    </span>
+
+    <span style="display:flex; align-items:center; gap:8px;">
+      <span style="background:#d9c3a8; width:18px; height:18px; border-radius:4px;"></span>
+      Q2
+    </span>
+
+    <span style="display:flex; align-items:center; gap:8px;">
+      <span style="background:#91b1d6; width:18px; height:18px; border-radius:4px;"></span>
+      Q3
+    </span>
+
+    <span style="display:flex; align-items:center; gap:8px;">
+      <span style="background:#1f4e79; width:18px; height:18px; border-radius:4px;"></span>
+      Q4 (Highest)
+    </span>
+
+  </div>
+</div>
 
 ### 4.1 Geographic Distribution of 311 Service Requests
 
