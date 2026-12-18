@@ -247,9 +247,7 @@ We set the default to show all request concentrations. In the top right of the m
 
 ### 4.2 Distribution of Service Request Types
 
-We examined the composition of service requests to determine whether certain categories disproportionately influenced our overall results.
-
-A ranked horizontal bar chart was selected because it allows direct comparisons between service frequencies while accommodating long category names.
+We examined the composition of service requests to determine whether certain categories disproportionately influenced our overall results. A ranked horizontal bar chart was selected because it allows direct comparisons between service frequencies while accommodating long category names.
 
 **Figure 2. Share of requests by request type**
 
@@ -265,9 +263,7 @@ Given that Street and Sidewalk Cleaning accounted for more than half of all clea
 
 ### 4.3 Changes in Median Closure Time Over Time
 
-We used an interactive line chart to study whether differences in closure times between income groups remained consistent throughout the study period.
-
-In the top right, there is a dropdown menu that allows users to compare each service category separately.
+We used an interactive line chart to study whether differences in closure times between income groups remained consistent throughout the study period. In the top right, there is a dropdown menu that allows users to compare each service category separately.
 
 **Figure 3. Median time to close by year and request type**
 
@@ -347,12 +343,10 @@ Across the 20 comparison groups, we observed the following results.
 
 <div class="stats">
   <div class="stat" style="border-top-color:#e08a3c;">
-    <strong style="color:#b4621f;">4</strong>
-    Groups where Q1 waits at least 10% longer
+    <strong style="color:#b4621f;">4 Groups where Q1 waits at least 10% longer</strong>
   </div>
   <div class="stat" style="border-top-color:#1f4e79;">
-    <strong style="color:#1f4e79;">7</strong>
-    Groups where Q4 waits at least 10% longer
+    <strong style="color:#1f4e79;">7 Groups where Q4 waits at least 10% longer</strong>
   </div>
   <div class="stat" style="border-top-color:#888888;">
     <strong style="color:#666666;">9</strong>
