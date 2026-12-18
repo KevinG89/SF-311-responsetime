@@ -67,9 +67,7 @@ Different service requests require different amounts of time and resources. Remo
 
 - **Area and unit:** City and County of San Francisco, census tracts.
 - **Time frame:** January 2022 to December 2025.
-- **Our hypothesis:** Lower-income tracts wait longer than higher-income tracts.---
-title: SF 311 response times by census tract
----
+- **Our hypothesis:** Lower-income tracts wait longer than higher-income tracts.
 
 
 ## 2. Data
@@ -261,9 +259,9 @@ Street and Sidewalk Cleaning accounted for 1,147,283 requests (54.4%), followed 
 
 The composition of requests also differed between income groups. Street and Sidewalk Cleaning represented approximately 61.6% of requests in Q1 compared with 43.2% in Q4.
 
-Combining all service categories could therefore make lower-income tracts appear to experience shorter closure times simply because they contain a larger proportion of faster services.
+Combining all service categories could therefore make lower-income tracts appear to experience shorter closure times simply because they contain a larger proportion of faster services. This finding supports our decision to compare requests within the same service type and closure kind.
 
-This finding supports our decision to compare requests within the same service type and closure kind.
+Given that Street and Sidewalk Cleaning accounted for more than half of all cleaned requests, we use it as our primary example in the following sections to illustrate temporal and spatial differences in closure times across income groups. The interactive visualizations also allow readers to explore other service categories.
 
 ### 4.3 Changes in Median Closure Time Over Time
 
@@ -279,6 +277,20 @@ In the top right, there is a dropdown menu that allows users to compare each ser
   </div>
 </div>
 
+For Street and Sidewalk Cleaning (as an example), median closure times declined across all four income groups between 2022 and 2025.
+
+| Year | Q1 | Q2 | Q3 | Q4 |
+|---|---:|---:|---:|---:|
+| 2022 | 20.9 hrs | 21.3 hrs | 21.1 hrs | 21.9 hrs |
+| 2023 | 18.6 hrs | 15.9 hrs | 15.9 hrs | 17.0 hrs |
+| 2024 | 5.2 hrs | 4.3 hrs | 3.3 hrs | 3.9 hrs |
+| 2025 | 6.7 hrs | 4.6 hrs | 4.6 hrs | 5.5 hrs |
+
+In 2022, requests in Q1 were closed approximately one hour faster than those in Q4. By 2025, this relationship had reversed, with Q1 experiencing a median closure time approximately 1.2 hours longer than Q4.
+
+The most noticeable change occurred between 2023 and 2024, when closure times declined substantially across all four income groups.
+
+The simultaneous decline suggests that citywide operational or administrative changes may have influenced closure times. Further investigation into service procedures and recordkeeping would be necessary to explain this pattern.
 
 ### 4.4 Spatial Variation in Median Closure Times
 
@@ -301,7 +313,7 @@ Note: Closure times are displayed in hours for durations below 48 hours and in d
 
 [Open interactive map in a separate page](charts/fig4_median_time_bubble_map.html)
 
-For Street and Sidewalk Cleaning, the median closure times across the four income groups were as follows.
+For Street and Sidewalk Cleaning (as an example), the median closure times across the four income groups were as follows.
 
 | Income Group | Median Closure Time |
 |---|---:|
@@ -330,7 +342,6 @@ We used a diverging horizontal bar chart to display both the direction and magni
   </div>
 </div>
 
-*Figure 5. Orange bars indicate longer closure times in Q1, while blue bars indicate longer closure times in Q4. Gray bars indicate differences below 10%. The percentage difference is calculated relative to the shorter median. Sources include DataSF and ACS 2020–2024.*
 
 Across the 20 comparison groups, we observed the following results.
 
@@ -340,7 +351,7 @@ Across the 20 comparison groups, we observed the following results.
     Groups where Q1 waits at least 10% longer
   </div>
   <div class="stat" style="border-top-color:#1f4e79;">
-    <strong>7</strong>
+    <strong style="color:#1f4e79;">7</strong>
     Groups where Q4 waits at least 10% longer
   </div>
   <div class="stat" style="border-top-color:#888888;">
@@ -351,9 +362,7 @@ Across the 20 comparison groups, we observed the following results.
 
 We used 10% as a descriptive threshold to distinguish smaller differences from larger ones. This threshold does not establish statistical significance.
 
-Tree Maintenance showed the largest relative difference, with a median closure time of 25.1 days in Q1 compared with 12.0 days in Q4.
-
-However, approximately 40.5% of tree maintenance requests in Q1 and 42.4% in Q4 remained open at the time of download. Consequently, these medians may underestimate the eventual time required to close requests.
+Tree Maintenance showed the largest relative difference, with a median closure time of 25.1 days in Q1 compared with 12.0 days in Q4. However, approximately 40.5% of tree maintenance requests in Q1 and 42.4% in Q4 remained open at the time of download. Consequently, these medians may underestimate the eventual time required to close requests.
 
 The opposite pattern appeared in graffiti cases involving owner notification. These requests recorded a median closure time of 7.1 days in Q1 compared with 14.1 days in Q4.
 
