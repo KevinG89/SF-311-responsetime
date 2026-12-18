@@ -383,12 +383,23 @@ In addition, median household income represents the socioeconomic characteristic
 Our initial hypothesis was that lower-income census tracts would experience longer closure times than higher-income census tracts. Through above sections, Lower-income census tracts do not consistently experience longer 311 closure times across San Francisco. Across the 20 service and closure groups, four experienced closure times at least 10% longer in lower-income tracts, while seven experienced closure times at least 10% longer in higher-income tracts. The remaining nine groups recorded differences below 10%. We also found that the longest median closure times occurred across all four income quartiles, depending on the service category. These findings suggest that evaluating municipal service equity requires examining individual services, geographic conditions, and changes over time. A single citywide closure time measure can conceal important differences in service delivery. We recommend that San Francisco city departments investigate service-specific disparities, particularly in tree maintenance, street defects, and street cleaning. Departments could also track unresolved requests against median closure times to identify potential backlogs. Future work could include staffing levels, geographic proximity to service facilities, request urgency, and neighborhood-level characteristics. Survival analysis and comparison of census tracts in similar geographic areas could further clarify the relationship between income, location and service closure times.
 
 
+## 7. Reference
+
+City and County of San Francisco. 311 Cases. DataSF.
+https://data.sfgov.org/City-Infrastructure/311-Cases/vw6y-z8j6
+
+U.S. Census Bureau. American Community Survey, 2020–2024 Five-Year Estimates. Tables B19013 (Median Household Income) and B01003 (Total Population). Accessed through IPUMS NHGIS.
+https://www.nhgis.org/
+
+IPUMS NHGIS. 2024 Census Tract Geographic Boundaries.
+https://www.nhgis.org/
 <br>
 
+CP101 Course Lectures and Labs
+
+Code and data pipeline: [GitHub repository]({{ site.github.repository_url }}).
 ---
 
-Data: SF 311 Cases (DataSF) and ACS 2020–2024 5-year estimates (IPUMS NHGIS).
-Code and data pipeline: [GitHub repository]({{ site.github.repository_url }}).
 
 <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
 
