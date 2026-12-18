@@ -84,13 +84,12 @@ We obtained data from three primary sources.
 | ACS 2020–2024 5-year estimates | IPUMS NHGIS | Median household income (B19013) and total population (B01003) |
 | 2024 Census Tract Boundaries | IPUMS NHGIS | Assigning requests to census tracts |
 
-The 311 dataset was downloaded month by month through the DataSF API. We verified that the number of downloaded records matched the API total for each month.
-
 The original dataset contained 4,374,680 requests opened between 2020 and 2025. We selected those from 2022 to 2025, so a total of 3,113,792 requests.
 
 ### 2.2 Cleaning 311 Dataset
 
 The following cleaning rules were applied sequentially. Each removed observation was counted under the first rule it violated to avoid double-counting.
+
 **Table 2. Data Cleaning Rules**
 
 | Cleaning Rule | Records Removed | Justification |
@@ -108,7 +107,7 @@ The following cleaning rules were applied sequentially. Each removed observation
 | Missing coordinates | 130,697 | Cannot be mapped to a tract |
 | Outside San Francisco | 22 | Outside the geographic study area |
 
-After cleaning, **2,110,206 service requests remained in our dataset.**
+After cleaning, **2,110,206 service requests remained in dataset.**
 
 
 ### 2.3 Service Request Types
@@ -126,8 +125,6 @@ The ACS 2020–2024 5-year estimates contained 244 San Francisco census tracts. 
 - **Minimum population:** 2 additional tracts with fewer than 500 residents were excluded to reduce the influence of sparsely populated areas.
 
 The coefficient of variation measures the uncertainty of an estimate relative to its value. We excluded unreliable income estimates because they could result in incorrectly classifying census tracts into income groups.
-
-We also required a minimum population of 500 residents to reduce the influence of sparsely populated tracts.
 
 After matching eligible tracts to the geographic boundary dataset, **203** census tracts were included in our income classification.
 
@@ -396,7 +393,31 @@ https://www.nhgis.org/
 
 CP101 Course Lectures and Labs
 
-Code and data pipeline: [GitHub repository]({{ site.github.repository_url }}).
+## 8. Reproducibility
+
+Our [GitHub repository](https://github.com/KevinG89/SF-311-responsetime) contains the source code, analytical outputs, and instructions for reproducing our analysis.
+
+The repository is organized into the following folders:
+
+- `data/` — Raw, processed, and reference datasets.
+- `src/data/` — Data downloading, cleaning, and spatial join functions.
+- `src/analysis/` — Income classification and statistical calculations.
+- `src/visualization/` — Static and interactive visualization functions.
+- `notebooks/` — Exploratory data analysis and visualization notebooks.
+- `outputs/` — Generated analytical tables.
+- `logs/` — Data cleaning and validation records.
+- `visualizations/` — Generated maps and charts.
+- `docs/` — GitHub Pages website files.
+
+Users can install the required Python packages by running `pip install -r requirements.txt` from the repository root.
+
+The original 311 service request data is available through DataSF, while census tract income, population, and geographic boundaries are available through IPUMS NHGIS. Downloading NHGIS data requires a free account and API key.
+
+The complete pipeline can be executed using `python -m src.main`. If raw datasets are already available, users can run `python -m src.main --start clean` to begin with data cleaning. Detailed setup instructions are provided in the repository's README.
+
+
+
+
 <br>
 ---
 
