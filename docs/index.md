@@ -393,11 +393,11 @@ https://www.nhgis.org/
 
 IPUMS NHGIS. 2024 Census Tract Geographic Boundaries.
 https://www.nhgis.org/
-<br>
 
 CP101 Course Lectures and Labs
 
 Code and data pipeline: [GitHub repository]({{ site.github.repository_url }}).
+<br>
 ---
 
 
