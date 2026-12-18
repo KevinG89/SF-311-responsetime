@@ -72,6 +72,26 @@ title: SF 311 response times by census tract
 ---
 
 
+## 2. Data
 
+### 2.1 Data Sources
+
+We obtained data from three primary sources.
+
+| Dataset | Source | Purpose |
+|---|---|---|
+| 311 Cases | DataSF | Service type, location, responsible agency, opening and closing dates |
+| ACS 2020–2024 5-year estimates | IPUMS NHGIS | Median household income (B19013) and total population (B01003) |
+| 2024 Census Tract Boundaries | IPUMS NHGIS | Assigning requests to census tracts |
+
+The 311 dataset was downloaded month by month through the DataSF API. We verified that the number of downloaded records matched the API total for each month.
+
+The original dataset contained 4,374,680 requests opened between 2020 and 2025. We selected those from 2022 to 2025, so a total of 3,113,792 requests.
+
+<br>
+
+---
+
+## Code and Data Pipeline
 Data: SF 311 Cases (DataSF) and ACS 2020–2024 5-year estimates (IPUMS NHGIS).
 Code and data pipeline: [GitHub repository]({{ site.github.repository_url }}).
