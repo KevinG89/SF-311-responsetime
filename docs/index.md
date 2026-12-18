@@ -75,7 +75,9 @@ Different service requests require different amounts of time and resources. Remo
 ### 2.1 Data Sources
 
 We obtained data from three primary sources.
+
 **Table 1. Data Source**
+
 | Dataset | Source | Purpose |
 |---|---|---|
 | 311 Cases | DataSF | Service type, location, responsible agency, opening and closing dates |
@@ -90,6 +92,7 @@ The original dataset contained 4,374,680 requests opened between 2020 and 2025. 
 
 The following cleaning rules were applied sequentially. Each removed observation was counted under the first rule it violated to avoid double-counting.
 **Table 2. Data Cleaning Rules**
+
 | Cleaning Rule | Records Removed | Justification |
 |---|---:|---|
 | Test records | 546 | Artificial records used for testing |
@@ -136,6 +139,7 @@ We converted each request's longitude and latitude into a geographic point using
 
 We used GeoPandas’ spatial join `gpd.sjoin()` with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
 **Table 3. Spatial Join Results**
+
 | Spatial Join Result | Requests |
 |---|---:|
 | Cleaned requests | 2,110,206 |
@@ -152,6 +156,7 @@ We used each tract’s median household income from the ACS 2020–2024 5-year e
 We ranked the 203 eligible census tracts by income and divided them into four approximately equal groups using quantile classification.
 
 **Table 4. Income Quartile Classification**
+
 | Income Group | Median Household Income | Tracts | Requests |
 |---|---:|---:|---:|
 | Q1 — Lowest | $18,217–$113,920 | 51 | 430,195 |
@@ -178,6 +183,7 @@ Requests closed in a later calendar year were assigned to the year in which they
 The meaning of a closed request varies across service categories. We classified requests into four closure kinds.
 
 **Table 5: Closure Kind Clarification**
+
 | Closure Kind | Meaning |
 |---|--- |
 | Work Done | Cleaning, repair or removal performed | 
@@ -278,6 +284,7 @@ We used an interactive line chart to study whether differences in closure times 
 For Street and Sidewalk Cleaning (as an example), median closure times declined across all four income groups between 2022 and 2025.
 
 **Table 6: Annual Median Closure Times for Street and Sidewalk Cleaning by Income Quartile**
+
 | Year | Q1 | Q2 | Q3 | Q4 |
 |---|---:|---:|---:|---:|
 | 2022 | 20.9 hrs | 21.3 hrs | 21.1 hrs | 21.9 hrs |
@@ -311,6 +318,7 @@ Note: Closure times are displayed in hours for durations below 48 hours and in d
 For Street and Sidewalk Cleaning (as an example), the median closure times across the four income groups were as follows.
 
 **Table 7. Overall Median Closure Times for Street and Sidewalk Cleaning by Income Quartile, 2022–2025**
+
 | Income Group | Median Closure Time |
 |---|---:|
 | Q1 — Lowest | 13.0 hours |
@@ -323,7 +331,6 @@ Although Q1 experienced the longest median closure time, closure times did not c
 We also observed considerable variation within individual income groups. For street cleaning, tract-level median closure times ranged from approximately 3.6 to 23.1 hours in Q1 and 4.5 to 21.3 hours in Q4.
 
 The considerable overlap between these ranges suggests that census tract income alone cannot explain geographic differences in closure times. Other factors, such as service demand, accessibility, staffing, and the location of maintenance facilities, may contribute to these differences.
-
 
 ### 4.5 Comparing the Lowest- and Highest-Income Census Tracts
 
@@ -358,6 +365,19 @@ Tree Maintenance showed the largest relative difference, with a median closure t
 The opposite pattern appeared in graffiti cases involving owner notification. These requests recorded a median closure time of 7.1 days in Q1 compared with 14.1 days in Q4.
 
 Our initial hypothesis was supported for some service categories but was inconsistent across the full range of municipal services.
+
+## 5. Limitations
+
+### 5.1 Closure Time and Actual Service Completion
+A request marked as closed in the 311 system does not necessarily indicate that the reported problem has been resolved. For example, a graffiti request may be closed when a property owner is notified, even though the graffiti has yet to be removed. We addressed this issue by distinguishing between closure kinds. However, the dataset does not consistently provide information on when the underlying problem was physically resolved.
+
+### 5.2 Missing Data and Unresolved Requests
+Our median closure time calculations only include closed requests because open requests have no recorded completion time. Requests that remain open may involve more complicated or time-consuming issues. Excluding these cases could underestimate actual waiting times, particularly for service categories with a high percentage of unresolved requests. To address this limitation, we reported the percentage of requests still open and flagged comparison groups where at least 20% of requests remained open in either Q1 or Q4.
+
+### 5.3 Income Classification and Temporal Differences
+Our 311 service request data covers 2022–2025, while the ACS 5-year income estimates cover 2020–2024. Because annual ACS estimates are unavailable at the census tract level, we applied a consistent income classification throughout the study period. This assumes that the relative income ranking of census tracts remained reasonably stable. Neighborhoods experiencing rapid socioeconomic changes may therefore be misclassified, potentially affecting our comparisons across income groups.
+
+In addition, median household income represents the socioeconomic characteristics of a census tract. The dataset does not provide the individual income of residents submitting service requests. Our findings therefore describe differences between geographic areas and cannot establish whether individual residents receive different levels of service based on their personal income.
 
 <br>
 
