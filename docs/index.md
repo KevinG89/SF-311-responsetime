@@ -134,9 +134,9 @@ After matching eligible tracts to the geographic boundary dataset, **203** censu
 
 ### 3.1 Spatial Join
 
-We projected both the request points and census tract boundaries to **EPSG:2227 (NAD83 / California zone 3, feet)**. This projected coordinate system covers the San Francisco area.
+We converted each request's longitude and latitude into a geographic point using Geopandas' `gpd.points_from_xy()` and projected both the request points and census tract boundaries to EPSG:2227 (NAD83 / California zone 3, feet). We use this because it can best reflect the San Francisco Area map.
 
-We used GeoPandas’ spatial join with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
+We used GeoPandas’ spatial join `gpd.sjoin()` with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
 
 | Spatial Join Result | Requests |
 |---|---:|
@@ -149,13 +149,30 @@ We kept unmatched observations in the cleaned dataset and excluded them from tra
 
 ### 3.2 Income Classification
 
+We used each tract’s median household income from the ACS 2020–2024 5-year estimates.
+
+We ranked the 203 eligible census tracts by income and divided them into four approximately equal groups using quantile classification.
+
+| Income Group | Median Household Income | Tracts | Requests |
+|---|---:|---:|---:|
+| Q1 — Lowest | $18,217–$113,920 | 51 | 430,195 |
+| Q2 | $115,125–$156,156 | 51 | 522,978 |
+| Q3 | $156,713–$189,875 | 50 | 445,818 |
+| Q4 — Highest | $190,625–$250,000+ | 51 | 355,426 |
+
+Quantile classification allows comparisons between groups containing approximately the same number of census tracts despite the uneven distribution of household income across San Francisco.
+
+We gave each request the income group of the tract it falls in, using the census tract ID (GEOID) from the spatial join.
+
 ### 3.3 Measuring Closure Time
 
-For each request, we calculated the time between its opening and closing timestamps:
+For each request, we calculated the time between its opening and closing timestamps.
 
 > **Time to Close = Closed Date − Opened Date**
 
-We used the median because a few requests stay open for months and pull the average up and requests closed in a later calendar year were assigned to the year in which they were originally opened.
+We used the median because a few requests stay open for months and pull the average up.
+
+Requests closed in a later calendar year were assigned to the year in which they were originally opened.
 
 ### 3.4 Comparing Similar Service Requests
 
@@ -172,11 +189,11 @@ We want to specify this because a service type could fall into multiple clousure
 
 Separating the 16 request types by closure kind produced 20 distinct comparison groups, so not every service type have multiple closure kinds.
 
+We used the pandas `groupby()` function to aggregate requests by service type, closure kind, and income quartile. For each group, we calculated the median closure time, number of closed requests, and percentage of requests still open.
 
 <br>
 
 ---
 
-## Code and Data Pipeline
 Data: SF 311 Cases (DataSF) and ACS 2020–2024 5-year estimates (IPUMS NHGIS).
 Code and data pipeline: [GitHub repository]({{ site.github.repository_url }}).
