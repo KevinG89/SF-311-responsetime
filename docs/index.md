@@ -75,7 +75,7 @@ Different service requests require different amounts of time and resources. Remo
 ### 2.1 Data Sources
 
 We obtained data from three primary sources.
-
+**Table 1. Data Source**
 | Dataset | Source | Purpose |
 |---|---|---|
 | 311 Cases | DataSF | Service type, location, responsible agency, opening and closing dates |
@@ -89,7 +89,7 @@ The original dataset contained 4,374,680 requests opened between 2020 and 2025. 
 ### 2.2 Cleaning 311 Dataset
 
 The following cleaning rules were applied sequentially. Each removed observation was counted under the first rule it violated to avoid double-counting.
-
+**Table 2. Data Cleaning Rules**
 | Cleaning Rule | Records Removed | Justification |
 |---|---:|---|
 | Test records | 546 | Artificial records used for testing |
@@ -135,7 +135,7 @@ After matching eligible tracts to the geographic boundary dataset, **203** censu
 We converted each request's longitude and latitude into a geographic point using Geopandas' `gpd.points_from_xy()` and projected both the request points and census tract boundaries to EPSG:2227 (NAD83 / California zone 3, feet). We use this because it can best reflect the San Francisco Area map.
 
 We used GeoPandas’ spatial join `gpd.sjoin()` with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
-
+**Table 3. Spatial Join Results**
 | Spatial Join Result | Requests |
 |---|---:|
 | Cleaned requests | 2,110,206 |
@@ -151,6 +151,7 @@ We used each tract’s median household income from the ACS 2020–2024 5-year e
 
 We ranked the 203 eligible census tracts by income and divided them into four approximately equal groups using quantile classification.
 
+**Table 4. Income Quartile Classification**
 | Income Group | Median Household Income | Tracts | Requests |
 |---|---:|---:|---:|
 | Q1 — Lowest | $18,217–$113,920 | 51 | 430,195 |
@@ -176,6 +177,7 @@ Requests closed in a later calendar year were assigned to the year in which they
 
 The meaning of a closed request varies across service categories. We classified requests into four closure kinds.
 
+**Table 5: Closure Kind Clarification**
 | Closure Kind | Meaning |
 |---|--- |
 | Work Done | Cleaning, repair or removal performed | 
@@ -275,6 +277,7 @@ We used an interactive line chart to study whether differences in closure times 
 
 For Street and Sidewalk Cleaning (as an example), median closure times declined across all four income groups between 2022 and 2025.
 
+**Table 6: Annual Median Closure Times for Street and Sidewalk Cleaning by Income Quartile**
 | Year | Q1 | Q2 | Q3 | Q4 |
 |---|---:|---:|---:|---:|
 | 2022 | 20.9 hrs | 21.3 hrs | 21.1 hrs | 21.9 hrs |
@@ -284,15 +287,11 @@ For Street and Sidewalk Cleaning (as an example), median closure times declined 
 
 In 2022, requests in Q1 were closed approximately one hour faster than those in Q4. By 2025, this relationship had reversed, with Q1 experiencing a median closure time approximately 1.2 hours longer than Q4.
 
-The most noticeable change occurred between 2023 and 2024, when closure times declined substantially across all four income groups.
-
-The simultaneous decline suggests that citywide operational or administrative changes may have influenced closure times. Further investigation into service procedures and recordkeeping would be necessary to explain this pattern.
+The most noticeable change occurred between 2023 and 2024, when closure times declined substantially across all four income groups. The simultaneous decline suggests that citywide operational or administrative changes may have influenced closure times. Further investigation into service procedures and recordkeeping would be necessary to explain this pattern.
 
 ### 4.4 Spatial Variation in Median Closure Times
 
-We used a proportional symbol map to examine whether differences in closure times followed a consistent geographic pattern across census tracts.
-
-Census tract colors indicate income quartiles, while bubble sizes represent each tract's median closure time.
+We used a proportional symbol map to examine whether differences in closure times followed a consistent geographic pattern across census tracts. Census tract colors indicate income quartiles, while bubble sizes represent each tract's median closure time.
 
 **Figure 4. Median time to close in each tract**
 
@@ -311,6 +310,7 @@ Note: Closure times are displayed in hours for durations below 48 hours and in d
 
 For Street and Sidewalk Cleaning (as an example), the median closure times across the four income groups were as follows.
 
+**Table 7. Overall Median Closure Times for Street and Sidewalk Cleaning by Income Quartile, 2022–2025**
 | Income Group | Median Closure Time |
 |---|---:|
 | Q1 — Lowest | 13.0 hours |
@@ -324,11 +324,10 @@ We also observed considerable variation within individual income groups. For str
 
 The considerable overlap between these ranges suggests that census tract income alone cannot explain geographic differences in closure times. Other factors, such as service demand, accessibility, staffing, and the location of maintenance facilities, may contribute to these differences.
 
+
 ### 4.5 Comparing the Lowest- and Highest-Income Census Tracts
 
-To directly address our research question, we compared median closure times between Q1 and Q4 across all 20 service and closure groups.
-
-We used a diverging horizontal bar chart to display both the direction and magnitude of closure time differences.
+To directly address our research question, we compared median closure times between Q1 and Q4 across all 20 service and closure groups. We used a diverging horizontal bar chart to display both the direction and magnitude of closure time differences.
 
 **Figure 5. Q1 vs. Q4 differences in median time to close**
 
@@ -338,8 +337,7 @@ We used a diverging horizontal bar chart to display both the direction and magni
   </div>
 </div>
 
-
-Across the 20 comparison groups, we observed the following results.
+We used 10% as a descriptive threshold to distinguish smaller differences from larger ones. This threshold does not establish statistical significance. Across the 20 comparison groups, we observed the following results.
 
 <div class="stats">
   <div class="stat" style="border-top-color:#e08a3c;">
@@ -354,7 +352,6 @@ Across the 20 comparison groups, we observed the following results.
   </div>
 </div>
 
-We used 10% as a descriptive threshold to distinguish smaller differences from larger ones. This threshold does not establish statistical significance.
 
 Tree Maintenance showed the largest relative difference, with a median closure time of 25.1 days in Q1 compared with 12.0 days in Q4. However, approximately 40.5% of tree maintenance requests in Q1 and 42.4% in Q4 remained open at the time of download. Consequently, these medians may underestimate the eventual time required to close requests.
 
