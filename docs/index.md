@@ -138,6 +138,7 @@ After matching eligible tracts to the geographic boundary dataset, **203** censu
 We converted each request's longitude and latitude into a geographic point using Geopandas' `gpd.points_from_xy()` and projected both the request points and census tract boundaries to EPSG:2227 (NAD83 / California zone 3, feet). We use this because it can best reflect the San Francisco Area map.
 
 We used GeoPandas’ spatial join `gpd.sjoin()` with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
+
 **Table 3. Spatial Join Results**
 
 | Spatial Join Result | Requests |
@@ -359,7 +360,6 @@ We used 10% as a descriptive threshold to distinguish smaller differences from l
   </div>
 </div>
 
-
 Tree Maintenance showed the largest relative difference, with a median closure time of 25.1 days in Q1 compared with 12.0 days in Q4. However, approximately 40.5% of tree maintenance requests in Q1 and 42.4% in Q4 remained open at the time of download. Consequently, these medians may underestimate the eventual time required to close requests.
 
 The opposite pattern appeared in graffiti cases involving owner notification. These requests recorded a median closure time of 7.1 days in Q1 compared with 14.1 days in Q4.
@@ -378,6 +378,10 @@ Our median closure time calculations only include closed requests because open r
 Our 311 service request data covers 2022–2025, while the ACS 5-year income estimates cover 2020–2024. Because annual ACS estimates are unavailable at the census tract level, we applied a consistent income classification throughout the study period. This assumes that the relative income ranking of census tracts remained reasonably stable. Neighborhoods experiencing rapid socioeconomic changes may therefore be misclassified, potentially affecting our comparisons across income groups.
 
 In addition, median household income represents the socioeconomic characteristics of a census tract. The dataset does not provide the individual income of residents submitting service requests. Our findings therefore describe differences between geographic areas and cannot establish whether individual residents receive different levels of service based on their personal income.
+
+## 6. Conclusion
+Our initial hypothesis was that lower-income census tracts would experience longer closure times than higher-income census tracts. Through above sections, Lower-income census tracts do not consistently experience longer 311 closure times across San Francisco. Across the 20 service and closure groups, four experienced closure times at least 10% longer in lower-income tracts, while seven experienced closure times at least 10% longer in higher-income tracts. The remaining nine groups recorded differences below 10%. We also found that the longest median closure times occurred across all four income quartiles, depending on the service category. These findings suggest that evaluating municipal service equity requires examining individual services, geographic conditions, and changes over time. A single citywide closure time measure can conceal important differences in service delivery. We recommend that San Francisco city departments investigate service-specific disparities, particularly in tree maintenance, street defects, and street cleaning. Departments could also track unresolved requests against median closure times to identify potential backlogs. Future work could include staffing levels, geographic proximity to service facilities, request urgency, and neighborhood-level characteristics. Survival analysis and comparison of census tracts in similar geographic areas could further clarify the relationship between income, location and service closure times.
+
 
 <br>
 
