@@ -1,10 +1,14 @@
-# data is too big for GitHub; the scripts download and rebuild it
-data/raw/*
+# Data in the repo: 311 months opened 2022-2025, the ACS table, and every processed file.
+# Not in the repo (too big for GitHub; rebuild with `python -m src.main` or see data/README.md):
+data/raw/sf311/2020/
+data/raw/sf311/2021/
+data/raw/nhgis/nhgis0002_shape/
+data/raw/nhgis/*.zip
 data/interim/*
-data/processed/*
-!data/raw/.gitkeep
 !data/interim/.gitkeep
-!data/processed/.gitkeep
+# The two processed files over 98 MB are in the repo as split zips (requests_*.zip + .z01)
+data/processed/requests_clean.parquet
+data/processed/requests_with_tracts.parquet
 
 # API keys
 .env
@@ -20,3 +24,5 @@ __pycache__/
 .vscode/
 .idea/
 
+# local build folder
+_site_build/
