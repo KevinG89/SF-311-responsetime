@@ -411,7 +411,7 @@ The complete pipeline can be executed using `python -m src.main`. If raw dataset
 
 
 ## 8. AI Disclosure
-We used Generative AI to assist with troubleshooting Python code, refining visualizations, interpreting analytical results, and formatting the GitHub Pages website. The team understands the code and functions being used. Our team is responsible for verifying the accuracy of the code, visualizations, results, and interpretations presented in this project.
+We used Generative AI to assist with troubleshooting Python code, building and refining visualizations, and formatting and layout the GitHub Pages website. The team understands the code and functions being used. Our team is responsible for verifying the accuracy of the code, visualizations, results, and interpretations presented in this project.
 
 <br>
 ---
