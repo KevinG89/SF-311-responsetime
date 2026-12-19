@@ -240,7 +240,7 @@ Figure 1 examined where service requests were concentrated across San Francisco.
   title="Figure 1 — Geographic distribution of 311 requests">
 </iframe>
 
-[Open interactive map in a separate page](charts/fig1_requests_income_map.html)
+[Open interactive map in a separate page](charts/fig1_requests_income_map.html) · Basemap tiles © Esri.
 
 The map includes 2,078,162 requests. Individual encampment outreach visits were excluded from the grid to protect privacy. Darker grid cells represent higher concentrations of service requests.
 
@@ -309,7 +309,7 @@ We used a proportional symbol map to examine whether differences in closure time
 Note: Closure times are displayed in hours for durations below 48 hours and in days for durations of 48 hours or more. All median closure times were calculated in days before conversion for display.
 </p>
 
-[Open interactive map in a separate page](charts/fig4_median_time_bubble_map.html)
+[Open interactive map in a separate page](charts/fig4_median_time_bubble_map.html) · Basemap tiles © Esri.
 
 For Street and Sidewalk Cleaning (as an example), the median closure times across the four income groups were as follows:
 
@@ -335,10 +335,16 @@ To directly address our research question, we compared median closure times betw
 **Figure 5. Q1 vs Q4 Differences in Median Time to Close**
 
 <div class="chart-scroll">
-  <div id="fig5" style="min-width:950px;height:760px;">
-    Loading interactive chart...
-  </div>
+<iframe
+  src="charts/fig5_q1_vs_q4_gap.html"
+  height="780"
+  style="min-width:1000px;"
+  loading="lazy"
+  title="Figure 5 — Q1 vs Q4 differences in median time to close">
+</iframe>
 </div>
+
+[Open interactive chart in a separate page](charts/fig5_q1_vs_q4_gap.html)
 
 We used 10% as a descriptive threshold to distinguish smaller differences from larger ones. This threshold does not establish statistical significance. Across the 20 comparison groups, we observed the following results.
 
@@ -452,184 +458,5 @@ async function loadFigure2() {
   }
 }
 
-async function loadFigure5() {
-  const el = document.getElementById("fig5");
-
-  try {
-    const response = await fetch("charts/index.html");
-
-    if (!response.ok) throw new Error("Missing chart page");
-
-    const html = await response.text();
-
-    const match = html.match(
-      /const\s+GAP\s*=\s*(\[[\s\S]*?\])\s*;/
-    );
-
-    if (!match) throw new Error("Chart data unavailable");
-
-    const rows = JSON.parse(match[1]);
-
-    const data = rows.map(r => ({
-      ...r,
-      gap: r.q1 >= r.q4
-        ? (r.q1 / r.q4 - 1) * 100
-        : -(r.q4 / r.q1 - 1) * 100,
-      open: Math.max(r.o1, r.o4) >= 20
-    })).sort((a,b) => a.gap - b.gap);
-
-    const labels = data.map(r =>
-      r.type + " — " + r.kind + (r.open ? " *" : "")
-    );
-
-    const colors = data.map(r =>
-      Math.abs(r.gap) < 10
-        ? "#a7a7ad"
-        : r.gap > 0
-          ? "#e08a3c"
-          : "#1f4e79"
-    );
-
-    function formatTime(d) {
-      if (d < 2/24) return (d * 1440).toFixed(0) + " min";
-      if (d < 2) return (d * 24).toFixed(1) + " hours";
-      return d.toFixed(1) + " days";
-    }
-
-    const bars = {
-      type: "bar",
-      orientation: "h",
-      x: data.map(r => r.gap),
-      y: labels,
-
-      marker: {
-        color: colors,
-        opacity: data.map(r => r.open ? 0.55 : 1)
-      },
-
-      text: data.map(r =>
-        Math.abs(r.gap).toFixed(1) + "%"
-      ),
-
-      textposition: "outside",
-      cliponaxis: false,
-
-      hovertemplate: data.map(r =>
-        "<b>" + r.type + "</b><br>" +
-        r.kind + "<br>" +
-        "Q1 median: " + formatTime(r.q1) + "<br>" +
-        "Q4 median: " + formatTime(r.q4) + "<br>" +
-        "Q1 still open: " + r.o1 + "%<br>" +
-        "Q4 still open: " + r.o4 + "%<br>" +
-        "Q1 closed: " + r.n1.toLocaleString() + "<br>" +
-        "Q4 closed: " + r.n4.toLocaleString() +
-        "<extra></extra>"
-      )
-    };
-
-    const layout = {
-      height: 750,
-
-      margin: {
-        l: 320,
-        r: 50,
-        t: 70,
-        b: 90
-      },
-
-      font: {
-        family: "Arial",
-        size: 13
-      },
-
-      paper_bgcolor: "#ffffff",
-      plot_bgcolor: "#ffffff",
-      showlegend: false,
-
-      xaxis: {
-        range: [-140,140],
-        tickvals: [-100,-50,0,50,100],
-        ticktext: ["100%","50%","0%","50%","100%"],
-        title: {
-          text: "Difference relative to the shorter median (%)"
-        },
-        gridcolor: "#eaeaea",
-        zeroline: true,
-        zerolinecolor: "#444444",
-        fixedrange: true
-      },
-
-      yaxis: {
-        fixedrange: true,
-        automargin: true
-      },
-
-      shapes: [{
-        type: "rect",
-        xref: "x",
-        yref: "paper",
-        x0: -10,
-        x1: 10,
-        y0: 0,
-        y1: 1,
-        fillcolor: "#eeeeee",
-        line: {width: 0},
-        layer: "below"
-      }],
-
-      annotations: [
-        {
-          x: 0.2,
-          y: 1.07,
-          xref: "paper",
-          yref: "paper",
-          text: "<b>← Q4 waits longer</b>",
-          font: {
-            color: "#1f4e79",
-            size: 15
-          },
-          showarrow: false
-        },
-        {
-          x: 0.8,
-          y: 1.07,
-          xref: "paper",
-          yref: "paper",
-          text: "<b>Q1 waits longer →</b>",
-          font: {
-            color: "#b4621f",
-            size: 15
-          },
-          showarrow: false
-        },
-        {
-          x: 0.5,
-          y: -0.13,
-          xref: "paper",
-          yref: "paper",
-          text: "* At least 20% of requests still open in Q1 or Q4",
-          font: {
-            size: 12,
-            color: "#666666"
-          },
-          showarrow: false
-        }
-      ]
-    };
-
-    el.innerHTML = "";
-
-    await Plotly.newPlot(el, [bars], layout, {
-      responsive: true,
-      displaylogo: false
-    });
-
-  } catch (error) {
-    el.innerHTML =
-      '<a href="charts/#gap">Open Figure 5 here</a>';
-  }
-}
-
 loadFigure2();
-loadFigure5();
 </script>

@@ -66,6 +66,10 @@ GRID_MIN = 300                 # Fig 1: squares with this many requests or fewer
 GRID_BINS = [1000, 3000]       # Fig 1 classes of requests per square
 GRID_LABELS = ["301–1,000", "1,001–3,000", "More than 3,000"]
 GRID_COLORS = ["#b0b0b0", "#606060", "#141414"]  # one series, light to dark gray
+# Fig 1 layer names that need a note (the Encampments officer visits are hidden, see HIDE_POINTS)
+TYPE_LAYER_NOTE = {"Encampments": "Encampments, work done only"}
+GAP_BAND = 10        # Fig 5: Q1 and Q4 medians less than 10% apart count as "about the same"
+MIN_OPEN_FLAG = 20   # Fig 5: a lighter bar when 20% or more of Q1's or Q4's requests are still open
 
 # ---------- analysis and charts ----------
 # what a closed case means; we compare income groups only within one request type and one kind

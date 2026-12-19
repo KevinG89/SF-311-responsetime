@@ -105,7 +105,7 @@ The notebooks call the same functions as `src/main.py`, so they make the same fi
 2. `notebooks/clean_data_explore.ipynb`: runs the cleaning, ACS and spatial-join steps and shows what each
    rule did (Run All, about 2 minutes).
 3. `notebooks/data_EDA.ipynb`: data quality and sample checks (tables only, reads files).
-4. `python main.py --start charts`: the four charts (about 3 minutes).
+4. `python main.py --start charts`: the five charts (about 3 minutes).
 5. `notebooks/charts.ipynb`: shows the four charts inside VS Code (reads the chart files and tables).
 
 From the terminal: `jupyter nbconvert --to notebook --execute --inplace notebooks/clean_data_explore.ipynb`
@@ -118,7 +118,7 @@ From the terminal: `jupyter nbconvert --to notebook --execute --inplace notebook
 | 1. Download | `src/data/load_data.py` | `download_311()`, `download_month()`, `download_nhgis()` | DataSF API, IPUMS NHGIS API | `data/raw/sf311/YYYY/YYYY-MM.parquet` (2022–2025), `data/raw/nhgis/` (ACS table + tract shapefile) |
 | 2. Clean | `src/data/process_data.py` | `clean_requests()`, `prepare_year()`, `handler_group()`, `closure_kind()`, `find_removed_reason()`, `clean_acs()` | `data/raw/`, `data/reference/*.csv` | `data/processed/requests_clean.parquet`, `requests_removed.parquet`, `acs_tracts_sf.parquet`; `logs/cleaning_log*.csv`, `logs/sample_by_type_and_closure_kind.csv`, `logs/time_to_close_log.csv`, `logs/acs_cleaning_log.csv` |
 | 3. Spatial join and tract income | `src/data/process_data.py`, `src/analysis/compute_metrics.py` | `spatial_join()`, `assign_tracts()`, `income_quartiles()` | `requests_clean.parquet`, `acs_tracts_sf.parquet`, tract shapefile | `data/processed/requests_with_tracts.parquet`, `sf_tracts.parquet`, `requests_unassigned.parquet`; `logs/spatial_join_log.csv`, `logs/income_join_log.csv`, `logs/income_quartiles.csv`; `outputs/tables/tract_income_population.csv` |
-| 4. Charts | `src/analysis/compute_metrics.py`, `src/visualization/plot_results.py` (static .png), `src/visualization/interactive.py` (interactive .html) | `request_grid()`, `trends_by_year()`, `requests_by_type_and_kind()`, `tract_medians()`, `time_to_close_within_groups()`, `plot_*()`, `make_*()` | `requests_with_tracts.parquet`, `sf_tracts.parquet` | `visualizations/fig1–fig4 .png/.html`, `chart_captions.md`; `outputs/tables/fig1–fig4 .csv` |
+| 4. Charts | `src/analysis/compute_metrics.py`, `src/visualization/plot_results.py` (static .png), `src/visualization/interactive.py` (interactive .html) | `request_grid()`, `request_grid_by_type()`, `trends_by_year()`, `requests_by_type_and_kind()`, `tract_medians()`, `time_to_close_within_groups()`, `q1_vs_q4()`, `plot_*()`, `make_*()` | `requests_with_tracts.parquet`, `sf_tracts.parquet` | `visualizations/fig1–fig5 .png/.html`, `chart_captions.md`; `outputs/tables/fig1–fig5 .csv` |
 
 Settings used by every step (file paths, study years, queue names, closure kinds, the San Francisco bounding
 box, the income reliability cutoff, the 500-resident minimum, the 30- and 10-closed-request minimums, the Fig 1 grid, chart colors)
@@ -211,27 +211,31 @@ and explains each step.
   shown only when at least 30 requests in that cell closed (income groups), or at least 10 (one tract, Fig 4).
 
 ## Charts
-The final report includes five figures. Figures 1, 2 and 4 have both static `.png` and interactive `.html` versions in this folder. Figures 3 and 5 are provided as `.png` files.
+The final report includes five figures, all made by `python main.py`. Figures 1, 2 and 4 have a static `.png` and an interactive `.html`; Figure 3 is a `.png`; Figure 5 is an interactive `.html`.
 **Note:** Figures 2 and 3 were reordered in the final website report to improve the flow of the analysis. The original filenames and figure numbering are preserved in this repository for reproducibility. Repository Figure 2 corresponds to website Figure 3, and repository Figure 3 corresponds to website Figure 2.
 
 
 | File | What it shows |
 |---|---|
-| `visualizations/fig1_requests_income_map.png` / `.html` | **Fig 1. Map of requests and tract income.** Tracts colored by income group (Q1–Q4, gray = no income group), with the requests counted in 150 m squares on top, in three grays (darker = more requests; squares with 300 or fewer are not drawn). The `.html` zooms; hover a square or a tract for its details. |
+| `visualizations/fig1_requests_income_map.png` / `.html` | **Fig 1. Map of requests and tract income.** Tracts colored by income group (quantiles, 4 classes; gray = no income group), with the requests counted in 150 m squares on top, in three grays (darker = more requests). In the `.html`, the list at the top right shows all requests or one of the 16 request types: for all requests, squares with 300 or fewer are not drawn and the classes are 301–1,000 / 1,001–3,000 / more than 3,000; for one type, every square with a request is drawn, in 3 equal groups of squares (quantiles). The key at the bottom left changes with the layer; hover a square or a tract for its details. The `.png` shows all requests. |
 | `visualizations/fig2_median_time_by_year.png` / `.html` | **Fig 2. Median time to close by year.** One line per income group, 2022–2025, for one request type × closure kind (hours when every median is under 2 days). The `.png` shows Street and Sidewalk Cleaning; the `.html` has a menu with every group. |
 | `visualizations/fig3_requests_by_type.png` | **Fig 3. Requests by request type and closure kind:** count and share of the cleaned requests. |
 | `visualizations/fig4_median_time_bubble_map.png` / `.html` | **Fig 4. Median time to close in each tract.** Tracts colored by income group; one bubble per tract (at least 10 closed requests of that group), a bigger bubble = a slower tract. The `.png` shows Street and Sidewalk Cleaning, with the median of each income group in the title; in the `.html`, a list at the top right picks the request type and gives its Q1 and Q4 medians. |
-| `visualizations/fig5_differences_median_closure_times.png` | **Figure 5. Q1 vs. Q4 differences in median closure times.** A diverging horizontal bar chart comparing percentage differences across 20 service and closure groups, calculated relative to the shorter median. |
+| `visualizations/fig5_q1_vs_q4_gap.html` | **Fig 5. Q1 vs Q4: difference in median time to close.** A diverging bar chart of the 20 request type × closure kind groups: how much longer the slower group waits, in % of the shorter median (right: Q1 waits longer; left: Q4 waits longer). The gray band marks gaps under 10%; a lighter bar with * means 20% or more of Q1's or Q4's requests are still open. Hover a bar for both medians and the share still open. Numbers: `outputs/tables/fig5_q1_vs_q4.csv`. `fig5_differences_median_closure_times.png` is a static image of this chart for slides. |
 
 How the code follows CP101:
 - **Grid (Fig 1):** the Lab 11 grid: squares made with `shapely.box` in a CRS in meters (EPSG:26910), requests
   matched to squares with `gpd.sjoin`, counted with `groupby().size()` (`compute_metrics.request_grid`).
 - **Interactive maps (Fig 1, Fig 4):** `GeoDataFrame.explore()` (folium), as in the W11 lecture on Oakland 311
   data: `column=` colors the shapes, `tooltip=` shows details on hover, `m=` adds layers to one map, and
-  `m.save()` writes the `.html` (Lab 10). In Fig 4 each request type is one layer (`overlay=False`), so the
-  layer list shows one at a time.
-- **Interactive chart (Fig 2):** Plotly Express `px.line(..., color=, markers=True, color_discrete_map=)` (W9);
-  a short `updatemenus` dropdown shows one request group at a time.
+  `m.save()` writes the `.html` (Lab 10). In Fig 1 and Fig 4 each request type is one layer (`overlay=False`),
+  so the layer list shows one at a time. Fig 1 classes: `scheme="UserDefined"` (all requests) and
+  `scheme="Quantiles", k=3` (one request type), from mapclassify; one grid per type with
+  `compute_metrics.request_grid_by_type()`.
+- **Interactive charts (Fig 2, Fig 5):** Plotly Express (W9). Fig 2: `px.line(..., color=, markers=True,
+  color_discrete_map=)`, with a short `updatemenus` dropdown that shows one request group at a time. Fig 5:
+  `px.bar(..., orientation="h", color=)` on the table from `compute_metrics.q1_vs_q4()`, with `add_vrect()` for
+  the 10% band.
 - **Static charts:** `GeoDataFrame.plot(column=...)` for the maps and pandas `.plot(kind="barh")` / `.plot()`
   for the bar and line charts (W6–W11).
 
@@ -249,11 +253,12 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
   that group: smallest bubble) to the slowest (95th percentile: largest bubble). So the sizes compare tracts
   inside one group, not across groups.
 
-`visualizations/chart_captions.md` has a caption for each chart; `outputs/tables/` has the numbers behind them. Figure 5 is rendered interactively on the project website using JavaScript and Plotly
+`visualizations/chart_captions.md` has a caption for each chart; `outputs/tables/` has the numbers behind them.
 
 - The Fig 1 and Fig 4 `.html` maps need internet to load Leaflet and the basemap (like every folium or lonboard
-  map); Fig 2 carries its chart code inside the file and works offline. The `.png` files work everywhere.
-- To share the `.html` files, put them on GitHub Pages (`docs/`, as in Lab 10) and use that link.
+  map); Fig 2 and Fig 5 carry their chart code inside the file and work offline. The `.png` files work everywhere.
+- To share the `.html` files, put them on GitHub Pages (`docs/`, as in Lab 10) and use that link. The website
+  uses copies in `docs/charts/`: after `python main.py --start charts`, copy the new `.html` files there.
 - Encampments outreach visits (HSOC Individual queue) are left out of the Fig 1 grid, because a small square can
   mark where one person stays. Fig 4 shows them only as tract medians (at least 10 requests per tract).
 

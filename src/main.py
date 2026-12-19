@@ -22,11 +22,12 @@ STEPS = ["download", "clean", "join", "charts"]
 
 
 def make_charts():
-    """The four charts, their tables and captions (visualizations/ and outputs/tables/).
+    """The five charts, their tables and captions (visualizations/ and outputs/tables/).
 
     Fig 1: tract income and requests per 150 m square (.png + .html). Fig 2: median time to close by
     year and income group (.png + .html). Fig 3: requests by request type and closure kind (.png).
     Fig 4: one bubble per tract, sized by the median time to close (.png + .html).
+    Fig 5: Q1 vs Q4 gap in median time to close in each request type x closure kind (.html).
     """
     import geopandas as gpd
 
@@ -45,11 +46,13 @@ def make_charts():
     points = points.loc[points["GEOID"].notna()]
     for request_type, kind in config.HIDE_POINTS:
         points = points.loc[~((points["request_type"] == request_type) & (points["closure_kind"] == kind))]
-    points = gpd.GeoDataFrame(geometry=gpd.points_from_xy(points["lon"], points["lat"]), crs=4326)
+    points = gpd.GeoDataFrame(points[["request_type"]], geometry=gpd.points_from_xy(points["lon"], points["lat"]),
+                              crs=4326)
     grid = compute_metrics.request_grid(points, tracts)
+    type_grids = compute_metrics.request_grid_by_type(points, tracts)  # one grid per request type (map layers)
     grid.drop(columns="geometry").to_csv(config.TABLES / "fig1_requests_per_square.csv")
     captions["fig1_requests_income_map"] = plot_results.plot_request_map(tracts, grid, quartiles)
-    interactive.make_request_map(tracts, grid)
+    interactive.make_request_map(tracts, grid, type_grids)
 
     # fig 2: median time to close by year and income group
     by_year = compute_metrics.trends_by_year(requests, quartiles["residents"])
@@ -71,6 +74,11 @@ def make_charts():
     captions["fig4_median_time_bubble_map"] = plot_results.plot_bubble_map(
         tracts, by_tract, by_income, quartiles, *default)
     interactive.make_bubble_map(tracts, by_tract, by_income, default)
+
+    # fig 5: Q1 vs Q4 gap in median time to close, in each request type x closure kind
+    gaps = compute_metrics.q1_vs_q4(by_income)
+    gaps.to_csv(config.TABLES / "fig5_q1_vs_q4.csv", index=False)
+    interactive.make_gap_chart(gaps)
 
     text = "\n\n".join(f"**{name}**: {caption}" for name, caption in captions.items())
     (config.VISUALIZATIONS / "chart_captions.md").write_text(
