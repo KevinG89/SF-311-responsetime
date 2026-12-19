@@ -86,7 +86,7 @@ The raw 311 data contains 3,113,792 requests opened from 2022 to 2025. We start 
 
 ### 2.2 Cleaning 311 Dataset
 
-The following cleaning rules were applied sequentially. Data absence and removal limitations are discussioned in section 5.
+The following cleaning rules were applied sequentially. Data absence and removal limitations are discussed in section 5.
 
 **Table 2. Data Cleaning Rules**
 
@@ -187,7 +187,7 @@ The meaning of a closed request varies across service categories. We classified 
 | Owner Notified | The City inspects or notifies the property owner | 
 | Inspected and Scheduled | The issue is scheduled for future work | 
 
-We want to specify this because a service type could fall into multiple clousure kind. For example, graffiti on public property may be removed by a City department (Work Done), while graffiti on private property may result in the property owner receiving a notice (Owner Notified). Combining these cases would compare two different administrative processes.
+We want to specify this because a service type could fall into multiple closure kinds. For example, graffiti on public property may be removed by a City department (Work Done), while graffiti on private property may result in the property owner receiving a notice (Owner Notified). Combining these cases would compare two different administrative processes.
 
 Separating the 16 request types by closure kind produced 20 distinct comparison groups, so not every service type have multiple closure kinds.
 
