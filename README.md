@@ -7,6 +7,8 @@ CP101 (Introduction to Urban Data Analytics) final project, UC Berkeley, Fall 20
 - Shangrui Guo: data download and cleaning
 - Ryan Su: spatial join (requests → census tracts) and the request map
 - Junhao Luo: income quartiles, charts, code structure
+- 
+**Website:** [View our interactive report](https://keving89.github.io/SF-311-responsetime/)
 
 ## Research question
 
@@ -22,8 +24,7 @@ kind of closure?
 - **Income:** median household income of the census tract (ACS 2020–2024 5-year), in quartiles of tracts.
   Results describe tracts, not individual residents. The charts describe differences; they do not show
   causes.
-- Earlier versions of this project (the midterm, 2020–2025, 10 request types, per-resident request rates)
-  are in the Git history (commit `07e72af`) and in `Group_5_midterm.pdf`.
+- **Main finding:** Lower-income census tracts did not consistently experience longer closure times. Across 20 comparison groups, four had at      least 10% longer median closure times in Q1, seven in Q4, and nine had differences below 10%.
 
 ## How to run
 
@@ -191,7 +192,7 @@ and explains each step.
 | In a tract with an income group (used in the income comparison) | 1,754,417 |
 
 355,226 cleaned requests are in tracts without an income group (37 tracts with a missing or unreliable income,
-2 tracts with fewer than 500 residents). They are gray on the maps (Fig 1, Fig 4) and counted in Fig 3, but not in the income-group medians.
+2 tracts with fewer than 500 residents). They are gray on the maps (Fig 1, Fig 4) and counted in Fig 2, but not in the income-group medians.
 
 ## Analysis
 
@@ -206,9 +207,8 @@ and explains each step.
 
 ## Charts
 
-Four charts. Fig 1, 2 and 4 have a `.png` (for slides and the report) and an interactive `.html` (open it in a
-web browser, for example `open visualizations/fig4_median_time_bubble_map.html`); Fig 3 is a `.png`.
-`notebooks/charts.ipynb` shows all four inside VS Code.
+Five charts. Fig 1, 2 and 4 have a `.png` (for slides and the report) and an interactive `.html` (open it in a
+web browser, for example `open visualizations/fig4_median_time_bubble_map.html`); Fig 3 and 5 is a `.png`.
 
 | File | What it shows |
 |---|---|
@@ -216,6 +216,7 @@ web browser, for example `open visualizations/fig4_median_time_bubble_map.html`)
 | `visualizations/fig2_median_time_by_year.png` / `.html` | **Fig 2. Median time to close by year.** One line per income group, 2022–2025, for one request type × closure kind (hours when every median is under 2 days). The `.png` shows Street and Sidewalk Cleaning; the `.html` has a menu with every group. |
 | `visualizations/fig3_requests_by_type.png` | **Fig 3. Requests by request type and closure kind:** count and share of the cleaned requests. |
 | `visualizations/fig4_median_time_bubble_map.png` / `.html` | **Fig 4. Median time to close in each tract.** Tracts colored by income group; one bubble per tract (at least 10 closed requests of that group), a bigger bubble = a slower tract. The `.png` shows Street and Sidewalk Cleaning, with the median of each income group in the title; in the `.html`, a list at the top right picks the request type and gives its Q1 and Q4 medians. |
+| `visualizations/fig5_differences_median_closure_times.png` | **Figure 5. Q1 vs. Q4 differences in median closure times.** A diverging horizontal bar chart comparing percentage differences across 20 service and closure groups, calculated relative to the shorter median. |
 
 How the code follows CP101:
 - **Grid (Fig 1):** the Lab 11 grid: squares made with `shapely.box` in a CRS in meters (EPSG:26910), requests
@@ -261,7 +262,7 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
   `src/visualization/interactive.py`: the interactive charts (`.html`: folium maps, Plotly Express chart)
 - `src/utils/config.py`: file paths and settings; `src/utils/helpers.py`: small helpers
 - `notebooks/clean_data_explore.ipynb`: runs and explains the cleaning and spatial join;
-  `notebooks/data_EDA.ipynb`: data quality and sample checks; `notebooks/charts.ipynb`: the four charts
+  `notebooks/data_EDA.ipynb`: data quality and sample checks; `notebooks/charts.ipynb`: the four Python-generated visualizations
 - `data/raw/`, `data/processed/`: downloaded and cleaned data (too big for GitHub, so not in the repo)
 - `data/reference/`: our rules: `request_type_scope.csv`, `category_map.csv`, `status_rules.csv`
 - `logs/`: row counts for each step (see `logs/README.md`)
@@ -275,7 +276,7 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
 - [x] Clean the data (City departments and contractors, 16 types, closure kinds, 2022–2025): `src/data/process_data.py`
 - [x] Spatial join and tract income quartiles: `src/data/process_data.py`, `src/analysis/compute_metrics.py`
 - [x] Charts: `src/visualization/plot_results.py`, `src/visualization/interactive.py`, `notebooks/charts.ipynb`
-- [ ] Website: `docs/` (S, R)
+- [x] Website: `docs/` (S, R)
 
 ## Citation
 
