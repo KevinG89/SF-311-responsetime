@@ -413,7 +413,7 @@ Users can install the required Python packages by running `pip install -r requir
 
 The original 311 service request data is available through DataSF, while census tract income, population, and geographic boundaries are available through IPUMS NHGIS. Downloading NHGIS data requires a free account and API key.
 
-The complete pipeline can be executed using `python -m src.main`. If raw datasets are already available, users can run `python -m src.main --start clean` to begin with data cleaning. Detailed setup instructions are provided in the repository's README.
+The complete pipeline runs from one entry point at the repository root: `python main.py`. If the raw data is already in `data/raw/`, `python main.py --start clean` begins with data cleaning. Data files over 50 MB (the national tract shapefile and the two largest processed files) are not on GitHub; they are in our submitted ZIP file, and the code can download or rebuild them. Detailed setup instructions are provided in the repository's README.
 
 
 ## 8. AI Disclosure
@@ -454,7 +454,7 @@ async function loadFigure2() {
 
   } catch (error) {
     el.innerHTML =
-      '<a href="charts/#year">Open Figure 3 here</a>';
+      '<a href="charts/fig2_median_time_by_year.html">Open Figure 3 here</a>';
   }
 }
 
