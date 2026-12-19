@@ -447,7 +447,7 @@ async function loadFigure2() {
 
   } catch (error) {
     el.innerHTML =
-      '<a href="charts/#year">Open Figure 2 here</a>';
+      '<a href="charts/#year">Open Figure 3 here</a>';
   }
 }
 
