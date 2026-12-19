@@ -409,7 +409,8 @@ The original 311 service request data is available through DataSF, while census 
 The complete pipeline can be executed using `python -m src.main`. If raw datasets are already available, users can run `python -m src.main --start clean` to begin with data cleaning. Detailed setup instructions are provided in the repository's README.
 
 
-
+## 8. AI Disclosure
+We used Generative AI to assist with troubleshooting Python code, refining visualizations, interpreting analytical results, and formatting the GitHub Pages website. The team understands the code and functions being used. Our team is responsible for verifying the accuracy of the code, visualizations, results, and interpretations presented in this project.
 
 <br>
 ---
