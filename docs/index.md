@@ -56,18 +56,16 @@ h2 {
 
 San Francisco's 311 service system allows residents to report non-emergency problems, including street and sidewalk cleaning, graffiti, damaged public property, and parking violations. These services affect the cleanliness, accessibility, and overall quality of the urban environment.
 
-We want to check whether the city (government departments and government contractors) treats lower and higher income census tracts equally when it handles these requests.
-
-Different service requests require different amounts of time and resources. Removing litter from a sidewalk may take several hours, while tree maintenance may require an inspection and scheduling. Differences in the composition of service requests could therefore influence overall closure times across neighborhoods.
-
+This project helps San Francisco city departments and urban planners evaluate service equity across neighborhoods. Different service requests require different amounts of time and resources. Differences in the composition of service requests could therefore influence overall closure times across neighborhoods.
 
 ### Research Question
 
 > **From 2022 to 2025, does the time to close 311 requests handled by San Francisco City departments and contractors differ by census tract income, even when we compare requests of the same type and the same kind of closure?**
 
-- **Area and unit:** City and County of San Francisco, census tracts.
+- **Area and unit:** City and County of San Francisco, census tracts. Results may vary with geographic scale and boundaries due to the Modifiable Areal Unit Problem (MAUP).
 - **Time frame:** January 2022 to December 2025.
 - **Our hypothesis:** Lower-income tracts wait longer than higher-income tracts.
+- **Main Findings:** Lower-income census tracts did not consistently experience longer closure times, although disparities varied by service type.
 
 
 ## 2. Data
@@ -88,7 +86,7 @@ The original dataset contained 4,374,680 requests opened between 2020 and 2025. 
 
 ### 2.2 Cleaning 311 Dataset
 
-The following cleaning rules were applied sequentially. Each removed observation was counted under the first rule it violated to avoid double-counting.
+The following cleaning rules were applied sequentially. Data absence and removal limitations are discussioned in section 5.
 
 **Table 2. Data Cleaning Rules**
 
@@ -132,7 +130,7 @@ After matching eligible tracts to the geographic boundary dataset, **203** censu
 
 ### 3.1 Spatial Join
 
-We converted each request's longitude and latitude into a geographic point using Geopandas' `gpd.points_from_xy()` and projected both the request points and census tract boundaries to EPSG:2227 (NAD83 / California zone 3, feet). We use this because it can best reflect the San Francisco Area map.
+We converted each request's longitude and latitude into a geographic point using Geopandas' `gpd.points_from_xy()` and projected both the request points and census tract boundaries to EPSG:2227 (NAD83 / California zone 3, feet). This minimizes local spatial distortion in the San Francisco area.
 
 We used GeoPandas’ spatial join `gpd.sjoin()` with the "within" predicate to identify the census tract containing each request. For unmatched points, an additional intersection check is enforced to identify points located directly on tract boundaries.
 
