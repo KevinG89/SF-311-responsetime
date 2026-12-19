@@ -371,8 +371,20 @@ Overall, lower-income census tracts did not consistently experience longer 311 c
 A request marked as closed in the 311 system does not necessarily indicate that the reported problem has been resolved. For example, a graffiti request may be closed when a property owner is notified, even though the graffiti has yet to be removed. We addressed this issue by distinguishing between closure kinds. However, the dataset does not consistently provide information on when the underlying problem was physically resolved.
 
 ### 5.2 Missing Data and Selection Bias
-Missing coordinates and income estimates represent DD-Type 1 (Data We Know Are Missing). We excluded 130,697 requests without valid coordinates and 41 census tracts from income comparisons due to missing income estimates (10), unreliable estimates (29), or insufficient population (2).
-Of the 29 tracts with unreliable income estimates, 16 had estimated incomes below the Q1 upper threshold. Their exclusion may therefore underrepresent lower-income neighborhoods. There are 62,888 requests remained open at download and excluding these cases from median calculations could underestimate closure times, particularly for Tree Maintenance, where over 40% remained open in both Q1 and Q4. We therefore flagged groups with at least 20% unresolved requests. DD-Type 4 (Self-Selection) also applies because residents differ in their willingness and ability to report problems, potentially understating service needs in communities with lower reporting rates.
+
+Table 8 summarizes the main sources of missing data and potential bias using Dark Data classification (Hand, 2020).
+
+**Table 8. Missing Data and Potential Effects on the Analysis**
+
+| Data Issue | Extent | Dark Data Type | Potential Bias |
+|---|---|---|---|
+| **Tract income** | 41 of 244 tracts excluded: 10 missing estimates, 29 unreliable estimates, and 2 with fewer than 500 residents | DD-Type 1: Known Missing Data | 16 of the 29 unreliable estimates fell below the Q1 upper threshold, potentially underrepresenting lower-income communities. |
+| **Request location** | 130,697 requests excluded due to missing or invalid coordinates | DD-Type 1: Known Missing Data | Missing coordinates were common among phone submissions in our preliminary analysis, potentially underrepresenting residents who rely on phone call. |
+| **Unresolved requests** | 62,888 requests (3.0%) remained open at download, including over 40% of Tree Maintenance requests in Q1 and Q4 | DD-Type 1: Known Missing Data | Excluding unresolved requests might underestimate closure times and alter the magnitude or direction of observed disparities. |
+| **Unreported problems** | Unknown | DD-Type 4: Self-Selection | Differences in residents’ willingness and ability to report problems might understate service needs in communities with lower reporting rates. |
+| **Changes in recording** | Service request categories were reorganized in June 2024 | DD-Type 7: Changes with Time | Changes in recording practices could affect comparisons across years despite standardized category names. |
+
+These limitations suggest that observed closure time differences should be interpreted alongside data availability, reporting behavior, and unresolved requests.
 
 ### 5.3 Income Classification and Temporal Differences
 Our 311 service request data covers 2022–2025, while the ACS 5-year income estimates cover 2020–2024. Because annual ACS estimates are unavailable at the census tract level, we applied a consistent income classification throughout the study period. This assumes that the relative income ranking of census tracts remained reasonably stable. Neighborhoods experiencing rapid socioeconomic changes may therefore be misclassified, potentially affecting our comparisons across income groups. In addition, median household income represents the socioeconomic characteristics of a census tract. The dataset does not provide the individual income of residents submitting service requests. Our findings therefore describe differences between geographic areas and cannot establish whether individual residents receive different levels of service based on their personal income.
@@ -393,6 +405,8 @@ IPUMS NHGIS. 2024 Census Tract Geographic Boundaries.
 https://www.nhgis.org/
 
 CP101 Course Lectures and Labs
+
+Hand, D. J. (2020). Dark Data: Why What You Don’t Know Matters. Princeton University Press.https://doi-org.libproxy.berkeley.edu/10.2307/j.ctvmd85db 
 
 ## 7. Reproducibility
 
