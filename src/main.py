@@ -79,13 +79,19 @@ def make_charts():
     gaps = compute_metrics.q1_vs_q4(by_income)
     gaps.to_csv(config.TABLES / "fig5_q1_vs_q4.csv", index=False)
     interactive.make_gap_chart(gaps)
+    n_q1 = (gaps["gap_pct"] >= config.GAP_BAND).sum()   # Q1 waits at least 10% longer
+    n_q4 = (gaps["gap_pct"] <= -config.GAP_BAND).sum()  # Q4 waits at least 10% longer
+    captions["fig5_q1_vs_q4_gap"] = (
+        f"Q1 vs Q4 in {len(gaps)} request type x closure kind groups: Q1 (lowest income) waits at least "
+        f"{config.GAP_BAND}% longer in {n_q1} groups, Q4 (highest income) in {n_q4}, and {len(gaps) - n_q1 - n_q4} "
+        f"groups are less than {config.GAP_BAND}% apart.")
 
     text = "\n\n".join(f"**{name}**: {caption}" for name, caption in captions.items())
     (config.VISUALIZATIONS / "chart_captions.md").write_text(
         "# Chart captions\n\nTime to close = days from Opened to Closed; medians use closed requests. "
         "Income groups are quartiles of census tracts by median household income (Q1 lowest). "
         "Requests opened 2022-2025. Fig 1, 2 and 4 have a .png (slides, report) and an interactive .html; "
-        "Fig 3 is a .png.\n\n" + text + "\n", encoding="utf-8")
+        "Fig 3 is a .png; Fig 5 is an interactive .html.\n\n" + text + "\n", encoding="utf-8")
     print(text)
 
 

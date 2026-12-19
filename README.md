@@ -106,7 +106,7 @@ The notebooks call the same functions as `src/main.py`, so they make the same fi
    rule did (Run All, about 2 minutes).
 3. `notebooks/data_EDA.ipynb`: data quality and sample checks (tables only, reads files).
 4. `python main.py --start charts`: the five charts (about 3 minutes).
-5. `notebooks/charts.ipynb`: shows the four charts inside VS Code (reads the chart files and tables).
+5. `notebooks/charts.ipynb`: shows the five charts inside VS Code (reads the chart files and tables).
 
 From the terminal: `jupyter nbconvert --to notebook --execute --inplace notebooks/clean_data_explore.ipynb`
 (and the same for `data_EDA.ipynb`).
@@ -273,7 +273,7 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
   `src/visualization/interactive.py`: the interactive charts (`.html`: folium maps, Plotly Express chart)
 - `src/utils/config.py`: file paths and settings; `src/utils/helpers.py`: small helpers
 - `notebooks/clean_data_explore.ipynb`: runs and explains the cleaning and spatial join;
-  `notebooks/data_EDA.ipynb`: data quality and sample checks; `notebooks/charts.ipynb`: the four Python-generated visualizations
+  `notebooks/data_EDA.ipynb`: data quality and sample checks; `notebooks/charts.ipynb`: the five Python-generated visualizations
 - `data/raw/`, `data/processed/`: downloaded and cleaned data; which files are in the repo and which are
   only in the Gradescope ZIP (over 50 MB): `data/README.md`
 - `data/reference/`: our rules: `request_type_scope.csv`, `category_map.csv`, `status_rules.csv`
