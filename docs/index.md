@@ -62,7 +62,7 @@ This project helps San Francisco city departments and urban planners evaluate se
 
 > **From 2022 to 2025, does the time to close 311 requests handled by San Francisco City departments and contractors differ by census tract income, even when we compare requests of the same type and the same kind of closure?**
 
-- **Area and unit:** City and County of San Francisco, census tracts. Results may vary with geographic scale and boundaries due to the Modifiable Areal Unit Problem (MAUP).
+- **Area and unit:** City and County of San Francisco, census tracts. They provide greater geographic detail than ZIP codes while supporting ACS income estimates. Results may vary with geographic scale and boundaries due to the Modifiable Areal Unit Problem (MAUP).
 - **Time frame:** January 2022 to December 2025.
 - **Our hypothesis:** Lower-income tracts wait longer than higher-income tracts.
 - **Main Findings:** Lower-income census tracts did not consistently experience longer closure times, although disparities varied by service type.
@@ -311,7 +311,7 @@ Note: Closure times are displayed in hours for durations below 48 hours and in d
 
 [Open interactive map in a separate page](charts/fig4_median_time_bubble_map.html)
 
-For Street and Sidewalk Cleaning (as an example), the median closure times across the four income groups were as follows.
+For Street and Sidewalk Cleaning (as an example), the median closure times across the four income groups were as follows:
 
 **Table 7. Overall Median Closure Times for Street and Sidewalk Cleaning by Income Quartile, 2022–2025**
 
@@ -326,13 +326,13 @@ Although Q1 experienced the longest median closure time, closure times did not c
 
 We also observed considerable variation within individual income groups. For street cleaning, tract-level median closure times ranged from approximately 3.6 to 23.1 hours in Q1 and 4.5 to 21.3 hours in Q4.
 
-The considerable overlap between these ranges suggests that census tract income alone cannot explain geographic differences in closure times. Other factors, such as service demand, accessibility, staffing, and the location of maintenance facilities, may contribute to these differences.
+The considerable overlap between these ranges suggests that census tract income alone cannot explain geographic differences in closure times. Future research could be conducted on whether service demand, staffing levels, and proximity to maintenance facilities explain these geographic differences.
 
 ### 4.5 Comparing the Lowest- and Highest-Income Census Tracts
 
 To directly address our research question, we compared median closure times between Q1 and Q4 across all 20 service and closure groups. We used a diverging horizontal bar chart to display both the direction and magnitude of closure time differences.
 
-**Figure 5. Q1 vs Q4 Differences in Median time to Close**
+**Figure 5. Q1 vs Q4 Differences in Median Time to Close**
 
 <div class="chart-scroll">
   <div id="fig5" style="min-width:950px;height:760px;">
@@ -359,7 +359,7 @@ Tree Maintenance showed the largest relative difference, with a median closure t
 
 Overall, lower-income census tracts did not consistently experience longer 311 closure times. The direction and magnitude of differences varied across service categories, suggesting that municipal service equity should be evaluated at the individual service level. Our initial hypothesis was supported for some service categories but was inconsistent across the full range of municipal services.
 
-## 5. Limitations
+## 5. Limitations and Future Research
 
 ### 5.1 Closure Time and Actual Service Completion
 A request marked as closed in the 311 system does not necessarily indicate that the reported problem has been resolved. For example, a graffiti request may be closed when a property owner is notified, even though the graffiti has yet to be removed. We addressed this issue by distinguishing between closure kinds. However, the dataset does not consistently provide information on when the underlying problem was physically resolved.
@@ -368,9 +368,10 @@ A request marked as closed in the 311 system does not necessarily indicate that 
 Missing coordinates and income estimates represent DD-Type 1 (Data We Know Are Missing). We excluded 130,697 requests without valid coordinates and 10 tracts without income estimates from geographic income comparisons to avoid incorrect assignments. There are 62,888 requests remained open at download and excluding these cases from median calculations could underestimate closure times, particularly for Tree Maintenance, where over 40% remained open in both Q1 and Q4. We therefore flagged groups with at least 20% unresolved requests. DD-Type 4 (Self-Selection) also applies because residents differ in their willingness and ability to report problems, potentially understating service needs in communities with lower reporting rates.
 
 ### 5.3 Income Classification and Temporal Differences
-Our 311 service request data covers 2022–2025, while the ACS 5-year income estimates cover 2020–2024. Because annual ACS estimates are unavailable at the census tract level, we applied a consistent income classification throughout the study period. This assumes that the relative income ranking of census tracts remained reasonably stable. Neighborhoods experiencing rapid socioeconomic changes may therefore be misclassified, potentially affecting our comparisons across income groups.
+Our 311 service request data covers 2022–2025, while the ACS 5-year income estimates cover 2020–2024. Because annual ACS estimates are unavailable at the census tract level, we applied a consistent income classification throughout the study period. This assumes that the relative income ranking of census tracts remained reasonably stable. Neighborhoods experiencing rapid socioeconomic changes may therefore be misclassified, potentially affecting our comparisons across income groups. In addition, median household income represents the socioeconomic characteristics of a census tract. The dataset does not provide the individual income of residents submitting service requests. Our findings therefore describe differences between geographic areas and cannot establish whether individual residents receive different levels of service based on their personal income.
 
-In addition, median household income represents the socioeconomic characteristics of a census tract. The dataset does not provide the individual income of residents submitting service requests. Our findings therefore describe differences between geographic areas and cannot establish whether individual residents receive different levels of service based on their personal income.
+### 5.4 Future research
+Future research could apply survival analysis to account for unresolved requests and examine whether income-related differences persist after controlling for the factors discussed in Section 4.4, including service demand, staffing levels, accessibility, and proximity to maintenance facilities.
 
 
 ## 6. Reference
