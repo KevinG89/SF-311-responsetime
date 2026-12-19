@@ -7,7 +7,7 @@ CP101 (Introduction to Urban Data Analytics) final project, UC Berkeley, Fall 20
 - Shangrui Guo: data download and cleaning
 - Ryan Su: spatial join (requests → census tracts) and the request map
 - Junhao Luo: income quartiles, charts, code structure
-- 
+
 **Website:** [View our interactive report](https://keving89.github.io/SF-311-responsetime/)
 
 ## Research question
@@ -24,7 +24,7 @@ kind of closure?
 - **Income:** median household income of the census tract (ACS 2020–2024 5-year), in quartiles of tracts.
   Results describe tracts, not individual residents. The charts describe differences; they do not show
   causes.
-- **Main finding:** Lower-income census tracts did not consistently experience longer closure times. Across 20 comparison groups, four had at      least 10% longer median closure times in Q1, seven in Q4, and nine had differences below 10%.
+- **Main finding:** Lower-income census tracts did not consistently experience longer closure times. Across 20 comparison groups, four had at least 10% longer median closure times in Q1, seven in Q4, and nine had differences below 10%.
 
 ## How to run
 
@@ -192,7 +192,7 @@ and explains each step.
 | In a tract with an income group (used in the income comparison) | 1,754,417 |
 
 355,226 cleaned requests are in tracts without an income group (37 tracts with a missing or unreliable income,
-2 tracts with fewer than 500 residents). They are gray on the maps (Fig 1, Fig 4) and counted in Fig 2, but not in the income-group medians.
+2 tracts with fewer than 500 residents). They are gray on the maps (Fig 1, Fig 4) and counted in Fig 3, but not in the income-group medians.
 
 ## Analysis
 
@@ -200,15 +200,15 @@ and explains each step.
   points on an edge; a point in two tracts stays unassigned).
 - **Income quartiles:** tracts in the boundary file with a reliable income and at least 500 residents (203
   tracts), split into four equal groups with `pd.qcut` (51 / 51 / 50 / 51 tracts). Thresholds in this run:
-  Q1 $18,217–$113,920, Q2 $115,125–$156,156, Q3 $156,713–$189,875, Q4 $190,625–$250,001
+  Q1 $18,217–$113,920, Q2 $115,125–$156,156, Q3 $156,713–$189,875, Q4 $190,625–$250,000+
   (`logs/income_quartiles.csv`).
 - **Summary measure:** the median `days_to_close` of closed requests, with the share still open. A median is
   shown only when at least 30 requests in that cell closed (income groups), or at least 10 (one tract, Fig 4).
 
 ## Charts
+The final report includes five figures. Figures 1, 2 and 4 have both static `.png` and interactive `.html` versions in this folder. Figures 3 and 5 are provided as `.png` files.
+**Note:** Figures 2 and 3 were reordered in the final website report to improve the flow of the analysis. The original filenames and figure numbering are preserved in this repository for reproducibility. Repository Figure 2 corresponds to website Figure 3, and repository Figure 3 corresponds to website Figure 2.
 
-Five charts. Fig 1, 2 and 4 have a `.png` (for slides and the report) and an interactive `.html` (open it in a
-web browser, for example `open visualizations/fig4_median_time_bubble_map.html`); Fig 3 and 5 is a `.png`.
 
 | File | What it shows |
 |---|---|
@@ -244,7 +244,7 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
   that group: smallest bubble) to the slowest (95th percentile: largest bubble). So the sizes compare tracts
   inside one group, not across groups.
 
-`visualizations/chart_captions.md` has a caption for each chart; `outputs/tables/` has the numbers behind them.
+`visualizations/chart_captions.md` has a caption for each chart; `outputs/tables/` has the numbers behind them. Figure 5 is rendered interactively on the project website using JavaScript and Plotly
 
 - The Fig 1 and Fig 4 `.html` maps need internet to load Leaflet and the basemap (like every folium or lonboard
   map); Fig 2 carries its chart code inside the file and works offline. The `.png` files work everywhere.
