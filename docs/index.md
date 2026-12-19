@@ -82,7 +82,7 @@ We obtained data from three primary sources.
 | ACS 2020–2024 5-year estimates | IPUMS NHGIS | Median household income (B19013) and total population (B01003) |
 | 2024 Census Tract Boundaries | IPUMS NHGIS | Assigning requests to census tracts |
 
-The original dataset contained 4,374,680 requests opened between 2020 and 2025. We selected those from 2022 to 2025, so a total of 3,113,792 requests.
+The raw 311 data contains 3,113,792 requests opened from 2022 to 2025. We start in 2022 to leave out the COVID-19 pandemic years, when 311 demand and City service operations were unusual.
 
 ### 2.2 Cleaning 311 Dataset
 

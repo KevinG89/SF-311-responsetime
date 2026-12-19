@@ -1,6 +1,6 @@
 # SF 311 Time to Close by Census Tract Income
 
-CP101 (Introduction to Urban Data Analytics) final project, UC Berkeley, Fall 2026, Track B.
+CP101 (Introduction to Urban Data Analytics) final project, **Group 5**, UC Berkeley, Fall 2026, Track B.
 
 **Team**
 
@@ -16,6 +16,8 @@ From 2022 to 2025, does the time to close 311 requests handled by San Francisco 
 contractors differ by census tract income, even when we compare requests of the same type, with the same
 kind of closure?
 
+- **Study period:** requests opened from January 2022 to December 2025. We start in 2022 to leave out the
+  COVID-19 pandemic years, when 311 demand and City service operations were unusual.
 - **Time to close** = days from Opened (`requested_datetime`) to Closed (`closed_date`), column
   `days_to_close`, shown in days (hours or weeks where easier to read). It shows when a case was closed in
   the 311 system, not when the problem was fixed. The data has no first-response or arrival time.
@@ -74,20 +76,26 @@ On Windows, activate with `.venv\Scripts\activate`.
 ### 4. Run everything
 
 ```bash
-python -m src.main
+python main.py
 ```
 
-This runs the four steps below in order. The first run takes about 20–30 minutes, mostly the downloads;
-after that, `python -m src.main --start clean` takes about 2 minutes.
+`main.py` in the repo folder is the single entry point (it runs `src/main.py`; `python -m src.main` does the
+same). It runs the four steps below in order. The first run takes about 20–30 minutes, mostly the downloads;
+after that, `python main.py --start clean` takes about 2 minutes.
 
-**If it stops** (sleep, lost Wi-Fi, an error): run `python -m src.main` again. 311 months and NHGIS files that
+**If it stops** (sleep, lost Wi-Fi, an error): run `python main.py` again. 311 months and NHGIS files that
 are already there are skipped.
 
 ```bash
-python -m src.main --start clean     # the downloads are already in data/raw/
-python -m src.main --start join      # requests_clean.parquet and acs_tracts_sf.parquet already exist
-python -m src.main --start charts    # requests_with_tracts.parquet and sf_tracts.parquet already exist
+python main.py --start clean     # the downloads are already in data/raw/
+python main.py --start join      # requests_clean.parquet and acs_tracts_sf.parquet already exist
+python main.py --start charts    # requests_with_tracts.parquet and sf_tracts.parquet already exist
 ```
+
+The repo already has the 311 data (2022–2025), the ACS table and the processed files (see `data/README.md`).
+The two largest processed files are split zips: unzip them first if you start at `join` or `charts`. The
+national tract shapefile is not in the repo (too big); `python main.py` downloads it, or copy it from our
+submission ZIP into `data/raw/nhgis/`.
 
 ### 5. Or step by step with the notebooks
 
@@ -97,7 +105,7 @@ The notebooks call the same functions as `src/main.py`, so they make the same fi
 2. `notebooks/clean_data_explore.ipynb`: runs the cleaning, ACS and spatial-join steps and shows what each
    rule did (Run All, about 2 minutes).
 3. `notebooks/data_EDA.ipynb`: data quality and sample checks (tables only, reads files).
-4. `python -m src.main --start charts`: the four charts (about 3 minutes).
+4. `python main.py --start charts`: the four charts (about 3 minutes).
 5. `notebooks/charts.ipynb`: shows the four charts inside VS Code (reads the chart files and tables).
 
 From the terminal: `jupyter nbconvert --to notebook --execute --inplace notebooks/clean_data_explore.ipynb`
@@ -107,7 +115,7 @@ From the terminal: `jupyter nbconvert --to notebook --execute --inplace notebook
 
 | Step | File | Functions | Reads | Writes |
 |---|---|---|---|---|
-| 1. Download | `src/data/load_data.py` | `download_311()`, `download_month()`, `download_nhgis()` | DataSF API, IPUMS NHGIS API | `data/raw/sf311/YYYY/YYYY-MM.parquet` (2020–2025), `data/raw/nhgis/` (ACS table + tract shapefile) |
+| 1. Download | `src/data/load_data.py` | `download_311()`, `download_month()`, `download_nhgis()` | DataSF API, IPUMS NHGIS API | `data/raw/sf311/YYYY/YYYY-MM.parquet` (2022–2025), `data/raw/nhgis/` (ACS table + tract shapefile) |
 | 2. Clean | `src/data/process_data.py` | `clean_requests()`, `prepare_year()`, `handler_group()`, `closure_kind()`, `find_removed_reason()`, `clean_acs()` | `data/raw/`, `data/reference/*.csv` | `data/processed/requests_clean.parquet`, `requests_removed.parquet`, `acs_tracts_sf.parquet`; `logs/cleaning_log*.csv`, `logs/sample_by_type_and_closure_kind.csv`, `logs/time_to_close_log.csv`, `logs/acs_cleaning_log.csv` |
 | 3. Spatial join and tract income | `src/data/process_data.py`, `src/analysis/compute_metrics.py` | `spatial_join()`, `assign_tracts()`, `income_quartiles()` | `requests_clean.parquet`, `acs_tracts_sf.parquet`, tract shapefile | `data/processed/requests_with_tracts.parquet`, `sf_tracts.parquet`, `requests_unassigned.parquet`; `logs/spatial_join_log.csv`, `logs/income_join_log.csv`, `logs/income_quartiles.csv`; `outputs/tables/tract_income_population.csv` |
 | 4. Charts | `src/analysis/compute_metrics.py`, `src/visualization/plot_results.py` (static .png), `src/visualization/interactive.py` (interactive .html) | `request_grid()`, `trends_by_year()`, `requests_by_type_and_kind()`, `tract_medians()`, `time_to_close_within_groups()`, `plot_*()`, `make_*()` | `requests_with_tracts.parquet`, `sf_tracts.parquet` | `visualizations/fig1–fig4 .png/.html`, `chart_captions.md`; `outputs/tables/fig1–fig4 .csv` |
@@ -127,11 +135,9 @@ are in `src/utils/config.py`. Change them there, not in the step files.
     and no `service_request_id` is repeated.
   - The newer endpoint `https://data.sf.gov/api/v3/views/vw6y-z8j6/query.json` shows the same data set,
     but it needs a DataSF app token (without one it answered 403 in our test), so we do not use it.
-  - We download and keep 2020–2025 (`DOWNLOAD_YEARS`) and study requests opened 2022–2025 (`YEARS`); the
-    pipeline counts the 2020–2021 rows and leaves them out.
-  - The current results use the download of Dec 5, 2026 (Pacific time; 02:37–02:53 UTC on Dec 6): 72 months,
-    4,374,680 requests, every month equal to the API count (`data/raw/sf311/_manifest.csv`). The 48 months
-    of 2022–2025 have 3,113,792 requests.
+  - We download requests opened 2022–2025 (`DOWNLOAD_YEARS` and `YEARS` in `src/utils/config.py`).
+  - The current results use the download of Dec 5, 2026 (Pacific time): 48 months, 3,113,792 requests,
+    every month equal to the API count (`data/raw/sf311/_manifest.csv`).
 - **ACS 2020–2024 5-year estimates** from the [IPUMS NHGIS](https://www.nhgis.org/) API (dataset
   `2020_2024_ACS5a`): B19013 median household income and B01003 total population (with margins of error)
   for the 244 census tracts in San Francisco (county 06075). One row = one tract.
@@ -185,8 +191,7 @@ and explains each step.
 
 | Step | Requests |
 |---|---|
-| Raw download, 2020–2025 | 4,374,680 |
-| Opened 2022–2025 | 3,113,792 |
+| Raw download (opened 2022–2025) | 3,113,792 |
 | After all cleaning rules | 2,110,206 |
 | In a census tract | 2,109,643 (563 in no tract) |
 | In a tract with an income group (used in the income comparison) | 1,754,417 |
@@ -254,6 +259,7 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
 
 ## Folders
 
+- `main.py`: the single entry point (run `python main.py` from the repo folder)
 - `src/main.py`: runs the whole project, step by step
 - `src/data/load_data.py`: downloads the data and reads files
 - `src/data/process_data.py`: cleaning and the spatial join
@@ -263,7 +269,8 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
 - `src/utils/config.py`: file paths and settings; `src/utils/helpers.py`: small helpers
 - `notebooks/clean_data_explore.ipynb`: runs and explains the cleaning and spatial join;
   `notebooks/data_EDA.ipynb`: data quality and sample checks; `notebooks/charts.ipynb`: the four Python-generated visualizations
-- `data/raw/`, `data/processed/`: downloaded and cleaned data (too big for GitHub, so not in the repo)
+- `data/raw/`, `data/processed/`: downloaded and cleaned data; what is in the repo and how to unzip the two
+  largest files: `data/README.md`
 - `data/reference/`: our rules: `request_type_scope.csv`, `category_map.csv`, `status_rules.csv`
 - `logs/`: row counts for each step (see `logs/README.md`)
 - `visualizations/`: the map and charts; `outputs/tables/`: the numbers behind them, and

@@ -1,5 +1,5 @@
 # Functions that download the raw data and read data files.
-#   download_311()    311 requests opened 2020-2025 from DataSF (no key needed; we study 2022-2025)
+#   download_311()    311 requests opened 2022-2025 from DataSF (no key needed)
 #   download_nhgis()  ACS income/population + tract boundaries from IPUMS NHGIS (needs a key)
 #   load_...()        read the raw and processed files
 

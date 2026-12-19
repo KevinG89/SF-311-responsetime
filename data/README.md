@@ -31,5 +31,3 @@ cd ../..
 - **2024 census tract boundaries** (`raw/nhgis/nhgis0002_shape/`, a national shapefile, 445 MB zipped):
   included in the submitted ZIP file, or downloaded by `python -m src.main` with an IPUMS API key (see the
   main README).
-- **311 months opened 2020–2021** (`raw/sf311/2020/`, `raw/sf311/2021/`): outside the study period. The
-  download step fetches them again if they are missing; the cleaning step counts and drops them.

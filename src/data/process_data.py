@@ -20,7 +20,7 @@ PRIVATE_GRAFFITI = r"Building_commercial|Building_residential|Building_other|Sid
 
 # our cleaning rules, in the order we apply them; a removed request counts under the first rule it breaks
 RULES = {
-    "outside_study_period": "Opened before 2022 (the raw download starts in 2020)",
+    "outside_study_period": "Opened before 2022 (a check only: the download starts in 2022)",
     "repeated_id": "The same service_request_id appears again in 2022-2025 (first copy kept)",
     "test_record": "Test records (source = 'Test')",
     "type_out_of_scope": "Request type we do not study (request_type_scope.csv)",
@@ -230,10 +230,7 @@ def removal_table(rows, column):
 
 
 def clean_requests():
-    """Clean the requests opened 2022-2025; save the kept and removed rows and the row counts.
-
-    The raw files of 2020-2021 stay in data/raw/; their rows are only counted (outside_study_period).
-    """
+    """Clean the requests opened 2022-2025; save the kept and removed rows and the row counts."""
     category_map, status_rules = load_data.load_reference()
     type_scope = load_data.load_type_scope()
     keep_types = type_scope.loc[type_scope["keep"], "request_type"].tolist()
@@ -291,7 +288,7 @@ def clean_requests():
     log = pd.DataFrame({
         "step": range(len(RULES) + 1),
         "rule": ["raw_rows"] + list(RULES),
-        "description": ["Requests in the raw download (opened 2020-2025)"] + list(RULES.values()),
+        "description": ["Requests in the raw download (opened 2022-2025)"] + list(RULES.values()),
         "fields": [""] + [RULE_FIELDS[r] for r in RULES],
     })
     log["removed"] = log["rule"].map(removed_by_rule).fillna(0).astype(int)
