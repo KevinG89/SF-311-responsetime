@@ -231,7 +231,7 @@ To keep the visualizations consistent, we assigned color to each income quartile
 
 Figure 1 examined where service requests were concentrated across San Francisco. Plotting more than two million individual requests would create substantial overplotting. We therefore aggregated requests into 150-meter grid cells using EPSG:26910 (UTM Zone 10N), which allows distances to be measured in meters.
 
-**Figure 1. Where the requests were filed, by request type and tract income**
+**Figure 1. Request Concentration, by Request Type and Tract Income**
 
 <iframe
   src="charts/fig1_requests_income_map.html"
@@ -253,7 +253,7 @@ We set the default to show all request concentrations. In the top right of the m
 
 We examined the composition of service requests to determine whether certain categories disproportionately influenced our overall results. A ranked horizontal bar chart was selected because it allows direct comparisons between service frequencies while accommodating long category names.
 
-**Figure 2. Share of requests by request type**
+**Figure 2. Share of Requests by Request Type**
 
 ![Figure 2 — Distribution of 311 service requests](charts/fig3_requests_by_type.png)
 
@@ -269,7 +269,7 @@ Given that Street and Sidewalk Cleaning accounted for more than half of all clea
 
 We used an interactive line chart to study whether differences in closure times between income groups remained consistent throughout the study period. In the top right, there is a dropdown menu that allows users to compare each service category separately.
 
-**Figure 3. Median time to close by year and request type**
+**Figure 3. Median Time to Close by Year and Request Type**
 
 <div class="chart-scroll">
   <div id="fig2" style="min-width:900px;height:580px;">
@@ -296,7 +296,7 @@ The most noticeable change occurred between 2023 and 2024, when closure times de
 
 We used a proportional symbol map to examine whether differences in closure times followed a consistent geographic pattern across census tracts. Census tract colors indicate income quartiles, while bubble sizes represent each tract's median closure time.
 
-**Figure 4. Median time to close in each tract**
+**Figure 4. Median Time to Close in Each Tract**
 
 <iframe
   src="charts/fig4_median_time_bubble_map.html"
@@ -332,7 +332,7 @@ The considerable overlap between these ranges suggests that census tract income 
 
 To directly address our research question, we compared median closure times between Q1 and Q4 across all 20 service and closure groups. We used a diverging horizontal bar chart to display both the direction and magnitude of closure time differences.
 
-**Figure 5. Q1 vs. Q4 differences in median time to close**
+**Figure 5. Q1 vs Q4 Differences in Median time to Close**
 
 <div class="chart-scroll">
   <div id="fig5" style="min-width:950px;height:760px;">
