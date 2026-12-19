@@ -32,7 +32,7 @@ SF311_FIELDS = ["service_request_id", "requested_datetime", "closed_date", "upda
                 "status_description", "status_notes", "agency_responsible", "service_name",
                 "service_subtype", "service_details", "source", "supervisor_district",
                 "analysis_neighborhood", "lat", "long"]
-DOWNLOAD_YEARS = range(2020, 2026)  # raw files we download and keep (requests opened 2020-2025)
+DOWNLOAD_YEARS = range(2022, 2026)  # raw files we download and keep (requests opened 2022-2025)
 YEARS = range(2022, 2026)           # study period: requests opened Jan 1, 2022 - Dec 31, 2025
 N_YEARS = len(YEARS)
 

@@ -2,7 +2,7 @@
 
 Written by `python -m src.main` (or `notebooks/clean_data_explore.ipynb`, which calls the same functions):
 
-- `cleaning_log.csv`: how many rows each cleaning rule removed, in order, from the raw download (2020–2025)
+- `cleaning_log.csv`: how many rows each cleaning rule removed, in order, from the raw download (2022–2025)
   to the cleaned requests (opened 2022–2025)
 - `cleaning_log_by_year.csv`, `cleaning_log_by_type.csv`: the same counts by year and request type (2022–2025)
 - `sample_by_type_and_closure_kind.csv`: kept requests by request type and closure kind (still open, closed in

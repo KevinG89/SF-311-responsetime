@@ -1,4 +1,4 @@
-# Run the whole project from start to finish. From the repo folder:
+# Run the whole project from start to finish. main.py at the repo root calls main() below. From the repo folder:
 #
 #   python -m src.main                 everything (downloads skip files already there)
 #   python -m src.main --start clean   start at cleaning (raw data already downloaded)
