@@ -118,3 +118,39 @@ def request_grid(points, tracts):
     grid["tract"] = names["NAME"].str.split(",").str[0]
     grid["income_group"] = names["income_group"].astype(object).fillna("No income group")
     return grid.to_crs(tracts.crs)
+
+
+def request_grid_by_type(points, tracts):
+    """Fig 1 layers: request_grid() for each request type, largest type first.
+
+    points: GeoDataFrame of request points with a request_type column.
+    """
+    grids = {}
+    for request_type in points["request_type"].value_counts().index:
+        grids[request_type] = request_grid(points[points["request_type"] == request_type], tracts)
+    return grids
+
+
+def q1_vs_q4(income_table):
+    """Fig 5 table: the Q1 and Q4 medians of each request type x closure kind, and the gap between them.
+
+    income_table: time_to_close_within_groups(). gap_pct = how much longer the slower group waits, in %:
+    positive when Q1 (lowest income) waits longer, negative when Q4 (highest income) waits longer.
+    Only groups where both Q1 and Q4 have at least MIN_CLOSED closed requests are kept.
+    """
+    q1, q4 = config.QUARTILES[0], config.QUARTILES[3]
+    medians = income_table["median_days"].unstack("income_group")
+    closed = income_table["closed"].unstack("income_group")
+    still_open = income_table["pct_still_open"].unstack("income_group")
+    table = pd.DataFrame({
+        "q1_days": medians[q1], "q4_days": medians[q4],
+        "q1_closed": closed[q1], "q4_closed": closed[q4],
+        "q1_pct_open": still_open[q1], "q4_pct_open": still_open[q4],
+    })
+    table = table[(table["q1_closed"] >= config.MIN_CLOSED) & (table["q4_closed"] >= config.MIN_CLOSED)].copy()
+
+    slower = table[["q1_days", "q4_days"]].max(axis=1)
+    faster = table[["q1_days", "q4_days"]].min(axis=1)
+    table["gap_pct"] = 100 * (slower / faster - 1)
+    table.loc[table["q4_days"] > table["q1_days"], "gap_pct"] *= -1  # Q4 waits longer: a negative gap
+    return table.sort_values("gap_pct").reset_index()
