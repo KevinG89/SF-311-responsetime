@@ -1,10 +1,9 @@
-# Data in the repo: 311 months opened 2022-2025, the ACS table, and every processed file.
-# Not in the repo (too big for GitHub; rebuild with `python -m src.main` or see data/README.md):
+# Course rule: data files over 50 MB are not in the GitHub repo. They are in the ZIP we submit to
+# Gradescope, or `python main.py` rebuilds them (see data/README.md).
 data/raw/nhgis/nhgis0002_shape/
 data/raw/nhgis/*.zip
 data/interim/*
 !data/interim/.gitkeep
-# The two processed files over 98 MB are in the repo as split zips (requests_*.zip + .z01)
 data/processed/requests_clean.parquet
 data/processed/requests_with_tracts.parquet
 

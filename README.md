@@ -92,10 +92,10 @@ python main.py --start join      # requests_clean.parquet and acs_tracts_sf.parq
 python main.py --start charts    # requests_with_tracts.parquet and sf_tracts.parquet already exist
 ```
 
-The repo already has the 311 data (2022–2025), the ACS table and the processed files (see `data/README.md`).
-The two largest processed files are split zips: unzip them first if you start at `join` or `charts`. The
-national tract shapefile is not in the repo (too big); `python main.py` downloads it, or copy it from our
-submission ZIP into `data/raw/nhgis/`.
+The repo already has the 311 data (2022–2025), the ACS table and the smaller processed files (see
+`data/README.md`). Data files over 50 MB are not on GitHub (course rule): the national tract shapefile and the
+two largest processed files. They are in our Gradescope ZIP; from GitHub, `python main.py` downloads the
+shapefile and `--start clean` makes the processed files again.
 
 ### 5. Or step by step with the notebooks
 
@@ -269,8 +269,8 @@ How the charts follow the CP101 chart rules (Week 9 data visualization, Weeks 13
 - `src/utils/config.py`: file paths and settings; `src/utils/helpers.py`: small helpers
 - `notebooks/clean_data_explore.ipynb`: runs and explains the cleaning and spatial join;
   `notebooks/data_EDA.ipynb`: data quality and sample checks; `notebooks/charts.ipynb`: the four Python-generated visualizations
-- `data/raw/`, `data/processed/`: downloaded and cleaned data; what is in the repo and how to unzip the two
-  largest files: `data/README.md`
+- `data/raw/`, `data/processed/`: downloaded and cleaned data; which files are in the repo and which are
+  only in the Gradescope ZIP (over 50 MB): `data/README.md`
 - `data/reference/`: our rules: `request_type_scope.csv`, `category_map.csv`, `status_rules.csv`
 - `logs/`: row counts for each step (see `logs/README.md`)
 - `visualizations/`: the map and charts; `outputs/tables/`: the numbers behind them, and
