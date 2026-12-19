@@ -357,30 +357,25 @@ We used 10% as a descriptive threshold to distinguish smaller differences from l
   </div>
 </div>
 
-Tree Maintenance showed the largest relative difference, with a median closure time of 25.1 days in Q1 compared with 12.0 days in Q4. However, approximately 40.5% of tree maintenance requests in Q1 and 42.4% in Q4 remained open at the time of download. Consequently, these medians may underestimate the eventual time required to close requests.
+Tree Maintenance showed the largest relative difference, with a median closure time of 25.1 days in Q1 compared with 12.0 days in Q4. However, approximately 40.5% of tree maintenance requests in Q1 and 42.4% in Q4 remained open at the time of download. Consequently, these medians may underestimate the eventual time required to close requests. The opposite pattern appeared in graffiti cases involving owner notification. These requests recorded a median closure time of 7.1 days in Q1 compared with 14.1 days in Q4.
 
-The opposite pattern appeared in graffiti cases involving owner notification. These requests recorded a median closure time of 7.1 days in Q1 compared with 14.1 days in Q4.
-
-Our initial hypothesis was supported for some service categories but was inconsistent across the full range of municipal services.
+Overall, lower-income census tracts did not consistently experience longer 311 closure times. The direction and magnitude of differences varied across service categories, suggesting that municipal service equity should be evaluated at the individual service level. Our initial hypothesis was supported for some service categories but was inconsistent across the full range of municipal services.
 
 ## 5. Limitations
 
 ### 5.1 Closure Time and Actual Service Completion
 A request marked as closed in the 311 system does not necessarily indicate that the reported problem has been resolved. For example, a graffiti request may be closed when a property owner is notified, even though the graffiti has yet to be removed. We addressed this issue by distinguishing between closure kinds. However, the dataset does not consistently provide information on when the underlying problem was physically resolved.
 
-### 5.2 Missing Data and Unresolved Requests
-Our median closure time calculations only include closed requests because open requests have no recorded completion time. Requests that remain open may involve more complicated or time-consuming issues. Excluding these cases could underestimate actual waiting times, particularly for service categories with a high percentage of unresolved requests. To address this limitation, we reported the percentage of requests still open and flagged comparison groups where at least 20% of requests remained open in either Q1 or Q4.
+### 5.2 Missing Data and Selection Bias
+Missing coordinates and income estimates represent DD-Type 1 (Data We Know Are Missing). We excluded 130,697 requests without valid coordinates and 10 tracts without income estimates from geographic income comparisons to avoid incorrect assignments. There are 62,888 requests remained open at download and excluding these cases from median calculations could underestimate closure times, particularly for Tree Maintenance, where over 40% remained open in both Q1 and Q4. We therefore flagged groups with at least 20% unresolved requests. DD-Type 4 (Self-Selection) also applies because residents differ in their willingness and ability to report problems, potentially understating service needs in communities with lower reporting rates.
 
 ### 5.3 Income Classification and Temporal Differences
 Our 311 service request data covers 2022–2025, while the ACS 5-year income estimates cover 2020–2024. Because annual ACS estimates are unavailable at the census tract level, we applied a consistent income classification throughout the study period. This assumes that the relative income ranking of census tracts remained reasonably stable. Neighborhoods experiencing rapid socioeconomic changes may therefore be misclassified, potentially affecting our comparisons across income groups.
 
 In addition, median household income represents the socioeconomic characteristics of a census tract. The dataset does not provide the individual income of residents submitting service requests. Our findings therefore describe differences between geographic areas and cannot establish whether individual residents receive different levels of service based on their personal income.
 
-## 6. Conclusion
-Our initial hypothesis was that lower-income census tracts would experience longer closure times than higher-income census tracts. Through above sections, Lower-income census tracts do not consistently experience longer 311 closure times across San Francisco. Across the 20 service and closure groups, four experienced closure times at least 10% longer in lower-income tracts, while seven experienced closure times at least 10% longer in higher-income tracts. The remaining nine groups recorded differences below 10%. We also found that the longest median closure times occurred across all four income quartiles, depending on the service category. These findings suggest that evaluating municipal service equity requires examining individual services, geographic conditions, and changes over time. A single citywide closure time measure can conceal important differences in service delivery. We recommend that San Francisco city departments investigate service-specific disparities, particularly in tree maintenance, street defects, and street cleaning. Departments could also track unresolved requests against median closure times to identify potential backlogs. Future work could include staffing levels, geographic proximity to service facilities, request urgency, and neighborhood-level characteristics. Survival analysis and comparison of census tracts in similar geographic areas could further clarify the relationship between income, location and service closure times.
 
-
-## 7. Reference
+## 6. Reference
 
 City and County of San Francisco. 311 Cases. DataSF.
 https://data.sfgov.org/City-Infrastructure/311-Cases/vw6y-z8j6
@@ -393,7 +388,7 @@ https://www.nhgis.org/
 
 CP101 Course Lectures and Labs
 
-## 8. Reproducibility
+## 7. Reproducibility
 
 Our [GitHub repository](https://github.com/KevinG89/SF-311-responsetime) contains the source code, analytical outputs, and instructions for reproducing our analysis.
 
